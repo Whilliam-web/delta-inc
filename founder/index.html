@@ -1,0 +1,1728 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#142439">
+<title>DELTA INC. · 签字之前</title>
+<link rel="icon" href="data:,">
+<style>
+
+*{box-sizing:border-box}
+:root{--ink:#10262b;--sea:#173f3d;--pale:#fffae3;--lemon:#ffce56;--lime:#c0f578;--muted:#accbc0;--bone:#fdf5dc;font-family:"HarmonyOS Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:var(--pale);font-size:clamp(14px,1.14vw,21px);background:#102b2e}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;align-items:center;background:radial-gradient(ellipse at 18% 12%,#305b4c 0,transparent 58%),linear-gradient(155deg,#12373a,#101e2a);line-height:1.5;-webkit-text-size-adjust:100%}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(#ffeab613 1px,transparent 1px) 0 0/7px 7px;pointer-events:none}
+button,a,summary{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{font-weight:700;appearance:none;background:none;border:0;padding:0}
+button:disabled{cursor:default;opacity:.6}
+button:active:not(:disabled){transform:translateY(2px)}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ec9130;outline-offset:2px}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+canvas{display:block;image-rendering:pixelated}
+svg{display:block;flex:none}
+#cabinet{width:min(93vw,83em);margin:auto;padding:1.3em 0 1em;position:relative}
+header,#brand,nav,#bottomleft,#who,#missionTop,.doctype,.signature,#actionrow button,#popbar,.choices,.archive,.bio,.empty,#tabs button,#hintbar,#tabs,.line{display:flex;align-items:center}
+header,#bottomleft,#missionTop,.doctype,.signature,#popbar,.archive,#hintbar{justify-content:space-between}
+header{padding-bottom:1.28em}
+#logo{width:12.7em}
+#brand{gap:1.1em}
+#brand span{padding-left:1em;border-left:2px solid #8ba79498;font-weight:900;color:#ffe797;letter-spacing:.08em;font-size:1.18em;line-height:1.1}
+.timeline{display:flex;align-items:center;gap:1em;font-size:.94em;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+#ticks{display:flex;gap:.34em}
+#ticks i{width:1.9em;height:.57em;background:#54807a;box-shadow:0 2px 0 #091e26}
+#ticks .now{background:var(--lemon)}
+#ticks .done{background:var(--lime)}
+nav{gap:.65em}
+nav button,.choices button{padding:.38em .84em;background:#254d4b;border:2px solid var(--ink);border-radius:5px;min-height:2.5em;box-shadow:0 3px 0 #0d2026,inset 0 0 0 1px #71928a}
+nav button{display:grid;place-items:center}
+nav .help,#audio{width:2.6em;padding:0}
+main{display:grid;grid-template-columns:minmax(0,36fr) minmax(0,58fr);gap:1.25em;align-items:stretch}
+#counter,#desk{border:4px solid #091f24;border-radius:12px;box-shadow:0 6px 0 #091d23,0 13px 26px #07161e44;min-width:0;position:relative}
+#counter{background:#173837;overflow:hidden;display:flex;flex-direction:column;box-shadow:inset 0 0 0 2px #55796b,0 6px 0 #091d23,0 13px 26px #07161e44}
+.view{position:relative;overflow:hidden;isolation:isolate;border-bottom:4px solid #10272e}
+#city{width:100%;height:auto}
+.badge,#badge{position:absolute;font-size:.78em;letter-spacing:.02em;color:#fffae5;background:#142f34ef;border:1px solid #fdf0ac6b;box-shadow:0 2px #1029318a;border-radius:4px;padding:.26em .7em;font-weight:700;top:.8em}
+.badge{left:.85em}
+.badge i{display:inline-block;width:.6em;height:.6em;background:var(--lime);margin-right:.5em;box-shadow:0 0 10px #bbfa81a6}
+#badge{right:.85em;top:auto;bottom:.7em;color:#ffea9d}
+#walkin{position:absolute;display:none;align-items:center;justify-content:center;gap:1em;top:30%;left:-5%;width:110%;padding:.5em 5%;font-size:1em;line-height:1.3;background:repeating-linear-gradient(120deg,#fff1 0 5px,transparent 5px 13px),#bb4c2b;box-shadow:0 3px #11262e,0 -3px #11262e;border-block:3px solid #ffcd59;transform:rotate(-5deg);pointer-events:none}
+#walkin.run{display:flex;animation:slide 1.38s both}
+#walkin b{font:bold italic 3.5em/1 monospace;color:#ffe383;text-shadow:3px 3px #162833}
+#walkin strong{font-size:1.55em;text-shadow:2px 2px #132a31}
+@keyframes slide{0%,100%{translate:-110% 0}15%,84%{translate:0 0}99%,100%{translate:110% 0}}
+#speech{padding:1.18em 1.38em 1.38em;flex:auto;min-height:10em;background:linear-gradient(130deg,#23554b8c,#173d3b00)}
+#who{gap:.72em}
+#who strong{color:var(--lime);font-size:1.34em;font-weight:900}
+#who small{color:#bbe0cf;font-size:.92em}
+#who span{margin-left:auto;color:#9fc5ba;font-size:.8em;letter-spacing:.1em}
+#words{font-weight:600;font-size:1.13em;line-height:1.6;margin-top:.35em;text-wrap:pretty}
+#mission{margin:0 1.2em;position:relative;padding:1.08em 1.1em 1.15em;color:#36352b;background:repeating-linear-gradient(0deg,transparent 0 24px,#a6854812 24px 25px),#ffedb9;border-radius:3px;box-shadow:inset 0 0 0 2px #daba74,0 4px 0 #0a2224}
+#mission:before{content:"";position:absolute;left:40%;top:-.43em;width:20%;height:.86em;rotate:-4deg;background:#ede1b9a8;border-inline:2px dotted #a3896c66}
+#missionTop{gap:4px;font-weight:850;color:#643d24;font-size:1.14em}
+#missionTop b:before{content:"本期";background:#6e452b;color:#fff1bc;font-size:.7em;padding:.16em .48em;border-radius:3px;margin-right:.6em;vertical-align:.12em}
+#missionTop strong{font:900 1.24em/1.1 Consolas,monospace;color:#ae4829}
+#condition{line-height:1.59;margin-top:.56em;font-size:1.02em;font-weight:600}
+#bottomleft{color:#b8d5c9;margin:1.12em 1.55em;font-size:.94em}
+#bottomleft b{color:#fff4da;margin-left:.35em;font-variant-numeric:tabular-nums}
+#phones{color:var(--lemon)!important}
+#desk{background:repeating-linear-gradient(3deg,transparent 0 8px,#4f22110c 8px 10px),repeating-linear-gradient(0deg,#723f2c 0 2px,#b57647 2px 4px,#a66a42 4px 64px,#985a39 64px 66px);padding:1.4em;box-shadow:inset 0 0 0 3px #d29863,inset 0 0 0 7px #69412e,0 6px 0 #091d23,0 13px 26px #07161e44;display:flex;flex-direction:column}
+#tabs{gap:5px;align-items:stretch;padding:0 .38em}
+#tabs button{border-radius:7px 7px 0 0;background:#513832;color:#f0d9b4;flex:1;justify-content:center;gap:.4em;line-height:1.2;padding:.75em .18em .6em;box-shadow:inset 0 2px 0 #ffffff47;text-shadow:0 1px #2b1f23;position:relative}
+#tabs button i{font-size:.72em;position:absolute;right:6%;top:.35em;color:#e98e36;font-style:normal}
+#tabs button.active,#tabs button.anchor{color:#4d3622;background:#ffdc8c;text-shadow:none}
+#tabs button.anchor{flex:2.05;background:var(--bone)}
+#tabs button.active[data-act="tab:2"]{background:#bfdfd1;color:#20504a}
+#papers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.78em;flex:auto;touch-action:pan-y}
+.page{position:relative;isolation:isolate;padding:1.18em 1.15em .98em;background:radial-gradient(#664d2511 .7px,transparent .9px) 0 0/5px 5px,var(--sheet,#fff7e2);border-radius:3px;color:#31362e;box-shadow:0 1px 0 1px #65412e,0 4px 0 -1px #eed6a9,0 6px 0 #6c442b,0 9px 0 -2px #c0854b,0 12px 5px #39201660;display:flex;flex-direction:column;min-width:0;--print:#9a4e32}
+.p1{--sheet:#fff0c9;--print:#80532b}
+.p2{--sheet:#e4f1e6;--print:#226758}
+.doctype{color:var(--print);font-size:.85em;font-weight:800;letter-spacing:.09em;border-bottom:2px solid currentColor;padding-bottom:.65em;margin-right:1.7em}
+.doctype code{font:700 1.03em Consolas,monospace}
+.paperclip{width:.75em;height:2.18em;border:2px solid #6b7775;border-radius:8px;position:absolute;right:1.01em;top:-.42em;rotate:6deg;box-shadow:1px 1px #fffefa,2px 2px #2225}
+.page h2{font-size:1.29em;letter-spacing:.04em;margin:.68em 0 .54em;color:#2a3832;font-weight:900}
+.lines{flex:1;display:grid;grid-template-rows:repeat(3,1fr)}
+.line{position:relative;text-align:left;border-bottom:1px dashed #95755277;gap:.4em;font-size:1em;font-weight:500;justify-content:space-between;padding:.6em 1.26em .58em .25em;min-height:3.5em}
+.line span{font-size:.86em;color:#625e50;font-weight:600}
+.line b{max-width:66%;font-size:1.04em;line-height:1.4;text-align:right;text-wrap:pretty}
+.line i{position:absolute;right:.14em;top:50%;translate:0 -50%;color:#897e6d;font-style:normal;rotate:22deg}
+.line.picked,.line.lit{background:#fbd55673;box-shadow:inset 4px 0 #cf721e;color:#722e0e}
+.line.picked i{color:#943b18;font-weight:900;rotate:0deg}
+.line.lit{outline:2px dashed #c87718;outline-offset:-2px}
+.line.amended{color:#00634e;box-shadow:inset 4px 0 #008a6d;background:#bae2c3}
+.signature{color:#646257;font-size:.83em;margin-top:1.28em;gap:6px}
+.signature small{color:var(--print);font-size:1em;font-weight:800;border:2px solid currentColor;padding:.16em .45em;transform:rotate(-7deg);letter-spacing:.09em;opacity:.85}
+#detect{border:3px solid #382e24;border-radius:7px;background:#193535;margin:1.24em 0 .94em;padding:.73em .8em .64em;box-shadow:inset 0 0 0 2px #58655b,0 3px #734129}
+#clips{display:grid;grid-template-columns:1fr 1.9em 1fr;align-items:stretch}
+#clips .versus{align-self:center;color:#e9be71;text-align:center;font-size:1.32em}
+#clips .empty,.held{min-height:3.4em;gap:.5em;border:1px dashed #6b8e80;border-radius:4px;justify-content:center;font-size:.94em;color:#adc6bb}
+.held{position:relative;background:#f5e8b7;border:0;color:#303b32;text-align:left;padding:.35em 1.5em .34em .7em;line-height:1.36}
+.held small{display:block;font-size:.83em;color:#736045}
+.held i{font-style:normal;position:absolute;right:.5em;top:.45em;color:#90593d}
+#hintbar{min-height:2.55em;gap:.6em;padding-top:.57em;font-size:.94em;line-height:1.45}
+#hintbar.clear{color:#c6f995}
+#hintbar.warn{color:#ffce7c}
+#clue{flex:none;color:#ffdf97;border:1px solid #8d9070;border-radius:4px;padding:.24em .65em;font-size:.9em}
+#actionrow{display:grid;grid-template-columns:1fr .88fr 1fr;gap:.76em}
+#actionrow button{background:var(--paint,#f9ce76);color:var(--text,#3c3122);border:3px solid #302322;justify-content:center;gap:.55em;font-size:1.1em;font-weight:900;border-radius:7px;box-shadow:0 .26em #372421,inset 0 3px #fff6,inset 0 -.27em #1218253d;min-height:3.06em;padding-bottom:.15em}
+.yes{--paint:#22695a;--text:#fffce3}
+.no{--paint:#b24334;--text:#fff9e4}
+#phone.ready{--paint:#c0ef7a;outline:2px solid #ffe690;outline-offset:1px}
+footer{display:flex;justify-content:space-between;padding-top:1.83em;color:#96b9b1;letter-spacing:.08em;font-size:.79em}
+
+dialog{width:min(94vw,36em);padding:0;max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;background:#fff7e0;border:4px solid var(--ink);color:#193934;border-radius:10px;box-shadow:0 7px #081e24,0 20px 80px #03141a9e}
+dialog::backdrop{background:#061a23b5}
+#popbar{background:#183e3c;color:var(--lime);position:sticky;top:0;z-index:2;padding:.44em .86em .44em 1.3em}
+#popbar button{width:1.4em;line-height:1.22;font-size:1.7em;color:#fff1d6}
+article{padding:1.2em 1.35em}
+article h2{font-size:1.5em;line-height:1.35;margin-bottom:.55em}
+article h3{font-size:1.05em;margin:1em 0 .32em;color:#1d6458}
+article p{font-size:1em;line-height:1.58;margin:.54em 0}
+.callout{padding:.78em 1em;margin:.8em 0;border-left:4px solid #24735a;background:#dfebcb;font-weight:650;line-height:1.62}
+.note{color:#51645d;font-size:.91em}
+.red{color:#b13c27}.green{color:#167351}
+.choices{justify-content:flex-end;gap:.6em;flex-wrap:wrap;margin-top:1.24em}
+.choices button{background:var(--lime);color:#183531;min-height:2.8em;box-shadow:0 3px #183e40,inset 0 -3px #0002}
+.choices .plain{background:#f7e7ba}
+.choices .danger{background:#b33421;color:#fff6de}
+.facts,.metrics{display:grid;grid-template-columns:1fr 1fr;gap:.8em;margin:.76em 0}
+.metrics{grid-template-columns:repeat(3,1fr);gap:.3em}
+.facts div,.metrics div{background:#f0e6c7;padding:.5em .65em;color:#53462c}
+.metrics div{font-size:.84em;padding:.6em .44em;text-align:center}
+.facts b,.metrics b{display:block;color:#142e2e;font-size:1.12em}
+details{border-block:1px dashed #88724c77;margin:.78em 0}
+summary{font-weight:800;padding:.65em 0;color:#226050}
+details a{color:#06546a;text-underline-offset:3px}
+.archive{width:100%;padding:.69em .3em;border-bottom:1px dashed #88724c77;font-size:.95em}
+.bio{gap:1em;margin:.8em 0}
+.bio canvas{width:3.5em;border:2px solid var(--ink)}
+#impact{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#071c2330}
+#imprint{font-size:clamp(36px,5vw,80px);color:#155745;background:#fcf3ce;padding:.1em .55em;font-weight:1000;rotate:-12deg;outline:.07em solid currentColor;border:.13em double currentColor;box-shadow:0 9px 0 #091e254f;animation:slam .26s both}
+#imprint.return{color:#ab3923;rotate:9deg}
+@keyframes slam{0%{scale:2.3;opacity:0}60%{scale:.92}100%{scale:1}}
+#toast{position:fixed;left:50%;translate:-50% 0;bottom:13%;z-index:6;background:#09282aed;color:#f1ffc6;padding:.7em 1em;border-radius:5px;white-space:nowrap;pointer-events:none}
+@media(hover:hover){button:hover:not(:disabled){filter:brightness(1.09)}.line:hover:not(.picked){background:#ffd75c54}.archive:hover{background:#eee5c6}}
+@media(min-width:940px) and (max-height:790px){#cabinet{padding-block:.7em;font-size:min(1em,2vh)}header{padding-bottom:.85em}footer{padding-top:1.35em}#speech{min-height:8em}#desk{padding:1.25em}.line{min-height:3.1em}}
+@media(min-width:940px) and (max-width:1150px){#cabinet{width:97vw;font-size:14px}main{grid-template-columns:34fr 66fr;gap:.85em}#desk{padding:1.05em}.page{padding:.92em}#speech{padding:1em}#mission{margin:0 .8em}#actionrow button{font-size:1em}}
+@media(max-width:939px){
+ body{display:block;font-size:15px}
+ #cabinet{width:min(100%,560px);padding:max(9px,env(safe-area-inset-top)) 10px max(13px,env(safe-area-inset-bottom))}
+ header{padding:0 2px 10px}
+ #logo{width:120px}
+ #brand{display:block}
+ #brand span{display:block;border:0;padding-left:2px;font-size:11px;margin-top:3px}
+ .timeline{display:block;font-size:12px;letter-spacing:.01em}
+ #ticks{gap:3px;margin-top:4px}
+ #ticks i{width:13px;height:4px}
+ nav{gap:5px;font-size:13px}
+ nav button{padding-inline:8px;min-height:32px}
+ nav .help,#audio{width:32px}
+ main{display:block}
+ #desk,#counter{border-width:3px;border-radius:8px;box-shadow:0 3px #0d2026}
+ #counter{background:#173d3a}
+ .view{border-width:2px}
+ #city{height:clamp(105px,16vh,182px);height:clamp(105px,16dvh,182px);object-fit:cover;object-position:50% 59%}
+ .badge,#badge{font-size:11px;padding:3px 7px;top:6px}
+ #badge{top:auto;right:7px;bottom:5px}
+ .badge{left:7px}
+ #speech{min-height:0;padding:7px 13px 9px}
+ #who{gap:8px}
+ #who strong{font-size:16px}
+ #who small,#who span{font-size:12px}
+ #words{font-size:14.5px;margin-top:2px;line-height:1.43}
+ #mission{margin:0 8px;padding:7px 10px 8px;border-radius:4px;box-shadow:0 2px #11282b}
+ #mission:before{display:none}
+ #missionTop{font-size:15px}
+ #condition{font-size:14px;margin-top:2px;line-height:1.4}
+ #bottomleft{margin:6px 15px;font-size:12px}
+ #desk{margin-top:8px;padding:9px 9px 12px;box-shadow:inset 0 0 0 2px #d49961,0 3px #0b2127}
+ #tabs{font-size:13px;gap:4px;padding:0 3px}
+ #tabs button{min-height:34px;gap:4px;padding:0 5px}
+ #tabs svg{width:15px}
+ #papers{display:block}
+ .page{padding:8px 12px 10px}
+ .doctype{font-size:11px;letter-spacing:.05em;padding-bottom:3px;border-width:1px}
+ .paperclip{font-size:12px}
+ .page h2{margin:5px 0 2px;font-size:17px;letter-spacing:.035em}
+ .line{font-size:15px;min-height:37px;padding:4px 25px 4px 6px}
+ .line span{font-size:13px}
+ .line b{font-size:15px}
+ .signature{font-size:12px;margin-top:6px}
+ .signature small{padding:0 6px;border-width:1.5px}
+ #detect{margin:12px 0 8px;padding:7px 8px;border-width:2px;box-shadow:inset 0 0 0 1px #708371,0 2px #693f2c}
+ #clips{grid-template-columns:minmax(0,1fr) 25px minmax(0,1fr)}
+ #clips .empty,.held{font-size:13px;min-height:42px}
+ .held{padding:4px 14px 4px 6px}
+ .held small{font-size:11px}
+ .held i{right:5px}
+ #hintbar{font-size:13px;line-height:1.37;padding-top:5px;min-height:36px}
+ #clue{font-size:12px;padding:6px}
+ #actionrow{gap:5px;grid-template-columns:1fr .95fr 1fr}
+ #actionrow button{min-height:46px;font-size:14px;border-width:2px;gap:5px}
+ #actionrow svg{width:18px}
+ footer{font-size:10px;letter-spacing:0;padding:13px 2px 0}
+ .choices{gap:7px}
+ .choices button{font-size:14px;padding:.4em .68em;flex:auto;min-height:43px}
+ article{padding:1.1em}
+ #popbar{padding:.44em .9em}
+ .metrics div{font-size:12px}
+ .facts{font-size:14px;gap:6px}
+}
+@media(max-width:370px),(max-height:760px) and (max-width:939px){
+ #cabinet{padding:6px 6px max(10px,env(safe-area-inset-bottom))}
+ #logo{width:98px}
+ header{padding-bottom:7px}
+ #brand span{font-size:10px}
+ nav button{min-height:29px}
+ #audio,nav .help{width:29px}
+ .timeline{font-size:11px}
+ #ticks i{width:11px}
+ #city{height:103px}
+ #speech{padding:5px 9px 7px}
+ #words,#condition{font-size:13px}
+ #mission{padding:5px 8px}
+ #bottomleft{margin:4px 11px}
+ #desk{padding:6px 6px 10px;margin-top:6px}
+ #tabs button{min-height:31px;font-size:12px}
+ #tabs svg{display:none}
+ .page{padding:6px 9px}
+ .page h2{font-size:15px;margin:1px 0}
+ .line{min-height:33px;padding:3px 20px 3px 4px}
+ .line b{font-size:14px}
+ .signature{font-size:11px;margin-top:4px}
+ #detect{padding:5px 6px;margin:10px 0 6px}
+ #clips .empty,.held{min-height:35px;font-size:12px}
+ .held{padding-block:2px}
+ #hintbar{font-size:12.5px;min-height:32px}
+ #actionrow button{min-height:41px;font-size:13px;gap:3px}
+ #actionrow svg{width:16px}
+ footer{letter-spacing:-.04em}
+}
+@media(max-width:939px) and (min-width:540px){
+ #city{height:auto}
+}
+@media(max-width:360px) and (max-height:610px){
+ #city{height:82px}
+ #counter .badge,#badge{font-size:10px}
+ #who strong{font-size:14px}
+ #words{margin:0}
+ #bottomleft{font-size:11px}
+ .doctype{display:none}
+ .page h2{font-size:14px}
+ #actionrow{position:relative}
+ #actionrow i{display:none}
+ footer{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@media(max-width:939px) and (max-height:880px){
+ footer{display:none}
+ #city{height:clamp(98px,15dvh,133px)}
+ .line{min-height:36px}
+ #missionTop strong{font-size:1.12em}
+ .held{min-height:38px}
+ .page{padding-block:6px 7px}
+ #bottomleft{margin-block:5px}
+ .page h2{margin-block:3px}
+ #detect{margin-block:11px 7px}
+}
+@media(max-width:939px) and (max-height:780px){
+ #city{height:105px;object-position:50% 54%}
+ .doctype{display:none}
+ .line{min-height:34px}
+ .page{padding-block:4px}
+ .page h2{margin-block:1px}
+ .signature{margin-top:3px}
+ #speech{padding-block:4px 6px}
+ #words{margin-top:0}
+ #mission{padding:5px 9px}
+ #condition{margin:0}
+ #detect{margin-block:10px 6px}
+ #bottomleft{margin-block:3px}
+ #walkin{top:22%;font-size:13px}
+}
+@media(max-width:939px) and (max-height:700px){
+ #city{height:93px;object-position:50% 51%}
+ .line{min-height:32px}
+ #hintbar{font-size:12px;min-height:28px;padding-top:3px}
+ #clue{padding-block:4px}
+ #clips .empty,.held{min-height:33px}
+ #detect{padding:4px 6px}
+ .signature{font-size:10px}
+ .page{padding:3px 9px}
+ #desk{padding-top:6px}
+ #actionrow button{min-height:39px}
+}
+@media(max-width:370px) and (max-height:610px){
+ #city{height:84px}
+ #counter .badge,#badge{font-size:9px}
+ #counter #words{font-size:13px}
+ #condition{font-size:12.5px}
+ .signature{display:none}
+ .line{min-height:31px}
+ #actionrow button{min-height:37px}
+ #clips .empty{min-height:24px}
+ .held{font-size:11px}
+ #detect{padding-block:4px}
+ #hintbar{line-height:1.3;font-size:12px}
+ #clue{padding:3px 5px}
+ #desk{padding:5px 6px 8px}
+ #walkin{top:22%;font-size:11px}
+}
+@media(min-width:540px) and (max-width:939px){#city{height:auto}}
+@media(min-width:940px){
+ #counter{background:#173b38}
+ #words{font-size:1.18em}
+ .line span{font-size:.9em}
+}
+
+@media(max-width:370px) and (max-height:610px){
+ #city{height:77px}
+ #speech{padding:4px 9px 5px}
+ #speech #who{position:absolute;top:53px;left:8px;background:#153b39eb;padding:2px 5px;border-radius:2px;gap:4px}
+ #speech #who strong{font-size:12px}
+ #speech #who small{font-size:10px}
+ #speech #who span{display:none}
+ #missionTop{font-size:13px}
+ #mission{padding:4px 8px}
+ #condition{margin-top:1px}
+ #detect{margin:8px 0 5px}
+ #hintbar{padding-top:2px;min-height:23px}
+ #clue{padding-block:2px}
+ #bottomleft{margin-block:2px}
+ #desk{margin-top:5px}
+ .line{min-height:30px}
+ .line b{font-size:13px}
+ #tabs button{min-height:29px}
+}
+@media(min-width:371px) and (max-width:539px) and (max-height:700px){
+ #city{height:92px}
+ #words,#condition{font-size:13px}
+ #tabs button{min-height:30px}
+ .held{min-height:34px}
+}
+@media(max-width:539px){#words{max-height:4.35em;overflow-y:auto;scrollbar-width:thin}}
+@media(max-width:370px) and (max-height:590px){#cabinet{zoom:.94}#words{max-height:none}#city{object-position:50% 55%}}
+</style>
+<style>
+:root{--lemon:#ffd06e;--lime:#c8fa85;--ink:#101d32}
+body{background:radial-gradient(ellipse at top left,#3c597c,transparent 65%),linear-gradient(165deg,#152844,#101b31)}
+#counter,#popbar,#detect{background:#192f49}
+#counter{box-shadow:inset 0 0 0 2px #567493,0 5px #0c1626}
+nav button{background:#2d4866}
+#ticks i{background:#587490}
+#counter,#desk{border-color:#101e32}
+#counter{justify-content:space-between}
+#sky{width:100%}#room{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;cursor:pointer}
+#badge{font-size:.84em;padding:.4em .8em}
+#stats{display:flex;align-items:center;justify-content:space-around;background:#0f2035;padding:.75em .3em;color:#b1c6d9;font-size:.85em}
+#stats b{display:block;font-size:1.32em;line-height:1.35;color:#fff4d7;font-variant-numeric:tabular-nums}
+#stats span:first-child b{color:var(--lime)}
+#story{display:grid;grid-template-columns:3.75em 1fr;align-items:center;gap:.85em;margin:1em 1.15em}
+#face{width:100%;background:#345772;border:2px solid #85a2ad;border-radius:6px}
+#story b{color:#ffda83;font-size:.92em}
+#story p{margin:.25em 0 0;font-size:.98em;line-height:1.54}
+#business{margin:0 1em 1em;background:#304b68;box-shadow:inset 0 0 0 2px #516d85,0 3px #101a2e;border-radius:.35em;padding:.85em 1em}
+#business strong{display:flex;justify-content:space-between;font-size:1.13em}
+#business strong b{color:var(--lime)}
+#business p{margin:.36em 0;color:#dcecf3;font-size:.89em;line-height:1.55}
+#business button{width:100%;text-align:left;font-size:.9em;border-top:1px dashed #8198ae;padding-top:.55em;margin-top:.28em;color:#ffdf92}
+#open,#back{display:none}
+#actionrow{grid-template-columns:1.14fr 1.13fr .78fr}
+#actionrow button:nth-child(2),#open{background:var(--lime);color:#142e30}
+#actionrow button:last-child{background:#f5d8bc;color:#853d34}
+#desk #tabs button{flex:1;font-size:1em}
+#tabs button.anchor{background:#fff5dc}
+#tabs button:last-child{background:#c8dfec;color:#214768;text-shadow:none}
+#papers .page.ref{--sheet:#e6f1f2;--print:#326383}
+.line del{display:block;font-size:.8em;opacity:.7}
+#clips .empty{color:#b9cede}
+#detect{box-shadow:inset 0 0 0 2px #475e75,0 3px #734129}
+#hintbar{color:#ffe7a5}
+#clue{white-space:nowrap}
+#popbar{background:#203957}
+.select{display:block;width:100%;text-align:left;background:#f3e5c3;color:#1e393c;border:2px solid #796549;border-radius:.5em;box-shadow:0 3px #b59873;padding:.67em .85em;margin:.8em 0}
+.select b{display:block;font-size:1.05em}
+.select span{display:block;font-size:.91em;line-height:1.5;font-weight:500;margin-top:.18em}
+.select em{display:block;color:#145e46;font-style:normal;margin-top:.28em;font-size:.94em}
+.select:hover{background:#e1edbc}
+.loss{color:#a73626!important}
+.row{display:flex;justify-content:space-between;gap:.6em;border-bottom:1px dashed #ae9b77;padding:.36em 0;font-variant-numeric:tabular-nums}
+.row b{white-space:nowrap}
+#body a{color:#306354}#body details{margin:.8em 0}summary{cursor:pointer;font-weight:700}
+#stamp{float:right;rotate:-9deg;color:#bb3b22;border:3px double;padding:.12em .6em;font-size:1.08em;animation:seal .28s ease-out}
+@keyframes seal{from{transform:scale(2.1);opacity:0}}
+@media(max-width:939px){
+#cabinet{width:min(96vw,510px);padding-block:10px max(14px,env(safe-area-inset-bottom));font-size:16px;zoom:1}
+#counter{background:#192f49}#stats{padding-block:.65em}
+#open{display:block;margin:0 .95em 1em;border:2px solid #0b1926;border-radius:6px;font-size:1.09em;min-height:49px;box-shadow:0 4px #0d192b,inset 0 -4px #43631a44}
+body:not(.reading) #desk,.reading #counter,#papers .off{display:none}
+#back{display:flex;align-items:center;justify-content:space-between;background:#182f48;border-radius:4px;margin-bottom:9px;font-size:14px;padding-right:.8em}
+#back button{color:var(--lime);padding:.7em .75em}#summary{font-size:.94em}
+#desk #tabs button{font-size:15px;min-height:41px}#tabs button:not(.active){background:#513832;color:#fae7c6}
+#desk{margin-top:0}
+#desk .page{padding:14px 15px}
+#desk .line{min-height:58px}#desk .line b{font-size:16px}
+#desk .page h2{font-size:19px;margin:.45em 0 .16em}
+#desk .signature{margin-top:.9em;font-size:13px}
+#desk #detect{padding:10px;margin:16px 0 11px}
+#desk #hintbar{font-size:14px;min-height:46px}
+#desk #actionrow button{font-size:16px;min-height:48px}
+#desk #clips>*:not(.versus){min-height:50px}
+#story{margin:.9em 1em}
+#story p{font-size:15px}#business{font-size:15px}
+#badge{font-size:13px}
+#body{font-size:15px}
+}
+@media(max-width:939px) and (max-height:735px),(max-width:370px){
+#cabinet{font-size:14px;padding-top:5px}#story,#business{font-size:14px}
+#story{margin:.64em .88em}#story p{font-size:14px;line-height:1.42}
+#business{margin:0 .8em .7em;padding:.68em .8em}
+#open{min-height:42px;margin:0 .7em .75em}
+#desk .page{padding:6px 9px 8px}#desk .line{min-height:43px}
+#desk .line b{font-size:14px}#desk .page h2{font-size:16px;margin:2px 0}
+#desk #detect{padding:6px;margin:11px 0 7px}#desk #hintbar{min-height:34px;font-size:13px}
+#desk .signature{margin-top:.5em;font-size:12px}#desk #clips>*:not(.versus){min-height:39px}
+#desk #actionrow button{font-size:14px;min-height:42px}
+#desk #tabs button{min-height:34px;font-size:13px}#back{margin-bottom:6px;font-size:13px}
+}
+@media(min-width:940px){#cabinet{width:min(96vw,84em)}#desk .line{min-height:4em}#story{flex:1}#business{font-size:.96em}}
+@media(prefers-reduced-motion:reduce){#walkin.run{display:none}}
+@media(max-width:539px) and (min-height:780px){#cabinet{width:96vw;padding-top:16px}#counter #story{margin:1.2em 1em}#story p{font-size:16px}#business{font-size:16px}#business p{margin:.65em 0}#stats{padding-block:.95em}#open{min-height:54px}#desk .line{min-height:66px}#desk #hintbar{min-height:52px}}
+#stamp{font-size:.9em}#desk .line i{rotate:0deg}#body .note{overflow-wrap:anywhere}
+
+</style></head>
+<body><div id="cabinet">
+<header><div id="brand"><canvas id="logo" aria-label="DELTA INC."></canvas><span>签字之前</span></div>
+<div class="timeline"><b id="visit"></b><div id="ticks"></div></div>
+<nav><button data-act="book">账本</button><button data-act="guide" class="help" aria-label="玩法说明">?</button></nav></header>
+<main><section id="counter">
+<div class="view"><canvas id="sky" width="500" height="272"></canvas><canvas id="room" aria-label="一个不少摄影工作室"></canvas>
+<div class="badge"><i></i>一个不少摄影</div><button id="badge" data-act="team"></button><div id="walkin"></div></div>
+<button id="stats" data-act="book"></button>
+<div id="story"></div>
+<div id="business"></div>
+<button id="open" data-act="open"></button>
+</section>
+<section id="desk">
+<div id="back"><button data-act="back">‹ 工作室</button><span id="summary"></span></div>
+<div id="tabs"></div><div id="papers"></div>
+<div id="detect"><div id="clips"></div><div id="hintbar"><span id="hint" aria-live="polite"></span><button id="clue" data-act="clue">提示</button></div></div>
+<div id="actionrow"><button data-act="ask">谈修改</button><button data-act="sign">签合同</button><button data-act="drop">婉拒</button></div>
+</section></main>
+<footer><span>DELTA SPACE　 /　创始人经营模拟</span><span>虚构案例 · 游戏结算不代表法律结论</span></footer></div>
+<dialog id="pop" aria-labelledby="topic"><div id="popbar"><b id="tag"></b><button data-act="close" aria-label="关闭">×</button></div><article id="body"></article></dialog>
+<div id="toast" hidden role="status"></div>
+<script>
+/* Pixel surfaces and the Hangzhou skyline. Everything is drawn locally at native pixel size. */
+const Art=(()=>{
+ const el=(w,h)=>Object.assign(document.createElement("canvas"),{width:w,height:h})
+ let g,seed=599
+ const use=c=>{g=c.getContext("2d");g.imageSmoothingEnabled=false;return g}
+ const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+ const n=(x)=>Math.floor(rnd()*x)
+ const r=(x,y,w,h,c)=>{if(w&&h){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}}
+ function line(x,y,b,d,c,w=1){
+   x=Math.round(x);y=Math.round(y);b=Math.round(b);d=Math.round(d)
+   let a=Math.abs(x-b),f=Math.abs(y-d),sx=x<b?1:-1,sy=y<d?1:-1,e=a-f
+   for(;;){r(x,y,w,w,c);if(x===b&&y===d)break;let z=e*2;if(z>-f){e-=f;x+=sx} if(z<a){e+=a;y+=sy}}
+ }
+ function poly(p,c){
+   let l=1e4,h=-1e4
+   for(let i=1;i<p.length;i+=2){l=Math.min(p[i],l);h=Math.max(p[i],h)}
+   for(let y=Math.round(l);y<Math.round(h);y++){
+     const xs=[],b=y+.5
+     for(let i=0,j=p.length-2;i<p.length;j=i,i+=2){
+       if((p[i+1]>b)!=(p[j+1]>b))xs.push(Math.round(p[i]+(b-p[i+1])*(p[j]-p[i])/(p[j+1]-p[i+1])))
+     }
+     xs.sort((a,b)=>a-b)
+     for(let a=1;a<xs.length;a+=2)r(xs[a-1],y,xs[a]-xs[a-1],1,c)
+   }
+ }
+ function oval(x,y,a,b,c){
+   for(let i=-b;i<=b;i++){const w=Math.round(Math.sqrt(1-i*i/(b*b+.28))*a);r(x-w,y+i,2*w+1,1,c)}
+ }
+ function grad(y,h,colors){
+   const f=g.createLinearGradient(0,y,0,y+h)
+   colors.forEach((c,i)=>f.addColorStop(i/(colors.length-1),c));return f
+ }
+ const ink="#1b2e3c",pine="#1a433f",cream="#fff3cf",white="#ffffed",sun="#ffd458"
+ const bits={A:"0e11111f111111",B:"1e11111e11111e",C:"0f10101010100f",D:"1e11111111111e",E:"1f10101e10101f",F:"1f10101e101010",G:"0f10101711110f",H:"1111111f111111",I:"1f04040404041f",J:"0702020212120c",K:"11121418141211",L:"1010101010101f",M:"111b1515111111",N:"11191515131111",O:"0e11111111110e",P:"1e11111e101010",Q:"0e11111115120d",R:"1e11111e141211",S:"0f10100e01011e",T:"1f040404040404",U:"1111111111110e",V:"111111110a0a04",W:"11111115151b11",X:"11110a040a1111",Y:"11110a04040404",Z:"1f01020408101f","!":"04040404040004","?":"0e110102040004",".":"00000000000606","0":"0e11131519110e","1":"040c040404040e","2":"0e11010204081f","3":"1e01010601011e","4":"02060a121f0202","5":"1f10101e01011e","6":"0e10101e11110e","7":"1f010204080808","8":"0e11110e11110e","9":"0e11110f01010e"}
+ function letters(word,x,y,c,scale=1,dy=0,bold=0){
+   let off=0
+   for(const ch of word){
+     if(bits[ch])for(let yy=0;yy<7;yy++){
+       let row=parseInt(bits[ch].slice(yy*2,yy*2+2),16)
+       for(let xx=0;xx<5;xx++)if(row&(16>>xx)){
+         const u=off+xx*scale
+         r(x+u,y+yy*scale+Math.floor(u*dy),scale+bold,scale,c)
+       }
+     }
+     off+=ch===" "?scale*3:scale*6+bold
+   }
+ }
+ // The letter shapes use a two-pixel extrusion and a dark silhouette.
+ function logo(c){
+   const t=el(178,22);use(t)
+   for(let [x,y] of [[2,10],[11,10],[11,1],[20,10]]){r(x,y,8,8,"#7db947");r(x,y,8,6,"#c5f867");r(x,y,7,1,"#f6ffb4")}
+   letters("DELTA INC.",35,2,"#faf4d7",2,0,2);letters("DELTA INC.",35,0,white,2,0,2)
+   c.width=177;c.height=26;use(c)
+   for(let i=5;i>=0;i--)for(let a=-2;a<=2;a++)g.drawImage(t,a+2,i)
+   g.globalCompositeOperation="source-in";r(0,0,180,28,pine);g.globalCompositeOperation="source-over"
+   g.drawImage(t,2,2)
+ }
+ const skyThemes=[
+  ["#6ccadf","#a9e8ec","#ffedcb","#9dcfcb","#77b7bb","#b2d8d4","#80b6bd","#82cacf","#428e99","#357f80","#60aba0"],
+  ["#ffae81","#ffd696","#ffefc8","#e8afa2","#c69092","#f9cfa6","#bc8b8a","#ffa77f","#ab7788","#845a78","#ca847c"],
+  ["#6289bb","#a0cde4","#fae0c9","#a2b7c8","#8e9cb6","#cfcfda","#8498b5","#90b6cd","#556b92","#436382","#7896a6"],
+  ["#6dbeeb","#9ad9f5","#f9f4c1","#a7d7d4","#80b9c6","#b1d4dc","#7eb4c1","#80c4dc","#3d86a9","#297a87","#5daea2"],
+  ["#252d5c","#585387","#f1a28c","#71618a","#5f537e","#a28cac","#524f77","#645984","#423e6c","#263456","#504b79"]
+ ]
+ function skyline(w,h,theme){
+   const c=el(w,h);use(c);seed=8000
+   const colors=skyThemes[theme], [a,b,d,m,k,lit,sh,water,f,tr,leaf]=colors,night=theme===4
+   const horizon=Math.round(h*.53),light=night?"#ffcf91":"#fffae2"
+   r(0,0,w,h,grad(0,horizon,[a,b,d,d]))
+   const X=Math.floor(w*.825),Y=Math.round(h*.232)
+   for(let i=36;i>=14;i-=4)oval(X,Y,i,i,"#fff6cd12")
+   oval(X,Y,13,13,light)
+   for(let i=0;i<32;i++){
+     let x=n(w+150)-95,y=13+n(.32*h),s=4+n(6)
+     g.globalAlpha=night?.14:.5+rnd()*.34
+     r(x,y,s*10,2,light);r(x-13,y+4,s*5,1,light)
+     for(let j=0;j<6;j++){
+       let dx=n(9)*s,rad=1+n(s)
+       oval(x+dx,y-Math.floor(rad/3),rad*2,rad,light)
+       r(x+dx-rad,y+1,rad*2,1,b)
+     }
+     if(i%2)r(x+21,y+7,14+n(50),1,light)
+     g.globalAlpha=1
+   }
+   if(night)for(let j=0;j<120;j++)r(n(w),n(horizon*.66),1,1,"#ffefbc")
+   for(let layer=0;layer<2;layer++){
+     let amp=0
+     for(let x=0;x<w;x+=2){
+       amp=amp*.93+rnd()*2-1
+       let y=horizon-(layer?32:46)-6*Math.cos(x*.04)-6*Math.cos(x*.09+32*layer)+amp+7*Math.sin(x*.015+layer)
+       r(x,y,2,horizon-y+1,layer?k:m)
+     }
+   }
+   function tower(x,y,width,height,shade,front,mode){
+     const t=y-height,side=Math.round(width*.34),roof=mode%2?1:3
+     r(x,t,width,height,front);r(x,t,side,height,shade)
+     r(x,t,width,1,light);r(x+side,t,1,height,lit)
+     r(x+3,t-roof,Math.ceil(width/2),roof,front)
+     if(mode%3===0){r(x+6,t-9,1,8,shade);r(x+9,t-6,1,6,shade)}
+     const wind=mode%2===0?2:3
+     for(let j=t+3;j<y-1;j+=mode%2===0?4:5){
+        for(let i=x+side+2;i<x+width-1;i+=wind+1)
+          r(i,j,wind-1,mode===1?3:2,rnd()>.8?light:shade)
+        r(x+1,j,side-2,1,front)
+     }
+     if(mode===2)for(let i=x+side+3;i<x+width;i+=4)r(i,t+2,1,height-2,"#ffffff39")
+   }
+   for(let i=0;i<2;i++)for(let x=-8;x<w;x+=7+n(8)){
+     let width=7+n(10),height=(i===0?11+n(33):6+n(23))
+     if(rnd()>.89)height+=25
+     tower(x,horizon-4,width,height,i===0?k:sh,i===0?lit:m,n(4))
+   }
+   // A slender observation tower and the bridge sit on opposite banks.
+   const u=Math.floor(.078*w)
+   for(let x of [u,u+8])line(x,horizon-5,u+4,horizon-70,sh,2)
+   r(u+4,horizon-93,1,33,sh);r(u+3,horizon-77,3,16,lit)
+   for(let j=0;j<3;j++){r(u-4-j*2,horizon-69+4*j,17+j*4,4,sh);r(u+1,horizon-69+4*j,12+j*2,2,lit)}
+   r(0,horizon-6,w,6,k)
+   for(let j=0;j<w;j+=3)oval(j,horizon-6-n(3),3,2,sh)
+   r(0,horizon,w,h-horizon,grad(horizon,h*.38,[lit,water,f]))
+   for(let j=0;j<w*1.25;j++){
+     const x=n(w),y=horizon+n(.4*h)
+     r(x,y,2+n(15),1,Math.abs(x-X)<15+n(18)?"#fff7bf98":(j%3?"#fffbd043":"#30609012"))
+   }
+   for(let x of [w*.88,w*.97]){
+      const y=horizon+19
+      for(let i=2;i<34;i+=6){line(x,y-36+i*.6,x+i,y,lit);line(x,y-36+i*.6,x-i,y,lit)}
+      r(x-2,y-40,4,53,f);r(x,y-40,1,53,lit)
+   }
+   r(w*.8,horizon+19,w*.2,3,f);r(w*.8,horizon+18,w*.2,1,light)
+   for(let x=0;x<w;x+=9+n(11)){
+      const y=h*.99+n(28)
+      tower(x,y,13+n(18),Math.round(25+38*Math.sin(x*.025)**2+n(36)),f,sh,n(4))
+   }
+   for(let x=-12;x<w;x+=4){
+      const y=Math.round(h*.92-15*Math.sin(x*.041)-n(10))
+      oval(x,y+15,16,18,tr)
+      for(let j=0;j<7;j++)oval(x+n(10)-7,y+n(13),n(6)+3,4,j%3?leaf:k)
+   }
+   r(0,h*.71,w,h*.3,grad(h*.71,h*.3,["#19456300","#112d4e88"]))
+   r(0,0,w,h,night?"#42255626":"#caece320")
+   return c
+ }
+ function outside(c,sky,t,theme){
+   use(c);g.drawImage(sky,0,0);const w=c.width,h=c.height
+   for(let i=0;i<4;i++){
+     const x=(w*1.25+i*59+Math.floor(t/12))%(w+80)-45,y=h*.53+9+i*7
+     r(x-4,y,22,1,"#ffffff9c");r(x,y-1,14,1,ink);r(x+2,y-3,10,2,cream);r(x+5,y-4,5,1,"#f09a59")
+   }
+   for(let i=0;i<6;i++){
+     let x=Math.round(((i<3?.22:.92)*w+i*11-t/9+w)%w),y=Math.round(h*.248+Math.sin(t/22+i)*3+i%3*4),z=t%9>3?1:-1
+     for(let j of [-1,1])line(x,y,x+j*3,y-z*2,"#31546b")
+   }
+   for(let i=0;i<49;i++){
+     const x=Math.floor((i*184.63)%w),y=h*(.555+(i*53%31)/115)
+     if((i+Math.floor(t/3))%6<2){r(x-1,y,3,1,"#ffffe6");r(x,y-1,1,3,"#ffffe6")}
+   }
+ }
+ return {el,use,r,line,poly,oval,grad,ink,pine,cream,white,sun,letters,logo,skyline,outside,get ctx(){return g},rnd,n,randomize(s){seed=s}}
+})()
+
+</script>
+<script>
+/* The three founders. The portrait and the office sprite share the same face. */
+const People=(()=>{
+ const {el,use,r,line:L,poly:P,oval:O,ink:I,cream:C,white:W,sun:Y,pine}=Art
+ const pals=[
+   ['#2a91bc','#20588b','#84dfff','#194569','#32293b','#494056'],
+   ['#f89536','#bc4938','#ffe273','#823445','#732d37','#a84637'],
+   ['#8276c6','#4a4e96','#cdbafb','#363156','#253042','#43546a']
+ ]
+ const skin='#ffd5a2',shade='#e99877',pink='#ed876d'
+ function face(i,x,y,dir,blink,talk){
+   const g=Art.ctx;g.save();g.translate(x,y);g.scale(dir,1)
+   const [a,b,c,d,h,j]=pals[i]
+   if(i===1) {
+     O(-12,-11,8,8,I);O(-12,-11,7,7,h);O(-11,-13,6,4,j);r(-14,-17,5,1,'#ee8c50')
+     L(-16,-9,-10,-13,Y,3)
+   }
+   O(0,-1,15,15,I);O(0,-1,14,14,h)
+   if(i===1){r(-15,-1,6,11,I);r(-14,-1,4,10,h);r(-13,-3,2,10,j)}
+   O(2,3,12,11,I);O(2,3,11,10,shade);O(3,4,10,8,skin)
+   r(-5,5,16,5,skin);r(5,6,2,1,shade)
+   O(-10,5,3,4,I);O(-10,5,2,3,skin);r(-11,5,2,2,shade)
+   for(let ax of [-2,9]){
+     r(ax-2,7,4,2,pink)
+     if(!blink){
+       r(ax-2,2,4,4,W);r(ax-1,1,3,5,I);r(ax-2,1,4,1,I);r(ax,5,1,1,'#995048');r(ax-1,2,1,1,W)
+     }else r(ax-2,4,4,1,I)
+     L(ax-2,-2,ax+1,-2+(i===0&&ax===9?1:0),h)
+   }
+   if(talk){r(2,9,5,2,'#823644');r(3,10,3,1,'#ff9075')}
+   else {r(2,9,4,1,'#863a40');r(6,8,1,1,'#863a40')}
+   if(i===2){
+     for(let x of [-3,9]){
+       r(x-4,0,9,1,I);r(x-4,7,9,1,I)
+       for(let j of [-5,4])r(x+j,1,1,6,I)
+       r(x-3,1,1,2,W);r(x-2,1,1,1,W)
+     }
+     r(1,2,4,1,I);L(-11,1,-8,2,I)
+   }
+   if(i===0){
+     P([-14,-5,11,-9,12,-4,9,-6,5,-2,5,-5,-1,-1,0,-4,-5,1,-7,-1,-8,6,-13,0],h)
+     O(-1,-8,15,10,I);O(-1,-8,14,9,b);O(0,-10,12,6,a)
+     r(-9,-16,9,1,c);r(-12,-14,5,2,c);r(-2,-19,4,2,I)
+     P([2,-16,8,-15,12,-12,13,-7,1,-6],c)
+     r(5,-13,3,3,W);r(4,-11,5,2,W);r(6,-11,1,2,a)
+     P([-14,-6,8,-9,17,-8,21,-6,20,-3,13,-3,8,-4,-11,0,-14,0],I)
+     P([-13,-6,6,-8,16,-7,20,-5,10,-5,-11,-1],a)
+     L(-10,-6,6,-8,c);r(11,-7,6,1,c);r(-11,-4,4,2,b)
+     r(-12,1,4,2,h)
+   } else if(i===1) {
+     P([-14,-3,-12,-10,-5,-14,7,-13,13,-7,14,1,11,-1,5,-5,0,-2,-5,0,-8,6,-11,1],h)
+     P([-14,-4,-10,-12,-4,-14,5,-13,10,-11,13,-6,9,-7,5,-10,-1,-7,-5,-3,-10,0,-9,-4],j)
+     r(-9,-11,4,2,'#e5734c');r(-5,-12,4,1,'#f0874d');r(6,-10,2,1,'#f0874d')
+     L(-10,-3,-7,-6,Y,2);L(-8,-2,-5,-5,C);r(-11,8,2,3,Y)
+   }else{
+     P([-15,0,-17,-5,-14,-6,-16,-9,-10,-9,-11,-15,-5,-14,-2,-18,2,-15,10,-16,10,-13,15,-13,14,-9,17,-5,12,0,10,-5,6,-3,7,-6,1,-3,1,-7,-4,-3,-6,-5,-8,3,-11,0],I)
+     P([-14,-5,-11,-7,-13,-8,-8,-9,-9,-13,-4,-12,-1,-16,2,-13,8,-14,7,-11,13,-12,12,-8,14,-6,11,-4,10,-8,7,-5,7,-9,0,-6,2,-9,-5,-5,-6,-7,-10,-1],h)
+     P([-12,-6,-7,-10,-8,-12,-4,-11,0,-14,2,-11,7,-13,4,-9,-1,-10,-5,-7,-6,-9],j)
+     r(-6,-11,3,1,'#73859b');r(-11,-7,2,1,'#73859b')
+   }
+   g.restore()
+ }
+ function portrait(c,i,talk=false,transparent=false){
+   c.width=64;c.height=64;const g=use(c),[a,b,hi,d]=pals[i]
+   if(!transparent){r(0,0,64,64,Art.grad(0,64,[b,a,hi]))
+   for(let y=0;y<64;y+=4)for(let x=0;x<64;x+=4)r(x+(y%8?2:0),y,2,2,'#fff9c629')
+   P([0,61,61,0,64,0,64,9,9,64,0,64],'#ffffff22')
+   }
+   g.translate(31,0);g.scale(1.25,1.25)
+   P([-20,52,-18,41,-8,35,-8,31,7,31,9,36,17,40,20,53],I)
+   P([-18,52,-16,42,-7,36,7,36,16,41,18,53],b)
+   P([-17,52,-15,42,-8,38,5,39,12,40,15,53],a)
+   P([-7,36,7,35,6,40,1,49],C)
+   P([-5,34,5,34,4,39,1,41,-4,39],shade)
+   if(i===2){
+     P([-8,34,-4,40,1,43,-4,46,-11,38],W);P([6,34,10,39,6,46,2,43],W);r(0,43,4,7,d)
+   }else{
+     P([-10,32,-16,36,-11,42,0,47,-5,39],d);P([-11,33,-15,36,-9,40,-1,44,-5,38],hi)
+     P([8,33,13,37,6,41,2,46],b)
+     r(-5,44,1,6,C);r(8,43,1,7,C)
+   }
+   L(-15,42,-18,48,hi,2);L(-12,47,-10,52,b,2)
+   face(i,0,22,1,false,talk)
+ }
+ function sprite(i,x,y,dir,t,active=false){
+   const g=Art.ctx
+   const [a,b,c,d]=pals[i],blink=(t+i*13)%43<2,up=(t+9*i)%24>=13?1:0
+   g.save();g.translate(x,y);g.scale(dir,1)
+   O(0,0,14,4,'#3b1e3640');O(0,0,9,2,'#3618374a')
+   for(let side of [-1,1]){
+     const x=side*5
+     r(x-3,-12,7,12,I);r(x-2,-12,4,8,'#375272')
+     r(x-3,-4,9,5,I);r(x-2,-3,7,3,C);r(x-2,-3,4,2,b)
+   }
+   g.translate(0,-up)
+   O(0,-16,10,10,I);r(-9,-18,19,10,I);r(-8,-18,17,8,b);r(-7,-21,14,9,a)
+   P([-4,-22,6,-22,1,-14],C);r(1,-16,1,5,b)
+   const hand=active?2:(t%20>14?1:0)
+   r(7,-20-hand,6,9,I);r(8,-20-hand,4,7,a);O(12,-15-hand*2,3,3,I);O(12,-15-hand*2,2,2,skin)
+   r(-11,-20,7,10,I);r(-10,-20,5,9,b);r(-10,-19,5,5,a);r(-10,-19,2,4,c)
+   O(-7,-11,3,3,I);O(-7,-11,2,2,skin)
+   if(i===1){r(-6,-14,1,3,C);r(5,-14,1,3,C)}
+   if(i===2){P([-3,-21,2,-15,6,-21],d);r(2,-15,2,3,d)}
+   face(i,0,-32,1,blink,active&&t%21>15)
+   g.restore()
+ }
+ function staff(x,y,i,t){
+   const g=Art.ctx;g.save();g.translate(x,y)
+   const hair=['#673843','#29314c','#9c4b2d','#49325c'][i%4],shirt=['#448ea4','#aa664d','#f1c260','#aca7e1','#5fc4a5'][i%5]
+   O(0,0,10,3,'#35152e42');r(-6,-8,12,9,I);r(-5,-2,4,2,C);r(2,-2,4,2,C)
+   O(0,-11,8,8,I);O(0,-11,7,7,shirt);r(-6,-9,13,3,shirt)
+   if((i+t)%25>14)r(6,-12,3,4,skin)
+   O(0,-22,10,10,I);O(0,-22,9,9,hair);O(1,-19,7,6,skin);r(-5,-25,12,3,hair);r(-6,-22,3,3,hair)
+   r(-2,-20,2,3,I);r(4,-20,2,3,I);r(0,-15,2,1,'#a54e48')
+   if(i%2){O(-5,-30,4,4,hair);r(-2,-30,3,2,Y)}
+   else {r(-5,-28,7,1,'#ffffff60');r(-7,-27,4,1,'#ffffff50')}
+   g.restore()
+ }
+ return {portrait,sprite,staff}
+})()
+
+</script>
+<script>
+
+/* In order of joining. Keep an employee's colours and workstation between chapters. */
+const Crew=(()=>{
+ const {r,oval:O,line:L,poly:P,ink:I,white:W,cream:C,sun:Y}=Art
+ const list=[["董瑶","项目运营","code","在整理活动排期","报到时我带了自己做的工具。交接清单里分开写了原来的和进公司后做的。"],
+ ["杜青","现场技术","test","在复查现场清单","客户要加一个环节。咱们先看仓库里有没有能临时顶上的设备。"],
+ ["唐可","客户联络","call","在接主办方电话","客户改到周六了。我得请对方把日期发在群里，再把同事的班次排开。"],
+ ["余川","活动执行","pack","在装现场物料","多出来的那一箱是给隔壁校区的，两个地址只差三个字。"],
+ ["方舟","现场支持","carry","在送回工具箱","空箱也要清点。上次那张大家找了半天的签收单就夹在盖子里。"],
+ ["黎晓","产品设计","draw","在改预约页面","临时取消要扣多少钱？我把这行字移到付款按钮上面了。"],
+ ["季涵","财务","calc","在核对到账明细","营业执照上的数字是认缴额。我看的这张银行回单，才是进账。"],
+ ["邱澄","网站开发","code","在更新排期","网页上写的时间和合同要一样。上回我们忘了把旧日期改掉。"],
+ ["陶敏","采购","stamp","在核对采购单","第一批物料是谁签收的？我找到了周朗留的那张小票。"],
+ ["南乔","现场统筹","test","在核对交付清单","现场临时加了两项。白纸黑字签一下，回来报账容易多了。"],
+ ["任飞","商务","call","在跟进大客户","对方想签独家。我先问清楚，是这所学校，还是整个大学城？"],
+ ["安宁","项目协调","file","在递送签字页","合同正文改过一次。签字前我会再查一遍骑缝处的版本号。"],
+ ["肖桐","排期专员","calc","在排周末班次","同一天来了三份预约。再接一场，就得找外援了。"],
+ ["贺楠","平面设计","draw","在画社团海报","新字体很好看。我先翻一下授权，看看能不能印在客户的海报上。"],
+ ["何嘉","客户支持","call","在做远程演示","我把相邻的预约信息都遮住了，屏幕上只留这一场。"],
+ ["金然","软件测试","code","在检查预约表单","测试用的是我自己编的名字，正式名单另放。"],
+ ["高阳","物料管理","pack","在给器材贴编号","临时借来的和自己买的放两排，明早我还得去还。"],
+ ["林漫","人事","stamp","在整理入职档案","工牌比劳动合同早了几天。我把实际到岗的那天记在名册里。"],
+ ["冯夏","技术助理","test","在调试现场设备","我留了备用线。我们第一次放电影时，音画差了半拍。"],
+ ["邵晨","财务分析","calc","在核算本月毛利","回购那一页的承诺人是谁？公司账户和个人账户要分开看。"],
+ ["路远","后勤","pack","在打包备用电源","白天借出去一块，晚上回来了两块，得弄清楚多的那块是谁的。"],
+ ["岳宁","合同管理","stamp","在登记用印记录","审批页、签字页和寄走的版本要能对上。我给这一份留了编号。"],
+ ["余洛","驻场执行","carry","在运送器材箱","箱子上黄色的签收条得留到活动结束，别提前撕。"],
+ ["萧明","新人培训","file","在发岗位手册","手册里原来有学生照片，我换成了示意图。"],
+ ["陶然","仓储","carry","在转运活动物料","客户寄存在这儿的和下场要用的，暂时分两处放。"],
+ ["苏唯","行政","file","在送会议材料","我只把这次会议要看的页码印出来，收回时再按份数点一遍。"],
+ ["罗乔","法务","file","在核对股东名册","白板上的名字留着做纪念。这次谁来开会，我得对着股东名册确认。"]]
+ function assign(){
+   const p=project()
+   list[0][1]=['平台运营','摄影统筹','设备调度'][p.index]
+   list[1][1]=['票务支持','数码后期','调音师'][p.index]
+   list[1][3]='在'+p.work;list[1][4]=p.detail
+   list[2][4]=p.client+'问咱们下周还有没有空。我翻出第一张订单，报价到现在已经改过好几轮了。'
+ }
+  const keys=['code','test','call','pack','draw','calc','stamp','file','carry']
+ const colors=['#419bd5','#2eaa9a','#e26e63','#eda046','#ac81d6','#67ae58','#6876b9','#ecaa54','#549ba5']
+ const hues=['#463954','#3c3140','#88432c','#553346','#2b4056','#754945','#253249','#884552','#403340']
+ const light=['#ffd8a7','#f3bd88','#f7c399','#d99772','#ffddb8']
+ const action2={code:'在敲键盘',test:'在核对清单',call:'在记下客户反馈',pack:'在贴物料标签',draw:'在画定位线',calc:'在按计算器',stamp:'在比对两份文件',file:'在查看签字栏',carry:'在清点箱内物件'}
+ const unit=i=>list[i][2]
+ const facing=(i,t)=>Math.floor((t+i*11)/(26+i%6))%2
+ const idle=(i,t)=>{
+   if(['file','carry'].includes(unit(i)))return -1
+   const frame=(t+i*17)%(88+(i%5)*9)
+   return frame<14?frame:-1
+ }
+ function motion(i,t,moving){
+   if(moving)return list[i][3]
+   if(idle(i,t)>=0)return ['在喝水','在活动肩膀','在整理头发','在擦汗'][i%4]
+   return facing(i,t)?action2[unit(i)]:list[i][3]
+ }
+ function team(l,project){
+   const staff=[]
+   if(l<2)return staff
+   // First two bays are the original hires. Only the walking lanes cross the front.
+   const add=(id,left,x,y,route=null)=>staff.push({id,dir:left?1:-1,x,y,route,base:[x,y]})
+   let p=(id,left,d,a)=>{const pt=project(left?a:d,left?d:a);add(id,left,...pt)}
+   for(let side=0;side<2;side++){
+     let left=side===0
+     const ids=left?[0,1,5,7,9]:[2,3,6,8,10]
+     for(let k=0;k<(l===2?2:5);k++)p(ids[k],left,247,(l===2?48:29)+k*(l===2?79:41))
+     if(l===4)for(let k=0;k<5;k++)p(12+side*5+k,left,311,35+45*k)
+   }
+   const walk=(i,sign,u,v,w,z,span)=>{
+     const b=project(u,v),end=project(w,z)
+     add(i,sign===1,...b,{end,span})
+   }
+   if(l===2)walk(4,1,180,265,264,183,40)
+   if(l===3){walk(4,1,111,293,207,293,37);walk(11,-1,293,191,293,104,42)}
+   if(l===4){
+     walk(4,1,221,352,276,352,35)
+     walk(11,-1,352,220,352,270,30)
+     walk(22,1,45,351,99,351,42)
+     walk(23,-1,351,46,351,99,30)
+     walk(24,1,141,351,183,351,31)
+     walk(25,-1,351,140,351,182,34)
+     walk(26,1,247,279,283,246,36)
+   }
+   return staff.sort((a,b)=>a.id-b.id)
+ }
+ function position(e,t){
+   if(!e.route)return
+   const {end,span}=e.route,hold=18+(e.id*5)%16
+   let s=(t+e.id*19)%((span+hold)*2),back=s>=span+hold
+   s%=span+hold
+   const f=back?1-Math.min(1,s/span):Math.min(1,s/span)
+   e.x=Math.round(e.base[0]+(end[0]-e.base[0])*f);e.y=Math.round(e.base[1]+(end[1]-e.base[1])*f)
+   e.dir=(end[0]>e.base[0]?1:-1)*(back?-1:1);e.walk=s<span
+ }
+ function person(e,t,icon=false){
+   let {x,y,id:i,dir,walk}=e
+   const g=Art.ctx;g.save();g.translate(x,y);g.scale(dir,1)
+   const u=t+i*19,kind=unit(i),body=colors[keys.indexOf(kind)],skin=light[(i*3)%5],hair=hues[(i*7)%9],style=i%9
+   const phase=Math.floor(u/(2+i%3)),step=walk?Math.round(3*Math.sin(u*.8)):0
+   if(!icon)O(0,0,10,3,'#38203946')
+   for(let s of [-1,1]){
+     let a=s*(4+step),b=s*step>0?-1:0
+     r(a-2,-8,5,8+b,I);r(a-2,-3+b,6,4,I);r(a-1,-2+b,4,2,C)
+   }
+   const bounce=walk?Math.floor(Math.abs(Math.cos(u*.8))*2):+(u%(23+i%7)<7)
+   g.translate(0,-bounce)
+   O(0,-11,8,8,I);O(0,-11,7,7,body);r(-6,-10,13,5,body);r(-5,-7,11,2,'#203f574e')
+   P([-3,-17,4,-17,1,-11],C);r(1,-11,1,4,I)
+   if([1,3,6].includes(style)){r(-6,-14,2,7,C);r(4,-14,2,7,C)}
+   if(style===0||style===5)r(-6,-14,12,3,body)
+   // Hair, faces, spectacles, hard hats and headsets.
+   if(style===0||style===4||style===8){O(-6,-31,5,5,I);O(-6,-31,4,4,hair);r(-4,-32,3,2,Y)}
+   if(style===6||style===8){O(-8,-19,4,7,I);O(-9,-20,3,6,hair)}
+   O(0,-23,10,10,I);O(0,-23,9,9,hair);O(1,-20,7,6,skin);r(-6,-26,14,4,skin)
+   r(-8,-25,4,5,hair);r(-6,-27,12,2,hair)
+   if(style%2===0){P([-8,-26,3,-29,6,-26,-2,-23,0,-26,-6,-22],hair);r(-7,-29,6,1,'#ffffff60')}
+   else {r(-5,-26,11,2,hair);r(-4,-25,1,2,hair);r(-7,-29,8,2,'#ffffff40')}
+   if(style===2||style===7){P([-9,-26,-10,-33,-5,-31,0,-36,2,-31,7,-34,8,-27],I);r(-5,-31,10,4,hair)}
+   if(kind==='pack'||kind==='carry'){
+     O(0,-28,10,6,I);O(0,-28,9,5,body);r(-9,-28,21,4,I);r(-8,-27,20,2,Y);r(1,-32,4,4,C)
+   }
+   for(let eye of [-2,4]){
+     const blink=u%(33+i%7)<2
+     r(eye,-21,2,blink?1:3,I);if(!blink)r(eye,-21,1,1,W)
+     if(kind==='test'||i%4===0){r(eye-2,-23,6,1,I);r(eye-2,-18,6,1,I);r(eye-2,-23,1,5,I);r(eye+3,-23,1,5,I)}
+   }
+   if(kind==='test'||i%4===0)r(1,-22,2,1,I)
+   r(0,-16,3,1,'#a54540')
+   if(kind==='call'||kind==='code'&&i!==0){r(-9,-28,2,9,'#b0cedd');r(-11,-24,5,7,I);r(-10,-23,3,5,body);L(-9,-19,-5,-16,I);r(-6,-17,4,2,I)}
+   if(style===0||style===3)r(-7,-25,3,1,'#ffda62')
+   if(icon){g.restore();return}
+   const hand=(sx,sy,tx,ty)=>{
+     L(sx,sy,tx,ty,I,4);L(sx,sy,tx,ty,body,3);O(tx+1,ty+1,2,2,I);r(tx,ty,3,3,skin)
+   }
+   const stop=idle(i,t)
+   if(stop>=0){
+     const z=Math.min(4,stop,13-stop)
+     if(i%4===0){
+       const h=-14-z
+       hand(-7,-13,-6,h);hand(5,-12,7,-8)
+       r(-9,h-2,9,8,I);r(-8,h-1,7,6,'#ffb444');r(-8,h-1,7,2,W);r(-11,h,3,4,C)
+     }else if(i%4===1){
+       for(const dir of [-1,1])hand(6*dir,-13,(14-z)*dir,-16-3*z)
+     }else if(i%4===2){
+       hand(-6,-13,-10,-17-3*z);hand(5,-12,8,-10)
+     }else{
+       hand(-6,-13,-6,-16-2*z);hand(6,-13,8,-10)
+       r(-9,-19-2*z,7,5,I);r(-8,-18-2*z,5,3,W)
+     }
+   }else if(e.route){
+     let lift=walk?0:facing(i,t)?3:0
+     if(kind==='carry'){
+       r(0,-15-lift,16,13,I);r(1,-14-lift,14,11,'#cb824b');r(1,-14-lift,14,3,'#ffc477');r(6,-14-lift,4,6,C);r(10,-7-lift,4,2,C)
+     }else{
+       r(1,-17-lift,12,14,I);r(2,-16-lift,10,12,Y);r(5,-19-lift,9,13,I);r(6,-18-lift,7,11,W)
+       for(let a of [14,12,10])r(7,-a-lift,4,1,'#659492')
+     }
+     hand(-6,-13,2,-8-lift);O(14,-8-lift,2,2,skin)
+   }else if(kind==='call'){
+     hand(-8,-13,-11,-20+phase%2);hand(6,-12,10,-10-3*(phase%2))
+   }else if(kind==='test'){hand(-6,-13,1,-8);hand(6,-14,9,-14-(phase%3))}
+   else if(kind==='draw'||kind==='stamp'){hand(-6,-12,1,-9);hand(5,-12,10,-12-(phase%3)*2)}
+   else {hand(-6,-12,1,-9-(phase%2)*2);hand(5,-12,9,-9-((phase+1)%2)*2)}
+   g.restore()
+ }
+ function workstation(e,t){
+   const {x,y,id:i,dir}=e
+   const g=Art.ctx;g.save();g.translate(x,y);g.scale(dir,1)
+   const kind=unit(i),u=t+13*i,phase=Math.floor(u/(3+i%3))
+   // Keep the face clear. The desk edge sits under the hands.
+   for(let j of [0,20]){r(j,-5,3,11,I);r(j+1,-5,1,10,'#87a299')}
+   P([-4,-7,8,-13,27,-8,27,-4,16,2,-4,-3],I)
+   P([-3,-7,9,-12,26,-8,16,-2],kind==='test'?'#9ed3d1':'#ffe8aa')
+   P([-3,-6,16,-1,16,1,-3,-4],'#cd8f60');L(16,0,25,-5,'#80534a')
+   if(kind==='code'||kind==='call'){
+     r(15,-12,4,5,I);r(10,-24,15,14,I);r(11,-23,13,11,'#315270')
+     if(kind==='code'){
+       for(let j=0;j<4;j++)r(12,-21+2*j,3+((j*7+phase)%8),1,['#b9f887','#75f4dc',C,'#82acf3'][j])
+       if(phase%2)r(14,-14,3,1,W)
+     }else for(let k=0;k<5;k++){let a=1+(phase+k*3)%7;r(12+2*k,-17-Math.floor(a/2),1,a,'#a4eee8')}
+     L(2,-8,10,-6,I,2);r(5,-8,2,1,C);r(7,-7,2,1,C)
+   }else if(kind==='test'){
+     r(9,-10,16,4,I);r(17,-22,3,12,I);r(10,-24,11,6,I);r(11,-23,9,4,Y)
+     r(11,-19,4,2,I);r(10,-11,9,2,'#94e5d4');const off=u%12
+     if(off<8){r(12,-17+off,6,1,'#ff734f');r(19,-23,2,2,'#ff463e')}
+     else r(18,-23,2,2,'#b9fc6f')
+   }else if(kind==='pack'){
+     r(9,-19,15,12,I);r(10,-18,13,10,'#c77d48');r(10,-18,13,2,'#f9bb6d');r(15,-18,3,6,'#fae6c3')
+     if(phase%5>=2){r(17,-13,5,4,W);r(18,-12,3,1,I)}
+     r(10+(phase%5)*2,-20,5,3,'#e66247')
+   }else{
+     P([4,-9,12,-12,23,-9,15,-5],W)
+     for(let j=0;j<3;j++)r(10+j,-10+j,7,1,'#94a7a5')
+     if(kind==='calc'){
+       r(12,-20,12,12,I);r(13,-19,10,10,'#598688');r(14,-18,8,3,'#b7eb96')
+       for(let j=0;j<6;j++)r(14+j%3*3,-14+Math.floor(j/3)*2,2,1,(phase+j)%6===1?Y:W)
+       r(4,-9,4,2,'#378499')
+     }else if(kind==='draw'){
+       const x=8+Math.round(4*Math.sin(u*.45))
+       L(x+4,-18,x,-9,I,2);L(x+5,-18,x+1,-10,Y)
+       r(19,-17,5,9,I);r(20,-16,3,7,'#da7961');L(20,-15,18,-20,'#35838b')
+     }else{
+       const h=-11-(phase%4===1?0:5)
+       if(phase%4>=1)r(11,-10,4,3,'#e56345')
+       r(10,h,7,3,I);r(12,h-3,4,4,'#a7373a');r(20,-12,5,4,'#b34544')
+     }
+   }
+   g.restore()
+ }
+ function card(c,i,t=0,walk=false){
+   c.width=50;c.height=46;Art.use(c);r(0,0,50,46,'#d9ecbf')
+   for(let k=0;k<50;k+=4)r(k,0,2,46,'#fffbe649')
+   const e={id:i,x:19,y:41,dir:1,route:['file','carry'].includes(unit(i))}
+   e.walk=walk
+   person(e,t);if(!e.route)workstation(e,t)
+ }
+ function draw(staff,t){
+   for(const e of staff)position(e,t)
+   for(const e of [...staff].sort((a,b)=>a.y-b.y)){
+     person(e,t)
+     if(!e.route)workstation(e,t)
+   }
+ }
+ return {assign,list,team,draw,card,motion,position}
+})()
+
+</script>
+<script>
+
+/* Five sets share the first whiteboard, the prototype, the loading dock and the cat. */
+function Studio(env){
+ const {lv,mid,N,items,xy,table,slab,tile,wall,sample,plant,mug,pc,boxes,couch,desk,wood,birch,steel,teal,chalk,facts}=env
+ const {r,oval:O,poly:P,line:L,letters:T,ink:I,cream:C,pine:G,white:W,sun:Y}=Art
+ const walnut=['#c58860','#975435','#5b3d39'],cherry=['#a85b42','#713a34','#492f38'],ice=['#d5f5e5','#8cbdbf','#47798e']
+ const charts=['#143c45','#633841','#153f52','#123b45','#272849']
+ const rugs=[null,['#9d5937','#ecab53','#ffe0a5','#d88844'],['#184268','#3682ae','#afe3ea','#266793'],['#0e4548','#268673','#ecd286','#285a58'],['#4c2537','#943e47','#ecad69','#7d334b']]
+ const actorPos=[
+  [[106,58],[49,108],[178,94]],[[110,78],[44,111],[182,94]],
+  [[121,58],[42,109],[181,88]],[[111,64],[41,112],[184,96]],[[108,66],[41,114],[188,96]]
+ ][lv]
+ function carpet(){
+   if(!lv)return
+   if(lv>=2){
+     for(const [s,c] of [[0,['#5f9d9a','#6496af','#5e6592'][lv-2]],[1,['#5386a7','#307f81','#366477'][lv-2]]]){
+       const b=(a,d,w,h,color)=>s?tile(d,a,h,w,0,color):tile(a,d,w,h,0,color)
+       b(0,225,s?N:225,N-225,c)
+       for(let i=230;i<N;i+=10)b(0,i,s?N:225,1,'#adf1f226')
+       b(0,225,225,1,'#24415b');b(0,227,225,2,'#fff3b7')
+       for(let k=10;k<210;k+=27)b(k,N-5,11,2,'#d0dfbb74')
+       if(lv===4){
+         b(0,283,277,2,'#132e466f');b(0,285,277,1,'#e2d79f')
+         for(let i=0;i<270;i+=16)b(i,288,5,2,'#ffdef655')
+       }
+     }
+     tile(225,225,N-225,N-225,0,lv===4?'#435a70':'#5b9c98')
+     for(let k=230;k<N;k+=12){tile(225,k,N-225,1,0,'#ffffff13');tile(k,225,1,N-225,0,'#ffffff13')}
+     if(lv>2){
+       tile(N-58,N-58,52,52,0,'#203a45');tile(N-56,N-56,48,48,0,'#eace89')
+       tile(N-54,N-54,44,44,0,lv===4?'#832e48':'#297b70')
+       for(let [a,b] of [[-10,-3],[-3,-3],[4,-3],[-3,-10]])tile(N-30+a,N-30+b,6,6,0,'#f2d994')
+     }
+   }
+   const [a,b,c,d]=rugs[lv]
+   for(let [j,color] of [[0,a],[2,b],[5,c],[7,d]])tile(34+j,43+j,154-2*j,137-2*j,0,color)
+   if(lv===2){
+     for(let k=55;k<170;k+=10){
+       tile(k,51,1,121,0,'#6bd7ea50');tile(43,k,135,1,0,'#99dfcc3a')
+     }
+   }else{
+     for(let k=42;k<181;k+=9){tile(k,52,4,2,0,c);tile(k,169,4,2,0,c)}
+     if(lv===4)for(let u=47;u<=178;u+=13)for(let v=63;v<164;v+=12)tile(u,v,2,2,0,'#e8a38757')
+   }
+ }
+ function product(x,y,size){
+   const g=Art.ctx;g.save();g.translate(x,y);g.scale(size,size);sample(0,0);g.restore()
+ }
+ function file(x,y,clr='#ff6950'){
+   r(x,y-11,12,12,I);r(x+1,y-10,10,10,clr);r(x+3,y-12,9,10,W)
+   for(let j=0;j<3;j++)r(x+4,y-10+j*2,5,1,'#737f7c')
+ }
+ function rack(u,v,w,l,top,face=steel){
+   slab(u,v,w,l,0,top,face)
+   for(let i=0;i<l-3;i++){
+     const [x,y]=xy(u+w,v+2+i,3)
+     r(x,y-top+6,1,top-6,charts[lv]);r(x,y-top/2+3,1,1,face[0])
+     for(let j=0;j<2;j++){
+       const yy=y-1-j*(top/2-1)
+       if(i%6<5){
+         r(x,yy-11-i%2,1,11+i%2,['#df8358','#ebce85','#8dbfb3','#92a5ba','#e5c296'][Math.floor(i/6)%5])
+         if(i%6>0&&i%6<4)r(x,yy-7,1,4,W)
+       }
+     }
+   }
+ }
+ // Self-standing instrument/display facing into the room.
+ function display(x,y,w,h,kind){
+   for(let dx of [6,w-7]){
+     let b=y-Math.round(dx/3);r(x+dx,b-6,3,10,I);r(x+dx-4,b+2,10,2,I)
+   }
+   for(let j=0;j<w;j++){
+     const top=y-h-Math.round(j/3)
+     r(x+j,top,1,h,I);if(j>0&&j<w-1)r(x+j,top+1,1,h-2,'#7f9292')
+     if(j>2&&j<w-3)r(x+j,top+3,1,h-6,kind==='pitch'?'#fffae1':'#153a50')
+   }
+   const draw=(u,v,c,hh=1)=>r(x+u,y-h+v-Math.round(u/3),1,hh,c)
+   if(kind==='pitch'){
+     for(let j=6;j<w-6;j++){
+       draw(j,h-7,G)
+       if(j%10<7&&j>10){
+         let a=Math.floor(j/10)*3+1
+         draw(j,h-7-a,j%20>9?'#378879':'#75b797',a)
+       }
+       draw(j,Math.round(h*.57-j*.2+Math.sin(j/7)*2),'#e26843',2)
+     }
+     for(let j=7;j<29;j++)draw(j,6,G,3)
+   }else{
+     for(let j=4;j<w-4;j++){
+       if(j%6===0)draw(j,4,'#2a5460',h-8)
+       for(let k=10;k<h-4;k+=7)draw(j,k,'#326074')
+       draw(j,Math.round(h/2+Math.cos(j/4)*5+Math.sin(j/2)*2),'#7bedc9',2)
+     }
+     for(let j=8;j<w*.45;j++)draw(j,6,Y,2)
+   }
+ }
+ function prep(){
+   table(8,117,36,79,19,birch)
+   file(...xy(24,127,20))
+   product(...xy(21,150,20),.78)
+   document(13,163,20,'#48a792');mug(...xy(29,188,20),Y)
+   plant(...xy(17,203),.56)
+ }
+ function fixture(){
+   if(!lv){
+     couch();boxes(71,192,2);boxes(96,196,1);plant(...xy(125,210),.67)
+     slab(136,195,35,23,0,11,teal);slab(139,198,17,13,11,4,chalk);slab(139,198,17,13,15,1,wood);mug(...xy(163,205,12),Y)
+     return
+   }
+   // The first registration document remains by the rear shelf.
+   wall(1,10,18,48,19,'#8b5c46');wall(1,11,16,49,17,W);wall(1,13,12,62,2,'#de7352')
+   for(let j=0;j<4;j++)wall(1,13,10,52+j*2,1,'#ad976b')
+   if(lv===1){
+     prep();boxes(32,58,1);boxes(191,62,2);boxes(172,178,1);boxes(98,191,2)
+     const [x,y]=xy(67,192)
+     for(let i of [0,28])O(x+i-8,y+9,3,3,I)
+     slab(48,183,36,23,4,5,wood);slab(48,183,3,23,9,16,steel);slab(55,186,23,16,9,12,birch)
+     tile(65,186,4,16,21,C);plant(...xy(140,206),.73)
+   }
+   if(lv===2){
+     table(7,119,32,78,22,ice)
+     display(...xy(9,188,25),52,26,'scope')
+     slab(11,124,20,13,22,20,steel)
+     let [x,y]=xy(12,136,40)
+     r(x,y,13,11,I);r(x+1,y+1,11,6,'#40a898');r(x+3,y+2,5,2,W)
+     for(let k=0;k<3;k++)r(x+2+k*4,y+8,2,2,k===1?Y:'#7ddad4')
+     product(...xy(31,151,23),.62);mug(...xy(32,180,22),Y)
+     rack(65,189,24,27,33,ice)
+     slab(98,184,48,26,0,14,steel)
+     for(let j=0;j<2;j++)product(...xy(109+22*j,197,15),.63)
+     slab(185,59,25,22,0,26,ice)
+     plant(...xy(195,72,26),.53)
+   }
+   if(lv===3){
+     slab(4,115,46,85,0,4,walnut)
+     display(...xy(17,195,11),76,49,'pitch')
+     slab(41,144,15,15,3,22,walnut)
+     slab(40,143,18,17,24,5,wood);mug(...xy(46,153,29),W)
+     plant(...xy(48,196),.7)
+     for(let i of [0,1]){slab(68+31*i,188,26,25,1,8,teal);slab(68+31*i,208,26,5,6,15,teal)}
+     slab(132,189,26,20,1,10,birch);mug(...xy(145,197,12),C)
+     slab(178,60,35,18,0,23,walnut);plant(...xy(201,70,23),.55)
+   }
+   if(lv===4){
+     for(let v of [121,159])rack(6,v,28,36,39,walnut)
+     plant(...xy(21,137,39),.48);file(...xy(16,172,39))
+     slab(63,182,29,28,0,27,steel)
+     let [x,y]=xy(63,210,27)
+     P([x+2,y+3,x+26,y+11,x+26,y+33,x+2,y+25],I)
+     P([x+3,y+4,x+25,y+11,x+25,y+31,x+3,y+24],'#4b6263')
+     O(x+14,y+17,6,6,I);O(x+14,y+17,4,4,'#98aba2');r(x+13,y+13,2,7,I)
+     slab(106,187,38,22,0,15,walnut);file(...xy(112,200,16),'#db5c3e');mug(...xy(136,202,16),Y)
+     rack(184,49,26,28,34,walnut)
+     // Brass framed low glass partitions with a doorway in the centre.
+     for(let dir of [-1,1])for(let j=0;j<=62;j++){
+       const x=mid+dir*(158-j),y=Math.round(88+(276+j)/3)
+       r(x,y-20,1,21,'#6dcdcf45')
+       if(j%31===0){r(x-1,y-23,3,24,I);r(x,y-22,1,21,'#d69c63')}
+       r(x,y-21,1,2,'#efc181');r(x,y-1,1,1,I)
+       if(j%31<4)r(x,y-19,1,15,'#eff6ea47')
+     }
+   }
+ }
+ function document(u,v,z,c){
+   tile(u,v,19,14,z,c);tile(u+2,v+1,15,12,z+1,W)
+   for(let j=3;j<10;j+=2)tile(u+5,v+j,9,1,z+1,'#789194')
+   tile(u+12,v+9,4,4,z+1,'#dc5d45')
+ }
+ function makeDesk(){
+   if(!lv){desk();return}
+   let pt
+   if(lv===1){
+     table(66,90,98,53,24,birch)
+     tile(70,94,89,45,24,'#fff2c6')
+     slab(75,100,19,17,24,13,wood);tile(83,100,4,17,37,C)
+     pt=xy(106,110,24)
+     document(125,118,25,'#cf643f');document(143,107,25,'#2e8179')
+     const [x,y]=xy(143,100,25);r(x-6,y-4,12,4,I);r(x-4,y-6,9,4,'#d44738');r(x-2,y-12,5,8,'#9b4132')
+     mug(...xy(95,132,24),'#f2884d')
+   }else if(lv===2){
+     table(60,83,101,64,23,ice)
+     tile(80,96,66,44,23,'#125967')
+     for(let j=0;j<10;j++)tile(82+j*6,96,1,44,23,'#388a8f')
+     for(let j=0;j<7;j++)tile(80,98+j*6,66,1,23,'#459799')
+     for(let k=0;k<3;k++)tile(97+k*5,114,3,9,23,Y)
+     pc(...xy(80,117,23),1,false)
+     pt=xy(117,110,24)
+     slab(138,99,13,18,23,6,steel)
+     slab(141,103,6,6,29,13,ice)
+     for(let j=0;j<4;j++)tile(130+5*j,131,2,10,24,j%2?Y:'#e97546')
+   }else{
+     const isBoard=lv===4,p=isBoard?cherry:walnut
+     table(61,85,113,65,24,p);tile(65,89,105,57,24,isBoard?'#c58258':'#f0c186')
+     tile(68,92,99,51,24,p[0])
+     for(let z=0;z<3;z++)tile(74+31*z,123,23,15,24,isBoard?'#334b48':'#64433c')
+     pt=xy(89,110,24)
+     document(119,114,25,isBoard?'#a53536':'#f5ce77');document(137,111,25,G)
+     if(isBoard){
+       file(...xy(141,99,24))
+       let [x,y]=xy(110,133,25)
+       r(x-8,y-4,16,5,I);r(x-7,y-4,14,3,'#d3462e');r(x-4,y-8,9,5,'#a83636')
+       O(x,y-10,4,5,I);O(x,y-10,3,4,'#d64b3d');r(x-1,y-12,2,1,C)
+     }else{
+       slab(104,102,20,14,24,6,chalk);let [x,y]=xy(105,116,29)
+       r(x+4,y,7,5,I);r(x+6,y+1,3,3,'#59e3f6')
+       const [xx,yy]=xy(156,103,24)
+       r(xx-5,yy-12,12,13,I);r(xx-4,yy-11,10,10,'#c4f5df')
+       for(let k=0;k<3;k++)r(xx-3+3*k,yy-4-k*2,2,3+k*2,G)
+     }
+     mug(...xy(81,138,24),C);mug(...xy(157,130,24),'#74beb0')
+   }
+   sample(...pt);items.camera=[pt[0],pt[1]-12]
+ }
+ function animate(t){
+   if(lv===0){
+     for(let [u,v,z] of [[78,129,24],[163,205,12]]){
+      let [x,y]=xy(u,v,z)
+      for(let j=0;j<8;j++)r(x+Math.sin((j+t)*.52)*1.5,y-10-j,1,1,'#ffffffad')
+     }
+   }else if(lv===1){
+     const [x,y]=xy(29,188,20)
+     for(let j=0;j<9;j++)r(x+Math.sin((j+t)*.52)*2,y-10-j,1,1,'#fffcebba')
+   }else if(lv===2){
+     const [x,y]=xy(9,188,25),u=5+(t%42)
+     r(x+u,y-21-Math.floor(u/3),1,16,'#f9ed7fbd')
+     const [ax,ay]=xy(144,106,41),dx=10+Math.round(6*Math.sin(t/5))
+     L(ax,ay,ax-6,ay-9,I,4);L(ax-6,ay-9,ax-dx,ay-5,I,4);L(ax,ay,ax-6,ay-9,Y,2);L(ax-6,ay-9,ax-dx,ay-5,Y,2)
+     O(ax-5,ay-8,3,3,I);O(ax-5,ay-8,2,2,C);r(ax-dx,ay-4,3,6,I)
+     if(t%20<5)r(ax-dx,ay+2,2,6,'#ff614c')
+   }else if(lv===3){
+     const [x,y]=xy(17,195,11),k=14+Math.round(48*(Math.sin(t*.088)+1)/2)
+     O(x+k,y-24-Math.floor(k*.53),2,2,'#e94f3c')
+     O(x+k,y-24-Math.floor(k*.53),1,1,W)
+   }else{
+     const [x,y]=xy(63,210,27);r(x+20,y+13,3,2,t%30<8?'#72e3c1':'#da6a49')
+   }
+   if(facts?.code===2&&facts?.hire!==0&&facts?.term===undefined&&lv>=1){
+     const [x,y]=items.camera;r(x-11,y+6,7,5,'#d44731');r(x-9,y+7,3,2,C)
+   }
+ }
+ return {actors:actorPos.map(v=>xy(...v)),carpet,fixture,makeDesk,animate}
+}
+
+</script>
+<script>
+/* Dimensioned pixel set. u and v follow the wall axes, z is height. */
+const Office=(()=>{
+const {el,use,r,line:L,poly:P,oval:O,grad,ink:I,cream:C,white:W,sun:Y,pine:G,letters:T,n}=Art
+let N=225,mid=241,lv=0,bg,fg,theme=0,actors,items
+const xy=(u,v,z=0)=>[mid+u-v,Math.round(88+(u+v)/3-z)]
+const shade='#41213638',wood=['#ffce85','#d58152','#a15943'],birch=['#ffedb6','#e8bd80','#c1855a'],chalk=['#fff9df','#e7e5c7','#9cbcb0'],steel=['#89aaa6','#536d71','#314c5b'],teal=['#78d7b5','#2c9e94','#296778']
+function slab(u,v,w,l,z,h,p,edge=I){
+ const [a,b,c]=p,x=mid+u-v,y=88+(u+v)/3-z-h
+ const X=x+w-l,D=y+(w+l)/3
+ P([x-l,y+l/3,X,D,X,D+h,x-l,y+l/3+h],b)
+ P([x+w,y+w/3,X,D,X,D+h,x+w,y+w/3+h],c)
+ P([x,y,x+w,y+w/3,X,D,x-l,y+l/3],a)
+ if(!edge)return
+ L(x-l,y+l/3,x,y,edge);L(x,y,x+w,y+w/3,edge)
+ for(let [s,d] of [[x-l,y+l/3],[x+w,y+w/3]]){
+   L(s,d,s,d+h,edge);L(s,d+h,X,D+h,edge)
+ }
+ L(X,D,X,D+h,edge)
+ if(h>3){L(x-l+1,y+l/3+1,X,D+1,'#fff2c382');L(X,D,x+w-1,y+w/3,'#4b355843')}
+}
+function tile(u,v,w,l,z,c){P([...xy(u,v,z),...xy(u+w,v,z),...xy(u+w,v+l,z),...xy(u,v+l,z)],c)}
+function floor(){
+ const x=mid,m=N
+ slab(0,0,m,m,-16,16,['#e5a864','#365761','#1d374a'])
+ slab(0,0,m,m,-6,6,['#e5a864','#c27956','#a3614e'])
+ for(let i=0;i<m;i+=9)for(let j=0;j<m;){
+   let l=Math.min(m-j,(j===0?15:47)+n(26)),d=Math.min(9,m-i)
+   tile(j,i,l,d,0,['#efb979','#ffca87','#f7c17e','#fbc784','#ffd496','#f3b878'][n(6)])
+   L(...xy(j,i),...xy(j+l-1,i),'#d894607d');L(...xy(j,i),...xy(j,i+d-1),'#d894607d')
+   if(l>14){let k=n(l-12);L(...xy(j+k,i+5),...xy(j+k+7,i+5),'#fff2c264')}
+   j+=l
+ }
+ for(let s of [-1,1]){
+   for(let [y,c] of [[88,C],[89,'#ffce88'],[94,'#382835'],[96,'#619192'],[102,'#284657'],[104,I]])L(x+s*m,y+m/3,x,y+2*m/3,c)
+   for(let i=0;i<m;i+=24){r(x+s*(m-i),95+(m+i)/3,2,8,I);r(x+s*(m-i)+1,96+(m+i)/3,1,2,'#a2c5b1')}
+ }
+ tile(0,0,225,30,0,'#aa5c453b');tile(0,0,28,225,0,'#b570463d')
+ for(let j=42;j<184;j+=33){
+   let x=mid-j,y=89+j/3
+   P([x,y,x-30,y+10,x+41,y+54,x+71,y+44],'#fff5ad70')
+ }
+ if(lv>=2){
+   tile(225,0,N-225,N,0,'#377e88');tile(0,225,225,N-225,0,'#80af96')
+   for(let j=228;j<N;j+=9){
+     L(...xy(j,0),...xy(j,N),'#86caba46');L(...xy(0,j),...xy(225,j),'#b8dcac63')
+   }
+   for(let j of [225,228]){L(...xy(j,0),...xy(j,N),C);L(...xy(0,j),...xy(j,225),C)}
+ }
+ for(let [i,c] of [[0,'#ad6a48'],[1,'#1d6c72'],[4,'#82d3af'],[6,'#378685'],[8,'#1c737a']])tile(40+i,50+i,144-i*2,122-i*2,0,c)
+ for(let j=0;j<27;j++){tile(58+j*4,164,2,3,0,'#6db598');tile(55+j*4,56,2,3,0,'#6db598')}
+ for(let j=0;j<16;j++){tile(46,67+j*5,2,2,0,'#6db598');tile(177,67+j*5,2,2,0,'#6db598')}
+}
+function wall(side,u,w,z,h,c){
+ let x=mid+side*u,y=88+u/3-z
+ P([x,y,x+side*w,y+w/3,x+side*w,y+w/3-h,x,y-h],c)
+}
+function vine(x,y,k){
+ for(let j=0;j<k;j+=2){
+   let s=(j%4?1:-1),u=x+Math.round(2*Math.sin(j*.25))
+   r(u,y+j,1,3,G)
+   if(n(5)){O(u+2*s,y+j,2,2,'#307564');r(u+s*2,y+j-1,2,1,'#a4d25c')}
+ }
+}
+function walls(){
+ const night=theme===4
+ for(let s of [-1,1]){
+   wall(s,0,225,0,79,s===1?'#ffe6b0':'#fff1c9')
+   for(let j=6;j<211;j+=17)wall(s,j,1,6,62,'#cf966340')
+   for(let [z,h,c] of [[0,2,I],[2,5,'#87614b'],[6,1,'#ffd789'],[7,1,'#674b47'],[69,6,'#d9945b'],[74,2,'#98614b'],[76,4,G],[80,2,'#5f9994'],[82,1,I]])wall(s,0,225,z,h,c)
+   wall(s,221,5,-5,87,I);wall(s,222,3,-4,85,'#568b86');wall(s,219,2,1,74,'#f9c976')
+ }
+ r(mid-3,10,6,79,'#875642');r(mid-1,10,3,75,'#b98054')
+ wall(-1,28,159,9,62,I);wall(-1,30,155,10,59,'#497579')
+ wall(-1,32,151,12,55,grad(28,96,night?['#353860','#625586','#ec976d']:theme===1?['#eeae7b','#ffdb85','#fff9df']:['#4cabbc','#84d9e6','#fffad6']))
+ for(let j=33;j<181;j+=6){
+   let h=6+n(19)
+   wall(-1,j,6,12,h,night?'#374f71':'#7cc2c9')
+   for(let k=14;k<h+9;k+=4)wall(-1,j+1,2,k,1,night?Y:'#b1ece6')
+ }
+ for(let j of [57,90,126,161])for(let b of [0,4,7,9,12,21,22])for(let a=0;a<48;a++){
+   let i=j+b-a*.52
+   if(i>32&&i<182)r(mid-i,88+i/3-65+a,1,1,'#fffff59a')
+ }
+ for(let j=30;j<=184;j+=30){
+   wall(-1,j,4,10,59,I);wall(-1,j,2,10,57,'#51858a');wall(-1,j+3,1,11,57,C)
+ }
+ wall(-1,29,156,54,3,I);wall(-1,29,156,54,1,'#639a97')
+ slab(0,27,7,160,7,4,birch)
+ for(let j=0;j<6;j++)wall(-1,27,160,61+j*2,1,'#ffebc269')
+ wall(-1,190,24,28,33,'#a76d48');wall(-1,191,22,29,31,C);wall(-1,193,18,32,26,'#409f93')
+ for(let j=0;j<18;j++)wall(-1,193+j,1,32,Math.round(3+8*Math.sin(j/6)),G)
+ O(mid-199,104,4,4,Y)
+ for(let j of [30,33,40,171,180,185,190])vine(mid-j,16+j/3,12+n(20))
+ for(let [x,z] of [[31,48],[37,48],[37,54],[43,48]])wall(1,x,5,z,5,'#238068')
+ T("DELTA SPACE",mid+52,50,'#cc966996',1,1/3,1)
+ T("DELTA SPACE",mid+52,49,G,1,1/3,1)
+ wall(1,30,95,42,1,'#bd925d')
+ const x=mid+201,y=104
+ O(x,y,10,11,'#d99a67');O(x,y-1,10,11,I);O(x,y-1,8,9,C)
+ for(let j of [-1,1]){r(x+j*7,y-1,1,2,I);r(x,y-1+j*7,1,1,I)}
+ L(x,y,x+3,y-5,I);L(x,y,x-4,y-3,I);r(x,y,2,2,'#ea6248')
+ for(let j=0;j<2;j++){
+   const x=mid+147+22*j,y=81+7*j
+   wall(1,142+22*j,18,34,29,'#b06c49');wall(1,143+22*j,16,35,27,C)
+   wall(1,145+22*j,12,37,23,j?'#328179':'#f68a54')
+   r(x+2,y+1,3,9,W);r(x-1,y+6,9,3,W)
+ }
+ for(let [x,y,l] of [[mid-151,59,21],[mid+128,50,9]]){
+   L(x,y,x,y+l,I);r(x-3,y+l,7,2,G)
+   P([x-3,y+l,x+4,y+l,x+10,y+l+7,x-10,y+l+7],G)
+   r(x-10,y+l+7,20,2,I);r(x-7,y+l+8,14,1,Y);r(x-3,y+l+9,6,2,C)
+ }
+}
+function plant(x,y,size=1){
+ const g=Art.ctx;g.save();g.translate(x,y);g.scale(size,size)
+ O(1,0,13,4,shade);O(0,-2,9,3,I)
+ P([-11,-16,11,-16,9,-2,-9,-2],I);P([-10,-14,10,-14,8,-2,-7,-2],'#c77445')
+ P([-9,-14,4,-14,3,-2,-6,-2],'#f4ab65');r(-7,-11,3,7,'#ffda8c')
+ r(-12,-16,24,5,I);r(-11,-15,22,3,'#ee995b');r(-11,-15,17,1,C);O(0,-16,11,2,'#66443a')
+ for(let i=0;i<13;i++){
+   const d=i%2?1:-1,dx=(5+n(12))*d,h=18+n(22)
+   L(0,-15,dx*.5,-h,G)
+   P([dx*.4,-h+7,dx*.4,-h+1,dx*.82,-h-5,dx*1.24,-h-5,dx*1.1,-h,dx*.8,-h+4],G)
+   P([dx*.4,-h+5,dx*.62,-h-1,dx*1.14,-h-5,dx*.93,-h+1],i%3?'#51a653':'#90c951')
+   L(dx*.55,-h+1,dx,-h-4,i%3?'#bada5a':'#d9e981')
+ }
+ g.restore()
+}
+function bookcase(u,v,w,l,h){
+ slab(u,v,w,l,0,h,wood)
+ for(let row=0;row<3;row++){
+   let z=4+row*15
+   for(let j=2;j<l-2;j++){let [x,y]=xy(u+w,v+j,z);r(x,y-12,1,13,'#573e3b')}
+   for(let j=3;j<l-6;j+=5){
+     const [x,y]=xy(u+w,v+j,z),k=7+n(6)
+     r(x-4,y-k-1,4,k,['#77c3b3','#e76345','#ffd063','#7299b7','#ffe6b5'][n(5)]);r(x-4,y-4,3,1,W)
+   }
+ }
+ plant(...xy(u+w/2,v+l/2,h),.53)
+}
+function boxes(u,v,qty=2){
+ for(let j=0;j<qty;j++){
+   let z=j*15
+   slab(u,v,24,19,z,15,wood)
+   tile(u+9,v,5,19,z+15,'#ffe4a1')
+   let [x,y]=xy(u+8,v+19,z+14);r(x,y,6,5,'#ffdc95');r(x-4,y+6,7,4,C);r(x-3,y+7,4,1,'#603940');r(x-3,y+8,5,1,'#603940')
+   ;[x,y]=xy(u+24,v+10,z+10);r(x-3,y,6,2,'#6b4136')
+ }
+}
+function couch(){
+ tile(5,122,53,86,0,shade)
+ for(let i of [0,66])slab(15,128+i,27,4,0,6,steel)
+ slab(5,121,39,82,5,10,teal)
+ for(let j=0;j<3;j++){
+   slab(4,123+j*26,12,25,12,19,teal)
+   slab(16,123+j*26,27,25,12,5,teal)
+ }
+ for(let v of [120,197])slab(7,v,40,7,6,17,teal)
+ for(let j of [0,1]){
+   const [x,y]=xy(22,145+41*j,16)
+   P([x-9,y-10,x+4,y-14,x+10,y-4,x-4,y+1],I)
+   P([x-8,y-10,x+4,y-13,x+8,y-4,x-4,y],j?'#ff9a52':Y)
+   L(x-6,y-9,x+2,y-12,C);L(x-4,y-1,x+6,y-4,'#ea6355')
+ }
+}
+function board(){
+ for(let k of [125,187]){
+   let [x,y]=xy(k,30)
+   O(x,y,10,2,shade);r(x,y-54,3,54,I);r(x+1,y-54,1,51,'#669395');r(x-7,y-1,15,2,I);r(x-6,y,3,2,I);r(x+5,y,2,2,I)
+ }
+ const [x,y]=xy(119,30,61)
+ for(let j=0;j<75;j++){
+   const h=y+j/3
+   r(x+j,h,1,46,I);r(x+j,h+1,1,43,'#779593')
+   if(j>2&&j<72)r(x+j,h+3,1,39,W)
+ }
+ for(let j of [0,1,2]){
+   const X=x+12+j*14,B=y+14+j*4
+   L(x+26,y+14,X,B+5,'#678785');r(X-4,B+5,9,7,['#91d9ca','#ff9b62','#ae9ef6'][j])
+   L(X-2,B+14,X+2,B+15,I);L(X-2,B+17,X+1,B+18,'#547787')
+ }
+ T("01",x+21,y+7,G,1,1/3)
+ for(let j=0;j<4;j++)r(x+52+j%2*9,y+26+Math.floor(j/2)*11+j%2*3,7,8,['#ffce52','#ff8a64','#84d599',Y][j])
+ L(x,y+42,x+74,y+67,'#517076',2);L(x+10,y+45,x+22,y+49,'#db5844',2)
+ if(lv>0){r(x+55,y+13,12,10,'#e3f7c3');L(x+56,y+16,x+59,y+19,G,2);L(x+59,y+19,x+65,y+14,G,2)}
+ return [x+38,y+34]
+}
+function table(u,v,w,l,z,p=birch){
+ tile(u-1,v,w+6,l+6,0,shade)
+ for(let i of [u+3,u+w-8])for(let j of [v+3,v+l-8])slab(i,j,5,5,0,z-3,steel)
+ slab(u,v,w,l,z-5,5,p)
+}
+function pc(x,y,s=1,back=false){
+ const g=Art.ctx;g.save();g.translate(x,y);g.scale(s,1)
+ O(1,-1,13,3,shade);r(-7,-3,14,3,I);r(-3,-8,6,6,'#759594')
+ P([-13,-26,12,-18,12,-2,-13,-10],I)
+ P([-12,-25,11,-18,11,-4,-12,-11],back?'#88a4b0':'#213f52')
+ if(back){L(-10,-23,9,-17,C);r(-2,-16,4,4,C);r(-3,-11,6,5,'#63818b')}
+ else{
+   for(let j=0;j<4;j++)L(-10,-22+j*3,3-j,-18+j*3,['#7be2be','#efe383','#839fea','#ed8765'][j])
+   r(7,-12,2,4,'#73f8cb')
+   P([-19,-6,-3,0,-10,3,-26,-3],I);L(-22,-3,-9,1,'#8baba6')
+ }
+ g.restore()
+}
+function mug(x,y,c){
+ O(x,y,5,2,shade);r(x+3,y-6,4,4,I);r(x+4,y-5,2,2,C)
+ r(x-4,y-7,9,7,I);r(x-3,y-6,7,5,c);r(x-2,y-5,1,3,W)
+ O(x,y-7,4,1,C);r(x-2,y-7,5,1,'#7e4b38')
+}
+function sample(x,y){
+ const id=project().id
+ if(id==='seat'){
+   O(x,y,17,4,shade);r(x-13,y-5,26,6,I);r(x-11,y-4,22,3,'#ec7950')
+   r(x-11,y-25,22,22,I);r(x-9,y-23,18,18,'#ffdb76');r(x-7,y-21,14,3,'#d95b41')
+   T('17',x-7,y-16,I,2);r(x-7,y-6,14,1,W);return
+ }
+ if(id==='sound'){
+   O(x,y,17,4,shade);r(x-12,y-26,24,27,I);r(x-10,y-24,20,23,'#b0613d')
+   r(x-8,y-23,16,21,'#2d4553');r(x-8,y-23,16,2,Y);O(x,y-12,8,8,I)
+   O(x,y-12,6,6,'#557582');O(x,y-12,4,4,I);O(x,y-12,2,2,Y)
+   r(x-5,y-29,10,3,I);return
+ }
+ O(x,y,17,4,shade);r(x-12,y-4,24,5,I);r(x-10,y-4,20,3,'#678186')
+ r(x-3,y-10,6,7,I);r(x-2,y-8,3,4,'#c3cbc4')
+ r(x-13,y-23,26,16,I);r(x-11,y-25,22,20,I)
+ r(x-12,y-22,24,14,'#df762e');r(x-10,y-24,20,17,Y);r(x-10,y-24,17,2,C)
+ r(x-12,y-21,3,12,'#ea9931');r(x+8,y-21,2,2,'#ff5744')
+ O(x-1,y-15,8,8,I);O(x-1,y-15,6,6,'#528899');O(x-1,y-15,5,5,'#1d4050');O(x-2,y-16,3,3,'#32749a')
+ r(x-4,y-19,3,3,W);r(x+1,y-14,2,2,'#6bffea')
+}
+function desk(){
+ table(62,88,100,53,24,wood)
+ tile(64,90,96,49,24,'#ffdc93')
+ for(let j=0;j<4;j++)L(...xy(65,98+j*10,24),...xy(160,98+j*10,24),'#e2af76')
+ tile(92,98,42,32,24,'#548877')
+ for(let j=0;j<9;j++)tile(94+j*4,100,1,28,24,'#8dcc902e')
+ pc(...xy(83,113,24),-1,true)
+ mug(...xy(78,129,24),'#ff734a')
+ for(let j=0;j<2;j++){
+   tile(129+j*3,123+j*3,16,10,24+j,'#98785b')
+   tile(129+j*3,123+j*3,16,10,25+j,C)
+ }
+ for(let j=0;j<3;j++)L(...xy(135,128+2*j,26),...xy(143,128+2*j,26),'#978174')
+ const pt=xy(114,116,24);sample(...pt)
+ const [x,y]=xy(146,99,24)
+ P([x-8,y-6,x+11,y,x+3,y+4,x-16,y-2],I);P([x-9,y-6,x+10,y,x+3,y+3,x-14,y-2],'#c8d8c9')
+ P([x-8,y-6,x-6,y-19,x+14,y-13,x+11,y],I);P([x-6,y-7,x-5,y-18,x+12,y-12,x+10,y-2],'#7d98a3');r(x+2,y-11,3,4,C)
+ mug(...xy(124,93,24),W)
+ items.camera=[pt[0],pt[1]-12]
+}
+function cat(x,y,t){
+ const up=+(t%34>17)
+ O(x,y,18,5,'#67393658');O(x,y-2,17,5,'#883743');O(x,y-3,16,5,'#db6550');O(x,y-4,14,4,'#faab75')
+ const f='#f39341'
+ O(x+2,y-7-up,11,7,I);O(x+2,y-7-up,10,6,f);O(x,y-6,7,4,C)
+ for(let j=0;j<3;j++)r(x+j*3,y-13-up,1,3,'#b0543f')
+ let d=Math.floor(t/7)%4
+ L(x+9,y-5,x+17,y-6-d,I,3);L(x+9,y-5,x+16,y-6-d,f,2)
+ P([x-13,y-8,x-14,y-18,x-8,y-14,x-3,y-18,x,y-8],I)
+ O(x-7,y-9,8,6,I);O(x-7,y-9,7,5,f);O(x-7,y-7,6,3,C)
+ r(x-12,y-15,2,3,pink());r(x-4,y-15,2,3,pink())
+ r(x-12,y-9,3,1,I);r(x-6,y-9,3,1,I);r(x-8,y-7,2,1,'#955147')
+ if(d>1)T("Z",x+15,y-18-d,C)
+ function pink(){return '#ed8a60'}
+}
+let studio,staff=[]
+function build(level,palette=level,facts={}){
+ lv=level;theme=palette;N=[225,225,285,312,365][lv];mid=N+13
+ bg=el(mid*2,Math.ceil(N*2/3)+109);use(bg);Art.randomize(145)
+ items={};studio=Studio({lv,mid,N,items,xy,table,slab,tile,wall,sample,plant,mug,pc,boxes,couch,desk,wood,birch,steel,teal,chalk,facts});floor();studio.carpet();walls()
+ bookcase(4,5,20,33,50)
+ slab(39,5,70,22,0,24,birch)
+ for(let j=0;j<3;j++){
+   const [x,y]=xy(41+j*22,27,22)
+   L(x,y,x,y+19,'#845948');L(x+6,y+4,x+13,y+6,G,2)
+ }
+ slab(47,8,18,15,24,17,steel)
+ let [x,y]=xy(50,23,36);r(x,y,10,7,I);r(x+2,y-4,3,2,Y);mug(...xy(61,26,25),C)
+ plant(...xy(96,17,25),.54)
+ plant(...xy(16,95),.93);plant(...xy(25,214),.96)
+ studio.fixture()
+ items.board=board()
+ plant(...xy(209,42),1.04)
+ items.cat=lv>=2?xy(182,167):xy(191,165)
+ actors=studio.actors
+ staff=Crew.team(level,xy)
+ fg=el(bg.width,bg.height);use(fg);studio.makeDesk()
+ return {w:bg.width,h:bg.height,actors,items,staff}
+}
+function frame(canvas,t,active,balloon=true){
+ const g=use(canvas);g.clearRect(0,0,bg.width,bg.height);g.drawImage(bg,0,0)
+ for(let i of [0,1])People.sprite(i,...actors[i],i?1:-1,t,active===i)
+ g.drawImage(fg,0,0)
+ People.sprite(2,...actors[2],-1,t,active===2)
+ cat(...items.cat,t)
+ studio.animate(t);Crew.draw(staff,t)
+ const [x,y]=items.camera
+ r(x+8,y-9,2,2,t%14<8?'#e34032':'#f8ff87')
+ for(let j=0;j<23;j++)r(mid-182+(59*j+t/5)%305,73+(j*81+t/6)%113,1,1,'#fffad5ae')
+ if(theme===1){g.globalCompositeOperation='source-atop';r(0,0,bg.width,bg.height,'#ed672510');g.globalCompositeOperation='source-over'}
+ if(theme===4){
+   g.globalCompositeOperation='source-atop';r(0,0,bg.width,bg.height,'#221d4c42')
+   for(let [xx,yy] of [[mid-150,88],[mid+128,67],[mid,150]]){
+     let grad=g.createRadialGradient(xx,yy,1,xx,yy,95);grad.addColorStop(0,'#ffe38764');grad.addColorStop(1,'#ffc85600')
+     r(xx-95,yy-95,190,190,grad)
+   }g.globalCompositeOperation='source-over'
+ }
+ if(balloon&&active>=0){
+   let [ax,ay]=actors[active],y=ay-80+(t%18<9?1:0)
+   const X=ax
+   P([X-7,y+20,X+7,y+20,X,y+30],I)
+   r(X-11,y+2,23,20,I);r(X-9,y,19,24,I);r(X-9,y+3,19,17,Y);r(X-8,y+2,17,20,Y)
+   P([X-5,y+20,X+5,y+20,X,y+27],Y);r(X-7,y+2,15,2,'#fff8b6');r(X-2,y+5,5,10,I);r(X-2,y+17,5,3,I)
+ }
+}
+return {build,frame}
+})()
+
+</script>
+<script>
+
+const law='https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html'
+// name, client, story, label, original, folder, source, evidence, counterpart, offer, terms, event, review
+const deal=(text,price,days,cost,lag,advance,event)=>({text,price,days,cost,lag,advance,event})
+function inbox(s){
+const loyal=s.bonus??s.rep>=5, bonus=loyal?1000:0
+return [
+['31 人的毕业照','班长阿遥','咱仨从宿舍搬进创业园，六周后就得续租。第一单来了，班长说今晚就能打款。','修改次数','改到全班满意','报价单','林禾的报价单','仅含一轮统一修改','修改服务','你们能少收 300 元吗？我来收齐意见，只改一次。',['班委统一反馈一轮',3600,4,900,0,1200,'班长把 31 条意见汇成一张表，陈屿只需改一次。'],[3900,7,900,0,1200,'三个寝室分三晚发来意见。陈屿还得多修三天。'],'验收范围','470、509','约定谁汇总、改几次、何时确认，比在群里催大家提意见更能控制工时。'],
+['四个班的相册','印象社 · 许姐','印厂只留机器到周五。咱们得先付钱，四个班的相册才赶得上散伙饭。','付款时间','交付两周后全款','付款单','印厂的排产单','本周先付 3,200 元','开印条件','我可以先垫一半，余款交货结清。整单给我便宜 600 元。',['预付一半，交付结清',5800,5,3200,0,2900,'许姐先转来一半，答应收货时垫付剩下的钱。'],[6400,5,3200,2,0,'许姐要等交货后再走报销流程。全款两周后才到。'],'账期','509、782','印厂要钱的日子和客户打款的日子可以不同。即使最终能赚钱，期间也可能发不出工资。'],
+['食堂灯箱广告','麦田咖啡 · 陆哥','还记得那张捧咖啡的毕业照吗？店长想把它放大，挂在食堂门口。','广告画面','使用学生正脸合影','授权书','出镜同学的回执','只供班内纪念使用','许可范围','那改拍两杯咖啡和学士帽吧。不露脸，预算也得减点。',['重拍静物，不含人物',3600,4,700,0,1000,'林禾借了顶学士帽，不用同学们出镜就能拍新图。'],[4900,7,1100,0,1000,'团队先逐一取得全部出镜者对本次广告的明确许可，再制作灯箱，多用三天。'],'肖像许可','1019','班级留念和商业海报的用途不同。本案没有法定例外。原案中所有人愿意追加授权是剧情设定，签了订单也不能替他们同意。'],
+['毕业晚会双机位','晚会导演 · 七喜','周五两台机器同时开。外部摄影师小满空出了晚上，导演却发来一份新合同。','主机拍摄','只能由我方员工完成','排班表','陈屿的双机排班','主机计划交给外部小满','主机安排','我同意让小满拍主机，你们对成片负责。我们把他的名字写进去。',['同意小满拍主机',6900,4,3100,0,2400,'小满按新约拍主机，陈屿在现场核对素材。成本已含小满的费用。'],[6900,8,1200,0,2400,'你撤掉外部排班，亲自拍主机。后期堆在一起，团队共用八天。'],'谁来履行','772','按本案承揽情境，主要工作交第三人需关注约定和定作人同意。客户同意小满拍摄后，你们仍对他的工作成果负责。'],
+['最后两周的独家','光年影像 · 潘总','潘总愿意买断档期。手机又亮了，隔壁学院问我们下周还能不能接单。','独家范围','两周内全校毕业跟拍独家','新询价','学院发来的私信','下周校内毕业跟拍','想约档期','那我只锁本周典礼。少给 2,600 元，下周你们自己安排。',['仅限本周典礼独家',5100,5,1300,0,2000,'你只留出本周，下周仍可接学院的毕业跟拍。'],[7700,5,1300,0,2000,'潘总锁定了两个星期。下周学院的校内跟拍得推掉。'],'独家边界','470、509','把时间、地域和业务类型逐项圈出来。独家多给的钱，要和可能放弃的订单放在一起算。'],
+s.lock?['校外小店菜单','西街小馆 · 周姨','你守住了独家承诺，推掉了学院。周姨说今天能送来八道新菜，想顺便买下底片。','交付范围','全部原片及八张精修','预算表','陈屿的制作预算','只为八张精修留了工时','整理范围','那只要八张精修，原片我就不留了。少收我 500 元行吗？',['仅八张精修',2400+bonus,3,600,0,800,'你按菜名分好八张图，周姨当场验收。'],[2900+bonus,6,700,0,800,'陈屿逐一整理了所有原片，又多花三天。'],'交付清单','470、509','客户索要原片时，先确认交付清单，再核算筛选、备份和传输工时。']:
+['压轴的学院跟拍','学院联络人 · 小唐','你留住了档期。学院正式下单，可天气预报说典礼那天会下雨。','雨天安排','免费另约一天重拍','场地单','礼堂的预约单','已留室内雨备场地','备用方案','那下雨就进礼堂，少拍一处外景，价格再减 800 元。',['雨天转室内，不补拍',6200+bonus,5,1200,0,2400,'雨点落下时大家转进礼堂。那张扔帽子的照片拍成了。'],[7000+bonus,9,1800,0,2400,'果然下雨了。你按合同重约外景，又调了一轮人和车。'],'天气与履约','509、543','下雨后的安排应提前谈好。临时要改到室内，需要和对方协商一致。']
+].map(([name,client,story,label,text,tab,ref,proof,other,reply,mod,orig,topic,article,lesson],i)=>({name,client,story,label,tab,ref,proof,other,reply,offers:[deal(text,...orig),deal(...mod)],topic,article,lesson,slot:[1,2,0,1,0,2][i],match:[0,1,2,2,1,0][i]}))[s.w]
+}
+const start=()=>({w:0,cash:4400,rep:3,hire:false,lock:false,carry:0,owed:[],log:[],phase:'read',pins:[],mod:0,clue:false})
+const fixed=s=>1800+(s.hire?650:0), free=s=>5+(s.hire?2:0)-s.carry
+function options(s,d){
+ const gap=Math.max(0,d.days-free(s)),spare=Math.max(0,free(s)-d.days)
+ if(gap)return [{name:'开加急班',detail:`补 ${gap} 人天，当周交付`,cost:gap*650},...(gap>5+(s.hire?2:0)?[]:[{name:'协商延期一周',detail:`客户同意顺延，尾款起算推迟，下周先用 ${gap} 人天`,late:gap,rep:-1}])]
+ if(spare)return [{name:'接证件照散单',detail:`用 ${Math.min(spare,3)} 人天，每天净收 ¥350`,side:Math.min(spare,3)*350},{name:'办免费拍摄体验',detail:'用空档给学弟学妹拍头像',rep:1}]
+ return [{name:'按排班收工',detail:'这一周已排满，按约交付'}]
+}
+function forecast(s,d,o){
+ const at=s.w+d.lag+(o.late?1:0),tail=d.price-d.advance
+ const cash=s.cash-d.cost-(o.cost||0)+(o.side||0)-fixed(s)+(at===s.w?tail:0)
+ const rep=Math.max(0,Math.min(6,s.rep+(o.rep||0)))
+ return {at,tail,cash,rep}
+}
+function settle(s,idx){
+ const c=inbox(s),skip=s.phase==='skip',d=skip?deal('未签约',0,0,0,0,0,'你婉拒了订单，留出时间做自己的生意。'):c.offers[s.mod]
+ const o=options(s,d)[idx],p=forecast(s,d,o)
+ if(p.at>s.w)s.owed.push({at:p.at,v:p.tail,name:c.name})
+ if(s.w===4)s.lock=!skip&&!s.mod
+ s.log.push({...p,name:c.name,label:c.label,term:d.text,event:d.event,cost:d.cost,paid:d.advance,price:d.price,arr:o,weekly:fixed(s),lesson:c.lesson,article:c.article,topic:c.topic,version:skip?'婉拒':s.mod?'新稿':'原稿',prior:s.received||0,rep0:s.rep})
+ s.cash=p.cash;s.rep=p.rep;s.carry=o.late||0;s.phase='bill'
+}
+function advance(s){
+ s.w++;if(s.w===5)s.bonus=s.rep>=5;s.phase='read';s.pins=[];s.mod=0;s.clue=false
+ s.received=s.owed.filter(x=>x.at===s.w).reduce((a,b)=>a+b.v,0)
+ s.cash+=s.received;s.owed=s.owed.filter(x=>x.at>s.w)
+}
+
+</script>
+<script>
+
+function project(){return {id:'photo',index:1,client:'班长阿遥',work:'核对样片',detail:'今天要收工了。'}}
+Crew.assign()
+const $=id=>document.getElementById(id), key='delta-inc:founder:v1',pop=$('pop'),mobile=()=>matchMedia('(max-width:939px)').matches
+let s=start(),tab=0,tick=0,sky,theme,ac,timer,volatile=false
+try{const save=JSON.parse(localStorage.getItem(key));if(save&&inbox(save))s=save}catch{}
+const yen=v=>(v<0?'−':'')+'¥'+Math.abs(v).toLocaleString('en-US'),btn=(a,t,cl='')=>`<button class="${cl}" data-act="${a}">${t}</button>`,acts=(...b)=>`<div class="choices">${b.join('')}</div>`,row=(k,v)=>`<div class="row"><span>${k}</span><b>${v}</b></div>`,note=t=>`<p class="note">${t}</p>`,box=t=>`<div class="callout">${t}</div>`,metrics=(...pairs)=>`<div class="metrics">${pairs.map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join('')}</div>`,list=()=>s.owed.reduce((a,b)=>a+b.v,0),target='第 6 周末留足 ¥12,000、口碑至少 4 点就能续租。攒到 ¥15,000 能再租一整年。每周结账时现金不能为负。'
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{volatile=true}}
+function ding(f=530){
+ try{ac||=new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime,n=ac.createOscillator(),g=ac.createGain();n.type='triangle';n.frequency.value=f;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.095);n.connect(g).connect(ac.destination);n.start(t);n.stop(t+.1)}catch{}
+}
+function modal(tag,title,html){
+ $('tag').textContent=tag;$('body').innerHTML=`<h2 id="topic">${title}</h2>`+html
+ if(!pop.open)pop.showModal()
+ pop.scrollTop=0
+}
+function hide(){if(pop.open)pop.close()}
+function toast(t){clearTimeout(timer);$('toast').textContent=t;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,2100)}
+function scene(flash=false){
+ theme=[0,1,2,0,1,4][s.w]
+ const v=Office.build(s.hire?2:s.w>0?1:0,theme)
+ if(s.hire)v.staff.splice(0,v.staff.length,v.staff.find(x=>x.id===1))
+ $('room').width=v.w;$('room').height=v.h;sky=Art.skyline(500,272,theme)
+ if(flash){const el=$('walkin');el.className='';void el.offsetWidth;el.innerHTML=`<b>0${s.w+1}</b><strong>${inbox(s).name}</strong>`;el.className='run';setTimeout(()=>el.className='',1450)}
+ frame()
+}
+function frame(){Art.outside($('sky'),sky,tick,theme);Office.frame($('room'),tick,s.w%2+1,true)}
+function draw(){
+ const c=inbox(s),d=c.offers[s.mod],active=s.phase==='read'
+ $('visit').textContent=`毕业季 · ${s.w+1}/6 周`
+ $('ticks').innerHTML=Array.from({length:6},(_,i)=>`<i class="${i<s.w?'done':i===s.w?'now':''}"></i>`).join('')
+ $('badge').textContent=(s.hire?'4 人':'3 人')+' · 管团队 ›'
+ $('stats').innerHTML=`<span>可用现金<b>${yen(s.cash)}</b></span><span>待收款<b>${yen(list())}</b></span><span>空档 / 人天<b>${free(s)}</b></span><span>口碑<b>${s.rep} / 6</b></span>`
+ $('story').innerHTML=`<canvas id="face"></canvas><div><b>${s.w%2?'陈屿 · 摄影':'林禾 · 运营'}　/　你是创始人周朗</b><p>${c.story}</p></div>`
+ People.portrait($('face'),s.w%2+1,true)
+ $('business').innerHTML=`<strong>${c.name}<b>${yen(d.price)}</b></strong><p>${s.received?'刚到账 '+yen(s.received)+' · ':''}${s.carry?'上周占用 '+s.carry+' 人天 · ':''}${s.w===5?((s.bonus??s.rep>=5)?'转介绍加单 +¥1,000（已计入）':'口碑不足 5，没拿到加单'):'本周固定支出 '+yen(fixed(s))}<br>续租目标　现金 ¥12,000 · 口碑 ≥ 4</p>${btn('team',`团队排期　${s.hire?'杜青已入职':'可招后期'}　›`)}`
+ $('open').textContent=active?'翻开'+(s.mod?'新稿':'合同')+'　→':s.phase==='end'?'查看结局':s.phase==='bill'?'查看本周结算':'安排这周的工作'
+ $('open').style.display=active?'':'block'
+ $('summary').textContent=yen(s.cash)+'  ·  余 '+free(s)+' 人天'
+ $('desk').inert=!active
+ $('desk').style.opacity=active?'1':'.65'
+ papers()
+}
+const good=c=>s.pins[0]===c.slot&&s.pins[1]===c.match
+function papers(){
+ const c=inbox(s),d=c.offers[s.mod],orig=c.offers[0],ok=good(c)
+ const details=[
+ [['交付内容','31 张个人照'],['拍摄安排','周末取景'],['精修张数','每人一张']],
+ [['整套数量','共 120 本'],['本次印量','四班各 30 本'],['出厂时间','本周五']],
+ [['投放地点','食堂入口'],['签署对象','全体出镜同学'],['拍摄地点','校园内']],
+ [['交片时限','本周内'],['副机摄影','陈屿'],['剪辑安排','周末完成']],
+ [['拍摄地点','校内主会场'],['询价单位','隔壁学院'],['沟通进度','等你留档']],
+ s.lock?[[ '交片格式','高清电子版'],['精修清单','八道菜'],['拍摄地点','西街门店']]:[['交付内容','典礼及合影'],['室内人数','可容纳全院'],['时段','典礼当天']]
+ ][s.w]
+ const docs=[s.w===0?[['服务费',yen(d.price)],['签约预付',yen(d.advance)]]:[details[0],['服务费',yen(d.price)]],details.slice(1)]
+ docs[0].splice(c.slot,0,[c.label,d.text]);docs[1].splice(c.match,0,[c.other,c.proof])
+ $('tabs').innerHTML=['合同'+(s.mod?'新稿':'原稿'),c.tab].map((x,i)=>btn('tab:'+i,(i?'B　':'A　')+x+(s.pins[i]!=null?' ✓':''),(!i?'anchor ':'')+(tab===i?'active':''))).join('')
+ $('papers').innerHTML=docs.map((doc,i)=>`<div class="page ${i?'ref':''} ${tab!==i?'off':''}"><i class="paperclip"></i><div class="doctype">${i?'核对资料 · '+c.tab:'摄影服务协议'}<code>F0${s.w+1} / ${i?'B':'A'}</code></div><h2>${i?c.ref:c.name}</h2><div class="lines">${doc.map(([k,v],j)=>{
+ const hit=j===(i?c.match:c.slot),held=s.pins[i]===j
+ return btn('pin:'+i+':'+j,`<span>${k}</span><b>${s.mod&&!i&&hit?`<del>${orig.text}</del>`:''}${v}</b><i>${held?'✓':'＋'}</i>`,'line '+(held?'picked ':'')+(s.clue&&hit?'lit ':'')+(s.mod&&!i&&hit?'amended':''))
+ }).join('')}</div><div class="signature">${i?'原案预算 '+yen(orig.cost)+' · '+orig.days+' 人天':c.client+' × 一个不少'}<small>${i?'内部':s.mod?'待签新版':'待签'}</small></div></div>`).join('')
+ $('clips').innerHTML=docs.map((doc,i)=>s.pins[i]==null?btn('tab:'+i,i?'＋ 选一条资料':'＋ 选一句合同','empty'):btn('pin:'+i+':'+s.pins[i],`<small>${doc[s.pins[i]][0]}</small>${doc[s.pins[i]][1]}<i>×</i>`,'held')).join('<span class="versus">⇄</span>')
+ $('hint').textContent=s.mod?`新稿预计 ${d.days} 人天 · 成本 ${yen(d.cost)}。可切回原稿。`:ok?'这两条值得一起谈。看看客户愿意怎么改。':s.clue?'点选两份材料里虚线框出的句子，再谈修改。':s.pins.filter(x=>x!=null).length===2?'这两条没说到同一件事，换一条试试。':s.pins[0]!=null?'再选 B 里能说明问题的那一条。':s.pins[1]!=null?'再选 A 里你担心的那条约定。':'先点一句你担心的约定，再找 B 页的依据。'
+ $('clue').textContent=s.mod?'对比':'提示'
+ document.querySelector('[data-act="ask"]').textContent=s.mod?'看原稿':'谈修改'
+ document.querySelector('[data-act="sign"]').textContent=s.mod?'签新稿':'签原稿'
+}
+
+
+function team(){
+ modal('合伙人会议','这周怎么排人？',metrics(['可用人天',free(s)],['每周固定',yen(fixed(s))],['上周占用',s.carry])+`<p>你负责谈单，林禾统筹，陈屿掌镜。每周能挤出 5 个人天做订单。每周房租和人力共 ¥1,800。</p>`+box(s.hire?'杜青已经在做后期。每周多 2 人天，固定支出多 ¥650。':'招杜青做后期，从本周起每周多 2 人天，每周多付 ¥650，聘至季末。')+note('时间不够时，加急每人天 ¥650，也能协商延期。延期会少 1 点口碑，尾款和工作一起后移。')+acts(btn('close','回办公室','plain'),!s.hire&&s.phase==='read'?btn('hire','聘到季末 · 共 '+yen((6-s.w)*650)):''))
+}
+function comparison(){
+ return inbox(s).offers.map((d,i)=>`<h3>${i?'客户接受的新稿':'原稿'} · ${d.text}</h3>`+metrics(['总价',yen(d.price)],['制作成本',yen(d.cost)],['预计工时',d.days+' 人天'])+note(`签约到账 ${yen(d.advance)}，${d.lag?'交付两周后':'交付时'}付清。`)).join('')
+}
+function ask(){
+ const c=inbox(s)
+ if(!s.mod&&!good(c)){s.clue=true;save();papers();return modal('林禾 · 谈判准备','拿什么和客户谈？',`<p>在合同里找「${c.label}」，再看看${c.tab}的「${c.other}」。把两条都点亮，我帮你接通客户。</p>`+acts(btn('close','回去对照')))}
+ modal('客户来电　/　'+c.client,'改成这样，能接吗？',box('“'+c.reply+'”')+comparison()+acts(btn('mod:0','留原稿','plain'),btn('mod:1','换成新稿 →')))
+}
+function check(skip){
+ const c=inbox(s),d=c.offers[s.mod],gap=d.days-free(s)
+ modal('周朗 · 签字权在你手里',skip?'谢绝这份订单？':'签下'+(s.mod?'新稿':'原稿')+' · '+yen(d.price),skip?`<p>这笔 ${yen(d.price)} 的生意就此放弃，还能靠散单或活动过这一周。固定支出 ${yen(fixed(s))} 照付。</p>`+acts(btn('close','再想想','plain'),btn('skip','确认婉拒','danger')):box(`${c.label}　${d.text}`)+metrics(['签约先收',yen(d.advance)],['制作成本',yen(d.cost)],['固定支出',yen(fixed(s))])+`<p>${d.advance?`预付款签约到账。`:`这单要全额垫资。`}余款 ${yen(d.price-d.advance)} ${d.lag?'在交付两周后':'在交付时'}收取。</p><p>预计 ${d.days} 人天，可用 ${free(s)} 人天。${gap>0?'缺 '+gap+' 人天。'+(gap>5+(s.hire?2:0)?'下周也排不下，只能加急。':'签后需加急或协商延期。'):'可以按时完成。'}</p>`+note(`按时交付、含加急，预计周末剩 ${yen(s.cash+d.advance-d.cost-fixed(s)+(d.lag?0:d.price-d.advance)-Math.max(0,gap)*650)}，未计散单。${s.w===4&&!s.mod?'本约会挡住下周的学院订单。':''}`)+acts(btn('close','再看看','plain'),btn('ink','周朗签字 →')))
+}
+function schedule(){
+ const c=inbox(s),skip=s.phase==='skip',d=skip?deal('',0,0,0,0,0,''):c.offers[s.mod]
+ modal('执行排班　/　签后不可撤销',`<span id="stamp">${skip?'婉拒':'已签'}</span>${skip?'安排空档':'安排交付'}`,`<p>${skip?'这周没有大单。':d.event}</p>`+metrics(['现有现金',yen(s.cash)],['可用',free(s)+' 人天'],['工作量',d.days+' 人天'])+note(`以下预估含制作费 ${yen(d.cost)}、固定支出 ${yen(fixed(s))}。`)+options(s,d).map((o,i)=>{
+ const p=forecast(s,d,o)
+ return btn('work:'+i,`<b>${o.name}${o.cost?'　−'+yen(o.cost):o.side?'　+'+yen(o.side):''}</b><span>${o.detail}${p.at>s.w?'。第 '+(p.at+1)+' 周收 '+yen(p.tail):''}</span><em class="${p.cash<0?'loss':''}">周末 ${yen(p.cash)}　口碑 ${p.rep} / 6</em>`,'select')
+ }).join('')+note('点选一种排班立即结算。第 6 周后收到的钱不能用于本季续租。'))
+}
+
+
+const last=()=>s.w===5||s.cash<0
+function bill(i=s.w){
+ const b=s.log[i],o=b.arr
+ modal(`第 ${i+1} 周　/　${b.version} · ${o.name}`,b.name,box(`${b.term}。${b.event}`)+
+ (b.prior?row('周初旧单到账',yen(b.prior)):'')+(b.price?row('签约预付',yen(b.paid))+row((b.at>i?'待收 · 第 '+(b.at+1)+' 周到账':'交付尾款'),yen(b.tail))+row('制作',yen(-b.cost)):'')+
+ (o.side?row('散单净收',yen(o.side)):'')+(o.cost?row('加急',yen(-o.cost)):'')+row('租金及人力',yen(-b.weekly))+row('周末余额',yen(b.cash))+row('口碑',b.rep0+' → '+b.rep)+(o.late?note('客户同意延期，下周已占用 '+o.late+' 人天。'):'')+
+ `<h3>${b.topic}</h3><p>${b.lesson}</p>`+note(`<a href="${law}" target="_blank" rel="noopener">《民法典》第 ${b.article} 条 ↗</a>　情境简化，仅供游戏讨论。`)+acts(s.phase==='bill'&&i===s.w?btn('next',last()?'季末复盘':'进入第 '+(s.w+2)+' 周 →'):btn('book','回到账本')))
+}
+function book(){
+ modal('一个不少摄影　/　流水','工作室账本',metrics(['可用',yen(s.cash)],['待收',yen(list())],['固定 / 周',yen(fixed(s))])+box(target)+s.owed.map(x=>row('第 '+(x.at+1)+' 周收 · '+x.name,yen(x.v))).join('')+note('启动资金 ¥4,400。待收款在对应周初自动入账。点击每周记录查看合同与收支。')+s.log.map((b,i)=>btn('bill:'+i,`${i+1}　${b.name} · ${b.version}<b>${yen(b.cash)} ›</b>`,'archive')).join('')+acts(btn('reset','重新开局','plain'),btn('close','返回')))
+}
+function end(){
+ const win=s.cash>=12000&&s.rep>=4,low=s.cash<0
+ modal('毕业季　/　创始人复盘',low?'周五，账上没钱了':win?(s.cash>=15000?'再租一年，还是这间！':'短租续上了，暑假继续拍！'):s.cash<12000?'房东收回了钥匙':'钱够了，口碑没留住',metrics(['周末现金',yen(s.cash)],['口碑',s.rep+' / 6'],['签单数',s.log.filter(x=>x.price).length])+box(win?'林禾在新租约上写下三个人的名字。陈屿把第一张毕业照钉上了墙。':low?'林禾合上电脑。下一次，签字前也看一眼周五还剩多少钱。':'三个人约好先回学校接散单，再试一次。')+`<p>${target}</p>`+
+ (list()?note('还有 '+yen(list())+' 没到账，赶不上这次结账。'):'')+s.log.map((b,i)=>row(`${i+1}　${b.name} · ${b.version}`,yen(b.cash))).join('')+acts(btn('book','翻合同','plain'),btn('reset','再经营一季')))
+}
+function back(){document.body.classList.remove('reading');scrollTo(0,0)}
+function resume(){if(s.phase==='bill')bill();else if(s.phase==='end')end();else if(s.phase!=='read')schedule()}
+function update(flash=false){hide();save();back();scene(flash);draw();resume()}
+$('room').dataset.act='team'
+document.addEventListener('click',ev=>{
+ const action=ev.target.closest('[data-act]')?.dataset.act
+ if(!action)return
+ const [a,j,k]=action.split(':'),i=Number(j),n=Number(k)
+ ding(a==='ink'?145:a==='next'?760:470)
+ switch(a){
+ case 'close':return hide()
+ case 'guide':return modal('签字之前　/　创始人手册','你是周朗，今天起管这家公司',box(target)+`<p>① 翻合同，点一句你担心的约定。再到 B 页找能说明问题的那一条。对上了，就能和客户谈修改。</p><p>② 可以签原稿，也可以用让价换条件，或者婉拒。签字前看周末余额，没到账的钱付不了房租。</p><p>③ 管团队可以加人。签后你安排加急、延期或接散单。留空档做体验能涨口碑，第六周开始时满 5 点，多拿 ¥1,000 加单。</p>`+note((volatile?'当前无法存档，请保持页面打开。':'进度自动保存在当前浏览器。')+' 金额、工时和经营后果均为虚构，仅供游戏讨论。')+acts(btn('close','知道了')))
+ case 'team':return team()
+ case 'book':return book()
+ case 'bill':return bill(i)
+ case 'open':if(s.phase!=='read')return resume();document.body.classList.add('reading');scrollTo(0,0);return
+ case 'back':return back()
+ case 'reset':return modal('重开确认','放弃本季进度？','只清除《签字之前》的本局记录。'+acts(btn('close','保留','plain'),btn('restart','重新经营','danger')))
+ case 'restart':s=start();tab=0;return update()
+ case 'next':if(s.phase!=='bill')return;if(last())s.phase='end';else advance(s);tab=0;return update(s.phase==='read')
+ case 'work':if(!['signed','skip'].includes(s.phase))return;settle(s,i);return update()
+ }
+ if(s.phase!=='read')return
+ switch(a){
+ case 'hire':s.hire=true;update();toast('杜青入职 · 每周多 2 人天');return
+ case 'tab':tab=i;break
+ case 'pin':s.pins[i]=s.pins[i]===n?null:n;if(mobile()&&s.pins[i]!=null&&s.pins[1-i]==null)tab=1-i;break
+ case 'clue':if(s.mod)return ask();s.clue=!s.clue;break
+ case 'ask':return ask()
+ case 'mod':s.mod=i;s.clue=false;tab=0;hide();save();draw();return
+ case 'drop':return check(true)
+ case 'sign':return check(false)
+ case 'ink':s.cash+=inbox(s).offers[s.mod].advance;s.phase='signed';return update()
+ case 'skip':s.phase='skip';return update()
+ }
+ save();papers()
+})
+Art.logo($('logo'));scene();draw();resume()
+setInterval(()=>{if(!document.hidden&&!pop.open&&!matchMedia('(prefers-reduced-motion:reduce)').matches){tick++;frame()}},95)
+
+</script></body></html>
