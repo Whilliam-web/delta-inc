@@ -1,0 +1,2732 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#143634">
+<meta name="description" content="毕业前的最后一场露天电影，三条创业路线。你是周朗，和林禾、陈屿从第一笔生意走到三十个人的公司。">
+<title>DELTA INC. · 毕业前，开家公司？</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{--edge:#102a2d;--deep:#133735;--green:#22534a;--lime:#c3f867;--sun:#ffd25b;--paper:#fff7dc;--txt:#173533;--unit:clamp(12px,1.1vw,23px);--body:"Alibaba PuHuiTi 2.0","HarmonyOS Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+html,body{margin:0;height:100%;color:var(--paper);font-family:var(--body);font-size:var(--unit);background:#86cbd6}
+button,a{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{appearance:none;background:none;border:0;padding:0;touch-action:manipulation;font-weight:700}
+button:focus-visible,a:focus-visible{outline:3px solid #ec8252;outline-offset:3px}
+button:disabled{cursor:default;opacity:.46}
+button:hover:not(:disabled){filter:brightness(1.07)}
+button:active:not(:disabled){transform:translateY(2px)}
+p,h1,h2,h3{margin:0;text-wrap:pretty}
+canvas{display:block;image-rendering:pixelated}
+[hidden]{display:none!important}
+[data-ico]{display:inline-flex;vertical-align:middle;flex:none}
+[data-ico] canvas{width:1.68em;height:1.68em}
+#game{isolation:isolate;position:relative;height:100%;height:100dvh;min-height:460px;overflow:hidden;display:flex;flex-direction:column;--border:3px;--gap:clamp(16px,2.3vw,42px)}
+#sky{position:absolute;inset:0;width:100%;height:100%;z-index:-3}
+#game:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(180deg,#3798ac13 0%,transparent 20%,transparent 55%,#083c4859 91%,#04232caa)}
+header,.ribbon,nav,#hud,#hud button,.brand>div,.tab,#stage,#dialogue,#speaker,.btn,#bar,.row,.menu,.person,.result{display:flex;align-items:center}
+header{justify-content:space-between;padding:clamp(17px,2.8vh,38px) var(--gap) 0;position:relative;z-index:2}
+#logo{width:clamp(204px,19.3vw,435px);height:auto}
+.brand>div{font:800 .87em/1 var(--body);color:#183f44;letter-spacing:.06em;margin:.28em 0 0 .15em;gap:.25em}
+.brand [data-ico]{font-size:.8em}
+.frame,#stage,.tab,.square,dialog,.btn,.opt,.person{border:var(--border,3px) solid var(--edge);border-radius:7px}
+.frame,#stage,.tab{background:var(--deep);box-shadow:inset 0 0 0 2px #55786a,0 4px 0 var(--edge),0 7px 0 #11302f29}
+#hud{position:absolute;left:50%;top:clamp(17px,2.8vh,38px);transform:translateX(-50%);padding:.65em .24em;white-space:nowrap}
+#hud button{padding:0 1em;gap:.48em;font:800 1.18em/1.1 var(--body);font-variant-numeric:tabular-nums}
+#hud button+button{border-left:2px solid #668677}
+#hud button:hover,.tab:hover,#stage:hover{color:var(--lime)}
+#money{font-family:Consolas,"Courier New",monospace;font-size:1.13em;font-weight:900;letter-spacing:-.04em;color:#ffe696}
+nav{gap:.72em}
+.square{width:3.12em;height:3.12em;display:grid;place-items:center;color:var(--edge);background:var(--paper);box-shadow:inset 0 -4px 0 #d8c89a,inset 0 3px 0 #fffdf4,0 4px 0 var(--edge)}
+.square:hover{background:#e3f5b6}
+#game.night .brand>div{color:#fff5c6;background:#162f42bd;width:fit-content;padding:.26em .55em;border-radius:4px}
+#game.night .brand [data-ico]{filter:brightness(4)}
+.caps{display:flex;overflow:hidden;height:14px;border:2px solid #224038;gap:2px;background:#224038;margin:.58em 0}
+.caps i{display:block}
+.hold{font-size:.94em;font-weight:700;display:flex;flex-wrap:wrap;gap:.2em 1em}
+.hold i{display:inline-block;width:.76em;height:.76em;margin-right:.3em;border:1px solid #284538}
+details{margin:.74em 0}
+summary{cursor:pointer;font-weight:800;color:#285b50}
+#scene{flex:1;min-height:0;position:relative;width:100%;margin-top:-.6em;margin-bottom:-1.7em}
+#world{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);filter:drop-shadow(0 8px 0 #12384635) drop-shadow(0 14px 12px #13313d40)}
+#office,#spots{position:absolute;inset:0;width:100%;height:100%}
+.hit{position:absolute;transform:translate(-50%,-50%);min-width:30px;min-height:30px}
+.hit:active:not(:disabled){transform:translate(-50%,-50%)}
+.hit:focus-visible{outline:2px dashed white}
+.hit:after{display:none;position:absolute;content:attr(aria-label);left:50%;bottom:100%;transform:translateX(-50%);white-space:nowrap;background:var(--deep);border:2px solid var(--edge);border-radius:4px;color:var(--paper);font-size:.96rem;padding:.3em .6em}
+@media(hover:hover){.hit:hover:after{display:block}.hit:hover{z-index:2}}
+.hit:focus-visible:after{display:block}
+#tray{width:min(91%,83rem);margin:0 auto clamp(19px,3.9vh,50px);position:relative}
+.ribbon{justify-content:space-between;align-items:end;margin:0 0 .68em .12em;pointer-events:none}
+.ribbon button{pointer-events:auto}
+#stage,.tab{gap:.68em;min-height:2.63em;padding:.42em .94em;font-size:1.035em;font-weight:800}
+#stage strong{font:900 1.12em/1 Consolas,monospace;color:var(--lime)}
+#stage i{display:flex;gap:4px;margin-left:.18em}
+#stage b{width:1.12em;height:.46em;background:#557366}
+#stage b.on{background:var(--lime)}
+#stage em{font:800 .9em/1 Consolas;color:#d0dfc7}
+.tab{font-size:.99em;gap:.4em}
+#dialogue{padding:1.03em 1.45em 1.03em 1.08em;gap:1.36em;min-height:8.8em;background:#153734;box-shadow:inset 0 0 0 2px #71927c,inset 0 0 0 5px #20483c,0 5px 0 var(--edge),0 10px 0 #061f262e;border-width:4px;border-radius:9px}
+#portrait{position:relative;flex:none;box-shadow:0 0 0 3px #0c2529,0 0 0 5px #8fae91;border-radius:2px;margin:.24em}
+#face{width:6.4em;height:6.4em}
+#speech{flex:1;min-width:0;letter-spacing:.025em}
+#speaker{gap:.75em;margin-bottom:.35em}
+#speaker strong{font-size:1.36em;color:var(--lime);font-weight:900}
+#speaker span{font-size:1em;color:#b6d0bc;font-weight:600}
+#speaker small{font-size:.85em;font-weight:700;color:#9dd3c9;padding-left:.85em;border-left:1px solid #5a8076}
+#quote{font-size:clamp(19px,1.48vw,34px);line-height:1.57;font-weight:600;color:#fff9de;max-width:100%}
+#next{min-width:12em;display:grid;gap:.63em;justify-items:stretch;flex:none}
+.btn{font-size:1.07em;line-height:1.35;justify-content:center;gap:.8em;background:var(--lime);color:#113833;padding:.72em 1.18em;font-weight:900;box-shadow:inset 0 -4px 0 #8bb94c,inset 0 3px 0 #ecffad,0 3px 0 var(--edge);text-align:center;min-height:2.7em}
+.btn.next{font-size:1.2em;padding:.74em 1em}
+.btn.cream{background:var(--paper);box-shadow:inset 0 -4px 0 #dbbf90,0 3px 0 var(--edge)}
+.btn.gold{background:var(--sun);box-shadow:inset 0 -4px 0 #e7a649,0 3px 0 var(--edge)}
+.arr{display:inline-block;width:.6em;height:.9em;clip-path:polygon(0 0,33% 0,33% 18%,66% 18%,66% 37%,100% 37%,100% 63%,66% 63%,66% 82%,33% 82%,33% 100%,0 100%);background:currentColor}
+.link{font-size:.96em;color:#d9e7c6;text-align:center;text-decoration:underline;text-underline-offset:4px}
+#next .link{font-size:.99em}
+#next .btn:only-child{margin-bottom:.2em}
+#toast{position:fixed;z-index:10;background:var(--edge);padding:.8em 1em;border:2px solid var(--lime);border-radius:5px;top:15%;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;text-align:center}
+dialog{padding:0;width:min(91vw,47em);max-width:96vw;max-height:min(89dvh,58em);color:var(--txt);background:var(--paper);border:4px solid var(--edge);overflow:auto;overscroll-behavior:contain;font-size:clamp(16px,1.18vw,24px);box-shadow:0 7px 0 var(--edge),0 20px 80px #041b2450;scrollbar-width:thin}
+dialog::backdrop{background:#0e2a36a1}
+dialog[open]{animation:open .15s ease-out}
+@keyframes open{from{transform:translateY(6px);opacity:.1}}
+#bar{background:var(--deep);color:var(--lime);justify-content:space-between;border-bottom:3px solid var(--edge);padding:.5em 1.12em;position:sticky;top:0;z-index:1;font-weight:900;letter-spacing:.04em}
+.close{font:700 1.8em/1 Arial;color:var(--paper);width:1.24em}
+#paper{padding:1.2em 1.5em 1.45em}
+h2{font-size:1.57em;font-weight:900;line-height:1.32;letter-spacing:.01em;margin:0 0 .57em}
+h3{font-size:1.1em;margin:.95em 0 .38em}
+#paper p,.row,.person,.result,.opt,.terms{line-height:1.62}
+#paper p+p{margin-top:.62em}
+.hint{font-size:.91em;color:#52665d;line-height:1.54}
+.menu{justify-content:flex-end;gap:.8em;flex-wrap:wrap;margin-top:1.18em}
+.menu .btn{font-size:.97em}
+.menu.left{justify-content:flex-start;margin:0 0 1em;gap:.38em}
+.switch{border:2px solid #25463f;background:#fffcec;padding:.36em .66em;border-radius:4px;font-size:.92em}
+.switch.active{background:var(--deep);color:var(--lime)}
+.row{gap:1em;padding:.7em .2em;border-bottom:2px dashed #d4c9a7;align-items:flex-start}
+.row b{flex:none;min-width:6em;max-width:34%;color:#225145}
+.row span{flex:1}
+.row .value{text-align:right;white-space:nowrap;font-family:Consolas,monospace}
+.opts{display:grid;gap:.72em;margin-top:.8em}
+.opt,.person{background:#fffdf0;box-shadow:0 3px 0 #bbab83;text-align:left;padding:.72em .9em;font-size:.96em;line-height:1.44;border:2px solid #31514a;display:flex;gap:.85em;align-items:center;width:100%;color:var(--txt)}
+.opt i{flex:none;width:2em;height:2em;font:900 1.1em/2em Consolas,monospace;background:#e1edd7;font-style:normal;text-align:center;color:#204e3b}
+.opt b,.person b{font-weight:900;font-size:1.1em}
+.opt span,.person span{display:block;font-size:.94em;font-weight:500}
+.opt:hover,.opt.sel,.person:hover{background:#e0f5b4;border-color:#1f654a;box-shadow:0 3px 0 #57844c;filter:none!important}
+.opt.sel i{background:#175741;color:var(--lime)}
+.person canvas{width:3.4em;flex-shrink:0}
+.person small{margin-left:auto;font-weight:800;flex-shrink:0}
+.focus,.result{background:#e1ecce;border-left:5px solid #428065;padding:.8em 1em;margin:.9em 0;font-weight:700;line-height:1.58}
+.result{justify-content:space-between;gap:.5em;flex-wrap:wrap}
+.result b{font-family:Consolas,monospace;font-size:1.16em}
+.terms{display:flex;flex-wrap:wrap;gap:.3em 1.1em;margin-top:.8em}
+a{color:#246050;font-size:.89em;text-underline-offset:.18em}
+.chip{padding:.14em .48em;background:#ecd391;border-radius:3px;font-size:.85em}
+.mini{font-size:.9em;color:#496357}
+.stack{display:flex;gap:.75em;align-items:center;margin:.7em 0}
+.stack canvas{width:4em;flex:none;border:3px solid var(--edge)}
+#paper .btn{min-height:42px}
+#paper .quote{font-size:1.27em;font-weight:700;color:#183f3c}
+@media(min-width:1800px){#game{--border:4px}}
+@media(max-height:700px) and (min-width:761px){
+ #game{font-size:min(1.34vw,2vh)}
+ #tray{margin-bottom:15px}
+ #quote{font-size:clamp(16px,2.85vh,20px)}
+ #dialogue{padding:.8em 1em;min-height:7.3em}
+ #face{width:5.35em;height:5.35em}
+ .brand>div{display:none}
+ header{padding-top:10px}
+ #hud{top:10px}
+ #scene{margin-top:.2em}
+ #logo{width:16vw}
+}
+@media(max-width:930px){
+ #hud button{padding:0 .62em}
+ #logo{width:21vw}
+ #tray{width:95%}
+ #dialogue{gap:1em}
+ #next{min-width:9em}
+}
+@media(max-width:760px) and (orientation:portrait), (max-width:610px){
+ body{font-size:14px}
+ #game{min-height:620px;--gap:13px;--border:2px}
+ header{padding:18px var(--gap) 0;align-items:flex-start;height:133px;flex:none}
+ #logo{width:46vw;max-width:235px}
+ .brand>div{font-size:.76em;margin-top:.5em}
+ .square{height:2.7em;width:2.7em}
+ nav{gap:.48em}
+ #hud{width:calc(100% - 26px);top:84px;justify-content:space-around;padding:.54em 0}
+ #hud button{flex:1;font-size:1em;gap:.35em;white-space:nowrap;justify-content:center}
+ #hud button:nth-child(2){flex:1.28}
+ #scene{margin:0 0 -6px}
+ #tray{width:calc(100% - 24px);margin-bottom:calc(18px + env(safe-area-inset-bottom))}
+ #dialogue{display:grid;grid-template-columns:54px 1fr;align-items:start;padding:15px;gap:12px 14px;border-width:3px;min-height:200px}
+ #face{width:48px;height:48px}
+ #speaker{flex-wrap:wrap;gap:3px 8px}
+ #speaker strong{font-size:17px}
+ #speaker span{font-size:13px}
+ #speaker small{display:none}
+ #quote{font-size:16px;line-height:1.52;min-height:4.56em}
+ #next{grid-column:1/-1;display:flex;align-items:center;justify-content:space-around;flex-wrap:wrap;gap:.5em}
+ .btn.next{flex:auto;font-size:16px;padding:.7em}
+ #stage,.tab{font-size:.88em;gap:.45em;padding:.56em .68em}
+ #stage b{width:.76em}
+ #stage em{display:none}
+ #paper{padding:1em}
+ h2{font-size:1.37em}
+ .menu{gap:.65em}
+ .menu .btn{font-size:.91em;padding:.68em .81em;flex:auto}
+ .row{font-size:.95em;gap:.7em}
+ .row b{min-width:4.5em}
+ .person,.opt{gap:.65em;padding:.62em}
+ .person small{font-size:.75em}
+}
+@media(max-width:375px){
+ #game{font-size:13px}.tab{font-size:.82em}
+ #hud button{padding:0 .35em}
+ #dialogue{padding:13px;gap:11px}
+ #stage i{gap:2px}
+}
+@media(orientation:landscape) and (max-height:480px) and (min-width:611px){
+ #game{min-height:340px;font-size:10px}
+ #hud{top:8px}
+ header{padding:8px 16px 0}
+ #logo{width:18vw}
+ .brand>div{display:none}
+ #tray{width:93%;margin-bottom:10px}
+ #dialogue{padding:.6em 1em;min-height:6.6em;border-width:2px}
+ #face{width:4.9em;height:4.9em}
+ #speaker{margin:0}
+ #quote{font-size:13px}
+ #scene{margin-top:7px}
+ #stage,.tab{font-size:1em}
+ #game{--border:2px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#panel:has([data-go^="redo:"]) .focus{padding:.52em .9em;margin:.6em 0} #panel:has([data-go^="redo:"]) h3{margin:.56em 0 .24em} #panel:has([data-go^="redo:"]) .menu{margin-top:.85em} @media(max-width:610px){#location{max-width:48vw;font-size:.88em;line-height:1.15}}
+#tourBtn{margin-left:auto;margin-right:.65em;color:var(--lime)}
+.hit.worker{min-width:15px;min-height:18px}
+.hit.chosen:before{content:'';display:block;position:absolute;width:.9em;height:.63em;background:var(--lime);top:-.66em;left:50%;transform:translateX(-50%);clip-path:polygon(0 0,100% 0,100% 33%,75% 33%,75% 67%,60% 67%,60% 100%,40% 100%,40% 67%,25% 67%,25% 33%,0 33%);box-shadow:0 1px 0 var(--edge)}
+.visiting #hud,.visiting #tray,.visiting #book{display:none}
+.visiting #world{transition:transform .28s ease-out}
+#tourTools{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:.35em;white-space:nowrap}
+#tourTools button{font-size:1.05em;padding:.55em 1.25em;border-radius:3px}
+#tourTools button:first-child{background:#2d5e4c}
+#tourTools button:last-child{color:var(--lime)}
+#tourBar{width:min(90%,75rem);margin:0 auto clamp(18px,3.8vh,55px);position:relative}
+#rooms,#tourInfo{display:flex;align-items:center}
+#rooms{margin:0 auto .85em;width:fit-content;padding:.4em;gap:.35em;white-space:nowrap}
+#rooms button{flex:1;font-size:1.07em;text-align:center;padding:.48em 1.28em;border-radius:3px}
+#rooms small{font:900 .92em Consolas,monospace;padding-right:.55em;color:#b4d1b3}
+#rooms button:hover,#tourTools button:hover{background-color:#315b50}
+#rooms button[aria-pressed=true]{background:var(--lime);color:var(--edge);box-shadow:inset 0 -3px 0 #8ec54a}
+#rooms button[aria-pressed=true] small{color:var(--green)}
+#tourInfo{padding:1em 1.4em 1.1em;gap:1.15em;min-height:8em}
+#tourText{flex:1}
+#tourTitle{font-size:1.28em;color:var(--sun)}
+#tourRole{margin-left:.7em;font-size:.96em;color:var(--lime)}
+#tourWords{font-size:1.15em;line-height:1.56;margin-top:.28em}
+#tourAvatar{width:5.7em;height:5.7em;object-fit:contain;background:#d9ecbf;border-radius:4px}
+#switcher{white-space:nowrap}
+@media(max-width:760px) and (orientation:portrait), (max-width:610px){
+ #tourBtn{margin-right:.38em}
+ #tourTools{top:80px;width:calc(100% - 26px)}
+ #tourTools button{flex:1}
+ #tourBar{width:calc(100% - 24px);margin-bottom:calc(18px + env(safe-area-inset-bottom))}
+ #rooms{width:100%;padding:.32em;gap:0}
+ #rooms button{padding:.38em .18em .48em;font-size:.98em}
+ #rooms small{display:block;padding:0;line-height:1.1;margin-bottom:.14em}
+ #tourInfo{padding:1em 1.15em;display:grid;grid-template-columns:1fr auto;gap:.65em;align-items:center}
+ #tourAvatar{grid-row:1;grid-column:1;width:4.1em;height:4.1em}
+ #tourInfo:has(#tourAvatar:not([hidden])) #tourText>div{padding-left:4.85em;min-height:4.1em;display:flex;flex-direction:column;justify-content:center}
+ #tourText,#tourText>div{display:contents}
+ #tourText>div{grid-column:1;grid-row:1;display:flex;flex-direction:column}
+ #tourTitle{font-size:1.07em}
+ #tourRole{margin:0;font-size:.86em}
+ #tourWords{grid-column:1/-1;grid-row:2;font-size:1.05em;line-height:1.55;margin:0;min-height:3.1em}
+ #switcher{padding:.65em .7em;grid-column:2;grid-row:1;font-size:.93em}
+ #stage i{display:none}
+ #stage,.tab{min-height:3.15em;padding-inline:.55em;white-space:nowrap}
+}
+@media(max-width:420px){#note [data-ico]{display:none}}
+@media(max-width:365px){
+ #tourBtn [data-ico],#tourAvatar{display:none}
+ #tourInfo:has(#tourAvatar:not([hidden])) #tourText>div{padding-left:0}
+ #note,#tourBtn,#stage{font-size:.86em;padding-inline:.45em}
+}
+@media(max-height:500px) and (orientation:landscape) and (min-width:611px){
+ #tourBar{margin-bottom:10px}
+ #tourInfo{min-height:6em;padding:.65em 1.25em}
+ #tourAvatar{width:4.4em;height:4.4em}
+ #rooms button{padding:.32em 1em}
+}
+@media(prefers-reduced-motion:reduce){.visiting #world{transition:none}}
+
+@media(min-width:370px) and (max-width:610px){#stage em{display:inline;font-size:.9em}}
+
+</style>
+<style>
+
+:root{--cream:#fff5d8}
+#opening{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 22% 16%,#255549 0,transparent 68%),linear-gradient(137deg,#153834,#132734 85%);overflow:auto;overscroll-behavior:contain;display:flex;padding:max(24px,env(safe-area-inset-top)) 4vw max(26px,env(safe-area-inset-bottom));color:var(--cream);font-size:clamp(14px,1.12vw,20px)}
+#opening:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(#baedbc17 1px,transparent 1px) 0 0/9px 9px}
+.spread{position:relative;width:min(100%,73em);margin:auto;display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(32px,5vw,100px);align-items:center}
+.preamble,.messagehead,.opfoot,.ptop,#friends,#friends>span,.offer{display:flex;align-items:center}
+.preamble,.messagehead,.opfoot,.ptop,#friends{justify-content:space-between}
+.preamble{font-size:.9em;margin-bottom:1em;color:#c0d8c7;font-weight:bold}
+#campusLogo{width:12.25em}
+.still{position:relative;overflow:hidden;border:4px solid #0a232c;border-radius:8px;box-shadow:0 3px 0 #769586,inset 0 0 0 2px #557d7e}
+#night{width:100%;height:clamp(185px,31vh,380px);object-fit:cover;object-position:50% 67%}
+.datecode{position:absolute;left:3%;top:6%;background:#122536d9;border:1px solid #d3efcd55;padding:.28em .7em;font-weight:700;border-radius:3px;font-size:.82em}
+.datecode:first-letter{color:#ff7548}
+.narrator h1{font-weight:900;line-height:1.14;font-size:clamp(30px,3vw,57px);letter-spacing:-.03em;margin:.65em 0 .36em}
+.narrator em,.narrator strong{color:var(--lime);font-style:normal}
+.narrator p{line-height:1.68;color:#f4f2d9;font-size:1.05em}
+#friends{margin:1.1em 0 1em;gap:6px}
+#friends>span{gap:.62em}
+#friends canvas{width:3.05em;box-shadow:0 0 0 2px #0e252a,0 0 0 3px #699385;border-radius:3px}
+#friends small{display:block;color:#bbd5c8;font-size:.83em;margin-top:3px}
+#resolve{font-size:1em;padding-left:.92em;border-left:.28em solid #ffb14c;font-weight:600;color:#ffe4a6}
+.messagehead{margin-bottom:1.12em}
+#decide{font-size:1.7em;letter-spacing:.015em;font-weight:900}
+#cashpool{background:#335348;border:2px solid #688469;color:#ffdb6e;font-size:.93em;border-radius:4px;padding:.31em .62em;font-weight:900}
+#offers{display:grid;gap:1.05em}
+.offer{position:relative;--accent:#1d786a;--pale:#c5e6cb;gap:1.14em;background:#fff6dd;padding:1em 1.25em 1.12em 1em;text-align:left;line-height:1.4;border:3px solid #081f27;border-radius:8px;box-shadow:inset 0 0 0 2px #fffcec,inset 0 -5px 0 #e6c091,0 4px 0 #061c25;color:#183331;transition:transform 130ms}
+.offer:nth-child(2){--accent:#a04431;--pale:#ffdbac}
+.offer:nth-child(3){--accent:#53488c;--pale:#dcd3f3}
+@media(hover:hover){.offer:hover{transform:translateY(-3px);outline:2px solid var(--lime);filter:none!important}}
+.offer:active{transform:translateY(3px)}
+.object{background:repeating-linear-gradient(135deg,#fff2 0 6px,transparent 6px 12px),var(--pale);width:5.6em;flex:none;aspect-ratio:1;display:grid;place-items:center;box-shadow:inset 0 0 0 2px #122b3329;border-radius:6px}
+.object canvas{width:75%}
+.pitch{flex:1}
+.ptop{gap:.35em;margin:0 0 .28em}
+.ptop b{font-size:1.35em;line-height:1.25;font-weight:900}
+.accept{color:white;padding:.35em .65em;background:var(--accent);font-size:.83em;border-radius:3px;line-height:1.2;white-space:nowrap;box-shadow:0 2px 0 #122b3380}
+.client{display:block;color:var(--accent);font-size:.84em;font-weight:800}
+.ask{display:block;font-size:1.02em;margin:0 0 .45em}
+.termsline,.grow{font-size:.86em;display:block}
+.termsline{color:#3e5954}
+.grow{color:#62746b;font-weight:500}
+.opfoot{margin-top:1.32em;color:#b0cdbf;font-size:.85em}
+#backRun{display:block;color:var(--lime);padding:.65em;width:100%;margin-top:.6em;border:1px solid #c3f86755;border-radius:4px}
+#caseName{display:flex;align-items:center;justify-content:flex-start;width:100%;background:#0c2d2df5;color:#fff5d8;font-size:1.06em;gap:.52em;border-radius:5px 5px 0 0;padding:.48em 1em .5em}
+#caseName b{color:var(--sun)}
+#caseName span{color:#add9c5;margin-left:auto;font-size:.9em}
+#speaker small{display:none}
+#dialogue{border-top-left-radius:0;border-top-right-radius:0}
+#game.visiting #caseName{display:none}
+@media(max-width:930px){
+ #opening{padding-inline:2.6vw}
+ .spread{gap:22px;grid-template-columns:1fr 1fr}
+ #friends canvas{width:2.52em}
+ #friends small{font-size:.78em}
+ .offer{gap:.78em;padding-inline:.77em}
+ .object{width:4.25em}
+ .ptop b{font-size:1.23em}
+}
+@media(max-width:760px){
+ #opening{display:block;font-size:14px;padding:max(13px,env(safe-area-inset-top)) 15px max(24px,env(safe-area-inset-bottom))}
+ .spread{max-width:510px;display:block}
+ .preamble{font-size:12px;margin:0 2px 10px}
+ #campusLogo{width:128px}
+ .still{border:2px solid #0b2431;border-radius:5px}
+ #night{height:clamp(115px,19svh,225px);object-position:center 71%}
+ .datecode{font-size:10px}
+ .narrator h1{font-size:clamp(24px,6.8vw,32px);margin:15px 0 6px}
+ .narrator p,#resolve{line-height:1.5;font-size:14px}
+ #friends{margin:12px 2px}
+ #friends b{font-size:13px}
+ #friends>span{gap:7px}
+ #friends small{font-size:11px;margin:1px 0 0;letter-spacing:-.02em}
+ #friends canvas{width:32px}
+ #resolve{padding-left:9px;border-width:3px}
+ .inbox{margin-top:15px}
+ .messagehead{margin:0 1px 8px}
+ #decide{font-size:18px}
+ #cashpool{font-size:12px;border-width:1px}
+ #offers{gap:10px}
+ .offer{gap:11px;padding:9px 11px 11px 9px;line-height:1.32;border-width:2px;box-shadow:inset 0 -4px 0 #e7c794,0 3px 0 #061c25}
+ .ptop{margin:0 0 3px}
+ .ptop b{font-size:16px}
+ .object{width:52px}
+ .accept{font-size:11px;letter-spacing:-.04em}
+ .ask{font-size:13.5px;margin:1px 0 3px}
+ .client{font-size:11px}
+ .termsline,.grow{font-size:12px}
+ .opfoot{margin-top:13px}
+ #caseName{font-size:13px;padding:8px 11px}
+ #caseName span{font-size:12px}
+ #caseName b{font-size:12px}
+}
+@media(max-width:370px),(max-height:760px) and (max-width:760px){
+ #opening{padding:10px 11px 18px}
+ #night{height:110px;object-position:center 78%}
+ .narrator h1{font-size:23px;margin:12px 0 5px}
+ .narrator p,#resolve{font-size:13px}
+ .preamble{font-size:11px;margin-bottom:7px}
+ #campusLogo{width:108px}
+ #friends{margin:10px 2px;gap:3px}
+ #friends canvas{width:26px}
+ #friends>span{gap:6px}
+ #friends b{font-size:12px}
+ #friends small{font-size:10px}
+ .offer{gap:8px;padding:7px 8px 10px}
+ .object{width:41px}
+ .ptop b{font-size:15px}
+ .ask{font-size:13px}
+ .termsline,.grow{font-size:11px}
+ .inbox{margin-top:12px}
+ #caseName{font-size:12px;padding:6px 8px}
+ .opfoot{font-size:11px}
+}
+
+#arrival{--hot:#e75232;--dark:#8f2936;--glow:#ffdb66;position:fixed;inset:0;z-index:120;display:grid;place-items:center;background:#071a28bb;overflow:hidden;color:#fff4ce;animation:fadecase 2.2s both;touch-action:manipulation;cursor:pointer;filter:none!important;transform:none!important;text-align:left;width:100%;height:100dvh;outline:0}
+#arrival[data-tone=blue]{--hot:#3388b7;--dark:#2c3062;--glow:#a2fff1}
+#arrival[data-tone=gold]{--hot:#c67b29;--dark:#6c3d39;--glow:#fcf39a}
+.flashes{position:absolute;inset:-30%;background:repeating-conic-gradient(from 20deg at 42% 46%,#fff9ae21 0 .5deg,transparent .6deg 6.2deg,#ffffff17 6.6deg 7.4deg,transparent 7.5deg 12deg);mask-image:radial-gradient(ellipse,#0000 10%,#000 78%);animation:pulse .42s steps(3) infinite}
+.cutin{width:min(92vw,1050px);display:block;position:relative;font-size:min(1.6vw,18px);height:14em;transform:rotate(-3.5deg);isolation:isolate}
+.slash{position:absolute;z-index:-1;left:50%;top:0;transform:translateX(-50%);width:145vw;height:100%;background:repeating-linear-gradient(125deg,transparent 0 1em,#10213717 1em 1.5em),linear-gradient(0deg,var(--dark),var(--hot) 68%);border-block:.26em solid #161d32;box-shadow:inset 0 4px var(--glow),inset 0 -4px var(--glow),0 -.5em #14223c,0 .5em #14223c;animation:split 2.2s both}
+.slash:before,.slash:after{position:absolute;content:"";left:0;right:0;top:7%;height:86%;background:repeating-linear-gradient(0deg,#fff6aa2e 0 2px,transparent 2px 14px);clip-path:polygon(0 24%,28% 4%,17% 50%,33% 35%,8% 95%,45% 59%,49% 82%,100% 10%,50% 51%,66% 10%,43% 39%);animation:streak .36s steps(3) infinite}
+.slash:after{transform:rotate(180deg);animation-delay:-.21s}
+.iconBurst{display:block;position:absolute;left:-.5em;bottom:.18em;width:20em;animation:rush .45s cubic-bezier(.16,.83,.26,1.18) both}
+#burstArt{width:100%;filter:drop-shadow(-.4em 0 var(--glow)) drop-shadow(.55em 0 #122238) drop-shadow(-1.6em .05em #251d3c52)}
+.bang{position:absolute;right:-.1em;top:-.44em;background:var(--glow);color:#182539;border:.08em solid #142139;transform:rotate(13deg);box-shadow:.09em .09em #142139;font-weight:1000;font-size:3.7em;line-height:1.1;width:.9em;text-align:center;animation:kick .3s .23s both}
+.atitle{position:absolute;top:-1.45em;left:37%;display:flex;background:#102235;border:3px solid #101d32;box-shadow:0 4px #0e1e2f44;align-items:center;animation:words .25s .12s both}
+#number{padding:.42em .83em;background:var(--glow);color:#19253a;font-weight:1000}
+#whoArrives{padding:0 1em;font-size:1.13em}
+.alines{position:absolute;left:37%;width:66%;top:0;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1em;animation:words .36s .08s both}
+#conflict{display:block;font-size:3.12em;letter-spacing:-.03em;line-height:1.25;color:#fff7d3;text-shadow:.07em .08em #102037,-.035em -.035em #102037,.035em -.035em #102037,-.035em .04em #102037;font-weight:1000}
+#challenge{display:block;width:fit-content;max-width:100%;font-size:1.48em;font-weight:800;background:#102235;line-height:1.35;padding:.35em .6em;box-shadow:.15em .15em var(--glow)}
+.skip{position:absolute;bottom:max(12%,env(safe-area-inset-bottom));font-size:14px;text-align:center;background:#102031e6;letter-spacing:.08em;padding:.56em 1em;border:1px solid #ffe59c75;border-radius:4px}
+@keyframes fadecase{0%{opacity:0}6%,92%{opacity:1}100%{opacity:0}}
+@keyframes pulse{50%{transform:scale(1.08);opacity:.7}}
+@keyframes streak{50%{margin-left:9%}}
+@keyframes rush{0%{opacity:0;transform:translateX(-100%) scale(.7)}28%{opacity:1}80%{transform:translateX(2%) scale(1.06)}100%{transform:none}}
+@keyframes kick{0%{opacity:0;transform:rotate(25deg) scale(1.6)}100%{opacity:1;transform:rotate(13deg) scale(1)}}
+@keyframes split{0%,100%{transform:translateX(-50%) scaleY(0)}9%,91%{transform:translateX(-50%) scaleY(1)}}
+@keyframes words{0%{opacity:0;transform:translateX(65%)}100%{opacity:1;transform:none}}
+@media(max-width:740px) and (orientation:portrait){
+ .cutin{font-size:clamp(12px,3.55vw,21px);height:14.3em;transform:rotate(-5deg);width:100%}
+ .iconBurst{width:13.8em;left:.9em;bottom:9.28em;z-index:1}
+ .bang{font-size:2.8em;top:.28em}
+ .atitle{top:-3.55em;left:auto;right:1em;font-size:.88em;display:grid;text-align:center;min-width:11.8em;line-height:1.8}
+ #number{padding:.08em .6em}
+ #whoArrives{padding:.23em .6em}
+ .alines{top:4.4em;left:0;width:100%;height:9.5em;align-items:center;gap:.72em;z-index:2}
+ #conflict{font-size:2.11em;max-width:98vw;white-space:nowrap}
+ #challenge{font-size:1.08em;max-width:96vw;text-align:center}
+}
+@media (max-height:520px) and (orientation:landscape){
+ #caseName{font-size:12px;padding:3px 10px}
+ .cutin{font-size:min(1.55vw,3.5vh)}
+ .skip{bottom:4%;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.offer{transition:none}}
+
+@media(max-width:760px) and (orientation:portrait){
+ .pitch{display:grid;grid-template-columns:1fr auto}
+ .ptop,.ask,.termsline,.grow,.client{grid-column:1/-1}
+ .ask{margin:0 0 2px}
+ .offer{padding:7px 10px 10px}
+ .grow{letter-spacing:-.015em}
+ #night{height:clamp(108px,17svh,195px)}
+ #friends small{font-size:12px;white-space:nowrap}
+ #friends b{white-space:nowrap}
+ #game{min-height:510px}
+ #tray{flex:none}
+}
+@media(max-width:370px),(max-height:760px) and (max-width:760px){
+ #night{height:102px;object-position:center 72%}
+ #friends small{font-size:11px}
+ .offer{padding:7px 7px 9px}
+ .grow{display:none}
+ .client{display:none}
+ #decide{font-size:16px}
+ #caseName{font-size:12px}
+}
+@media(max-height:650px) and (max-width:760px){
+ #game{min-height:500px}
+ #game header{height:110px;padding-top:10px}
+ #hud{top:66px}
+ #game:not(.visiting) #scene{margin-bottom:-3px}
+ #tray{margin-bottom:calc(12px + env(safe-area-inset-bottom))}
+ #dialogue{min-height:145px;padding:10px;gap:7px 10px;grid-template-columns:43px 1fr}
+ #face{width:39px;height:39px}
+ #quote{font-size:14px;line-height:1.4;min-height:3.5em}
+ #speaker strong{font-size:15px}
+ #speaker span{font-size:12px}
+ #next .btn{min-height:39px;padding:6px 8px}
+ #next .link{font-size:12px}
+}
+
+@media(max-height:640px) and (max-width:370px){
+ #opening{padding:6px 10px 12px}
+ .memory{position:relative}
+ .preamble{position:absolute;top:5px;left:4px;right:4px;z-index:1;font-size:10px;background:#0e2a34ce;padding:2px 4px}
+ #campusLogo{width:88px}
+ .datecode{display:none}
+ #night{height:97px;object-position:50% 80%}
+ .narrator h1{margin:9px 0 3px;font-size:21px}
+ .narrator p,#resolve{font-size:12.5px;line-height:1.4}
+ #friends{margin-block:7px}
+ #friends canvas{width:25px}
+ .inbox{margin-top:7px}
+ .messagehead{margin-bottom:5px}
+ #offers{gap:7px}
+ .offer{padding:5px 8px 7px;line-height:1.25}
+ .ptop{margin-bottom:1px}
+ .opfoot{margin-top:9px}
+}
+@media(max-width:760px) and (min-height:761px) and (max-height:830px){
+ #night{height:122px}
+ .offer{padding-block:6px 9px}
+ #friends{margin-block:9px}
+}
+@media(max-width:610px) and (max-height:490px) and (orientation:landscape){
+ #game{min-height:330px}
+ #game header{height:62px}
+ #game #hud{width:auto;left:46%;top:12px;height:36px}
+ #game #hud button{font-size:10px;padding:0 4px}
+ #game #hud [data-ico],#game .brand>div{display:none}
+ #game #logo{width:100px}
+ #dialogue{grid-template-columns:40px 1fr 107px;min-height:75px;padding:7px 9px}
+ #quote{font-size:12px;min-height:0}
+ #next{grid-column:auto;gap:3px}
+ #next .btn{font-size:11px;min-height:28px}
+ #caseName{padding:3px 8px}
+ #tray{margin-bottom:7px}
+}
+
+</style>
+</head>
+<body>
+<section id="opening" aria-label="序章 · 选项目">
+ <div class="spread">
+  <div class="memory">
+   <div class="preamble"><canvas id="campusLogo" aria-label="DELTA INC."></canvas><span>澄江大学　/　毕业前 30 天</span></div>
+   <div class="still"><canvas id="night" width="336" height="196" role="img" aria-label="放映结束的校园，陈屿、周朗和林禾站在银幕前"></canvas><div class="datecode">●　周五　22:46</div></div>
+   <div class="narrator">
+    <h1>毕业前，<em>开家公司？</em></h1>
+    <p>你是<strong>周朗</strong>。办了四年露天电影，说好今晚放完就散。幕布还没收，三位观众来问价了。</p>
+    <div id="friends"></div>
+    <p id="resolve">林禾提议，“一人出 200，先试一单。要是还有人找咱们，毕业就一起开公司。”</p>
+   </div>
+  </div>
+  <div class="inbox">
+   <div class="messagehead"><h2 id="decide">你想接哪一单？</h2><span id="cashpool">启动金 ¥600</span></div>
+   <div id="offers"></div>
+   <div class="opfoot"><span>选一单，进入办公室</span><span>各项目单独存档</span></div>
+   <button id="backRun" hidden>返回当前进度</button>
+  </div>
+ </div>
+</section>
+<button id="arrival" type="button" hidden aria-label="跳过任务登场">
+ <span class="flashes"></span><span class="cutin">
+  <span class="slash"></span>
+  <span class="atitle"><span id="number"></span><span id="whoArrives"></span></span>
+  <span class="iconBurst"><canvas id="burstArt"></canvas><span class="bang">!</span></span>
+  <span class="alines"><strong id="conflict"></strong><span id="challenge"></span></span>
+ </span>
+ <span class="skip">轻触跳过　▶▶</span>
+</button>
+<main id="game" inert>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header>
+ <div class="brand"><canvas id="logo" aria-label="DELTA INC."></canvas><div><span data-ico="pin"></span><span id="location">杭州 · DELTA SPACE 13F</span></div></div>
+ <div id="tourTools" class="frame" hidden>
+  <button data-go="wide" id="lens">近看中央</button><button data-go="leave">返回游戏</button>
+ </div>
+ <div id="hud" class="frame">
+  <button data-go="chapters" title="切换章节"><span data-ico="day"></span><span id="date"></span></button>
+  <button data-go="ledger" title="查看账本"><span data-ico="coin"></span><span id="money"></span></button>
+  <button data-go="company" title="团队与股权"><span data-ico="team"></span><span id="team"></span></button>
+ </div>
+ <nav>
+  <button id="book" class="square" data-go="journal" title="创业手册" aria-label="创业手册"><span data-ico="book"></span></button>
+  <button id="sound" class="square" data-go="sound" title="开启音效" aria-label="开启音效"></button>
+  <button id="full" class="square" data-go="full" title="进入全屏" aria-label="进入全屏"><span data-ico="full"></span></button>
+ </nav>
+</header>
+<div id="scene">
+ <div id="world">
+  <canvas id="office" role="img" aria-label="三位创始人的像素办公室。点人物听取意见，点白板、桌上物件或猫探索。"></canvas>
+  <div id="spots"></div>
+ </div>
+</div>
+<div id="tray">
+ <div class="ribbon">
+  <button id="stage" data-go="chapters" title="选择章节"></button>
+  <button class="tab" id="tourBtn" data-go="tour"><span data-ico="team"></span>看办公室</button>
+  <button class="tab" id="note" data-go="journal"><span data-ico="file"></span>公司档案</button>
+ </div>
+ <button id="caseName" data-go="doc" title="打开当前任务"></button>
+ <section id="dialogue" class="frame">
+ <button id="portrait" title="查看人物" aria-label="查看人物"><canvas id="face"></canvas></button>
+ <div id="speech" aria-live="polite"><div id="speaker"></div><p id="quote"></p></div>
+ <div id="next"></div>
+ </section>
+</div>
+<section id="tourBar" hidden aria-label="参观办公室">
+ <div id="rooms" class="frame"></div>
+ <div id="tourInfo" class="frame">
+   <canvas id="tourAvatar" aria-hidden="true"></canvas>
+   <div id="tourText" aria-live="polite"><div><b id="tourTitle"></b> <span id="tourRole"></span></div><p id="tourWords"></p></div>
+   <button id="switcher" class="btn" data-go="cycle">换位同事</button>
+ </div>
+</section>
+</main>
+<dialog id="panel" aria-labelledby="ptitle"><div id="bar"><span id="ptag"></span><button class="close" data-go="close" title="返回办公室" aria-label="返回办公室">×</button></div><div id="paper"></div></dialog>
+<div role="status" id="toast" hidden></div>
+<script>
+/* Pixel surfaces and the Hangzhou skyline. Everything is drawn locally at native pixel size. */
+const Art=(()=>{
+ const el=(w,h)=>Object.assign(document.createElement("canvas"),{width:w,height:h})
+ let g,seed=599
+ const use=c=>{g=c.getContext("2d");g.imageSmoothingEnabled=false;return g}
+ const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+ const n=(x)=>Math.floor(rnd()*x)
+ const r=(x,y,w,h,c)=>{if(w&&h){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}}
+ function line(x,y,b,d,c,w=1){
+   x=Math.round(x);y=Math.round(y);b=Math.round(b);d=Math.round(d)
+   let a=Math.abs(x-b),f=Math.abs(y-d),sx=x<b?1:-1,sy=y<d?1:-1,e=a-f
+   for(;;){r(x,y,w,w,c);if(x===b&&y===d)break;let z=e*2;if(z>-f){e-=f;x+=sx} if(z<a){e+=a;y+=sy}}
+ }
+ function poly(p,c){
+   let l=1e4,h=-1e4
+   for(let i=1;i<p.length;i+=2){l=Math.min(p[i],l);h=Math.max(p[i],h)}
+   for(let y=Math.round(l);y<Math.round(h);y++){
+     const xs=[],b=y+.5
+     for(let i=0,j=p.length-2;i<p.length;j=i,i+=2){
+       if((p[i+1]>b)!=(p[j+1]>b))xs.push(Math.round(p[i]+(b-p[i+1])*(p[j]-p[i])/(p[j+1]-p[i+1])))
+     }
+     xs.sort((a,b)=>a-b)
+     for(let a=1;a<xs.length;a+=2)r(xs[a-1],y,xs[a]-xs[a-1],1,c)
+   }
+ }
+ function oval(x,y,a,b,c){
+   for(let i=-b;i<=b;i++){const w=Math.round(Math.sqrt(1-i*i/(b*b+.28))*a);r(x-w,y+i,2*w+1,1,c)}
+ }
+ function grad(y,h,colors){
+   const f=g.createLinearGradient(0,y,0,y+h)
+   colors.forEach((c,i)=>f.addColorStop(i/(colors.length-1),c));return f
+ }
+ const ink="#1b2e3c",pine="#1a433f",cream="#fff3cf",white="#ffffed",sun="#ffd458"
+ const bits={A:"0e11111f111111",B:"1e11111e11111e",C:"0f10101010100f",D:"1e11111111111e",E:"1f10101e10101f",F:"1f10101e101010",G:"0f10101711110f",H:"1111111f111111",I:"1f04040404041f",J:"0702020212120c",K:"11121418141211",L:"1010101010101f",M:"111b1515111111",N:"11191515131111",O:"0e11111111110e",P:"1e11111e101010",Q:"0e11111115120d",R:"1e11111e141211",S:"0f10100e01011e",T:"1f040404040404",U:"1111111111110e",V:"111111110a0a04",W:"11111115151b11",X:"11110a040a1111",Y:"11110a04040404",Z:"1f01020408101f","!":"04040404040004","?":"0e110102040004",".":"00000000000606","0":"0e11131519110e","1":"040c040404040e","2":"0e11010204081f","3":"1e01010601011e","4":"02060a121f0202","5":"1f10101e01011e","6":"0e10101e11110e","7":"1f010204080808","8":"0e11110e11110e","9":"0e11110f01010e"}
+ function letters(word,x,y,c,scale=1,dy=0,bold=0){
+   let off=0
+   for(const ch of word){
+     if(bits[ch])for(let yy=0;yy<7;yy++){
+       let row=parseInt(bits[ch].slice(yy*2,yy*2+2),16)
+       for(let xx=0;xx<5;xx++)if(row&(16>>xx)){
+         const u=off+xx*scale
+         r(x+u,y+yy*scale+Math.floor(u*dy),scale+bold,scale,c)
+       }
+     }
+     off+=ch===" "?scale*3:scale*6+bold
+   }
+ }
+ // The letter shapes use a two-pixel extrusion and a dark silhouette.
+ function logo(c){
+   const t=el(178,22);use(t)
+   for(let [x,y] of [[2,10],[11,10],[11,1],[20,10]]){r(x,y,8,8,"#7db947");r(x,y,8,6,"#c5f867");r(x,y,7,1,"#f6ffb4")}
+   letters("DELTA INC.",35,2,"#faf4d7",2,0,2);letters("DELTA INC.",35,0,white,2,0,2)
+   c.width=177;c.height=26;use(c)
+   for(let i=5;i>=0;i--)for(let a=-2;a<=2;a++)g.drawImage(t,a+2,i)
+   g.globalCompositeOperation="source-in";r(0,0,180,28,pine);g.globalCompositeOperation="source-over"
+   g.drawImage(t,2,2)
+ }
+ const skyThemes=[
+  ["#6ccadf","#a9e8ec","#ffedcb","#9dcfcb","#77b7bb","#b2d8d4","#80b6bd","#82cacf","#428e99","#357f80","#60aba0"],
+  ["#ffae81","#ffd696","#ffefc8","#e8afa2","#c69092","#f9cfa6","#bc8b8a","#ffa77f","#ab7788","#845a78","#ca847c"],
+  ["#6289bb","#a0cde4","#fae0c9","#a2b7c8","#8e9cb6","#cfcfda","#8498b5","#90b6cd","#556b92","#436382","#7896a6"],
+  ["#6dbeeb","#9ad9f5","#f9f4c1","#a7d7d4","#80b9c6","#b1d4dc","#7eb4c1","#80c4dc","#3d86a9","#297a87","#5daea2"],
+  ["#252d5c","#585387","#f1a28c","#71618a","#5f537e","#a28cac","#524f77","#645984","#423e6c","#263456","#504b79"]
+ ]
+ function skyline(w,h,theme){
+   const c=el(w,h);use(c);seed=8000
+   const colors=skyThemes[theme], [a,b,d,m,k,lit,sh,water,f,tr,leaf]=colors,night=theme===4
+   const horizon=Math.round(h*.53),light=night?"#ffcf91":"#fffae2"
+   r(0,0,w,h,grad(0,horizon,[a,b,d,d]))
+   const X=Math.floor(w*.825),Y=Math.round(h*.232)
+   for(let i=36;i>=14;i-=4)oval(X,Y,i,i,"#fff6cd12")
+   oval(X,Y,13,13,light)
+   for(let i=0;i<32;i++){
+     let x=n(w+150)-95,y=13+n(.32*h),s=4+n(6)
+     g.globalAlpha=night?.14:.5+rnd()*.34
+     r(x,y,s*10,2,light);r(x-13,y+4,s*5,1,light)
+     for(let j=0;j<6;j++){
+       let dx=n(9)*s,rad=1+n(s)
+       oval(x+dx,y-Math.floor(rad/3),rad*2,rad,light)
+       r(x+dx-rad,y+1,rad*2,1,b)
+     }
+     if(i%2)r(x+21,y+7,14+n(50),1,light)
+     g.globalAlpha=1
+   }
+   if(night)for(let j=0;j<120;j++)r(n(w),n(horizon*.66),1,1,"#ffefbc")
+   for(let layer=0;layer<2;layer++){
+     let amp=0
+     for(let x=0;x<w;x+=2){
+       amp=amp*.93+rnd()*2-1
+       let y=horizon-(layer?32:46)-6*Math.cos(x*.04)-6*Math.cos(x*.09+32*layer)+amp+7*Math.sin(x*.015+layer)
+       r(x,y,2,horizon-y+1,layer?k:m)
+     }
+   }
+   function tower(x,y,width,height,shade,front,mode){
+     const t=y-height,side=Math.round(width*.34),roof=mode%2?1:3
+     r(x,t,width,height,front);r(x,t,side,height,shade)
+     r(x,t,width,1,light);r(x+side,t,1,height,lit)
+     r(x+3,t-roof,Math.ceil(width/2),roof,front)
+     if(mode%3===0){r(x+6,t-9,1,8,shade);r(x+9,t-6,1,6,shade)}
+     const wind=mode%2===0?2:3
+     for(let j=t+3;j<y-1;j+=mode%2===0?4:5){
+        for(let i=x+side+2;i<x+width-1;i+=wind+1)
+          r(i,j,wind-1,mode===1?3:2,rnd()>.8?light:shade)
+        r(x+1,j,side-2,1,front)
+     }
+     if(mode===2)for(let i=x+side+3;i<x+width;i+=4)r(i,t+2,1,height-2,"#ffffff39")
+   }
+   for(let i=0;i<2;i++)for(let x=-8;x<w;x+=7+n(8)){
+     let width=7+n(10),height=(i===0?11+n(33):6+n(23))
+     if(rnd()>.89)height+=25
+     tower(x,horizon-4,width,height,i===0?k:sh,i===0?lit:m,n(4))
+   }
+   // A slender observation tower and the bridge sit on opposite banks.
+   const u=Math.floor(.078*w)
+   for(let x of [u,u+8])line(x,horizon-5,u+4,horizon-70,sh,2)
+   r(u+4,horizon-93,1,33,sh);r(u+3,horizon-77,3,16,lit)
+   for(let j=0;j<3;j++){r(u-4-j*2,horizon-69+4*j,17+j*4,4,sh);r(u+1,horizon-69+4*j,12+j*2,2,lit)}
+   r(0,horizon-6,w,6,k)
+   for(let j=0;j<w;j+=3)oval(j,horizon-6-n(3),3,2,sh)
+   r(0,horizon,w,h-horizon,grad(horizon,h*.38,[lit,water,f]))
+   for(let j=0;j<w*1.25;j++){
+     const x=n(w),y=horizon+n(.4*h)
+     r(x,y,2+n(15),1,Math.abs(x-X)<15+n(18)?"#fff7bf98":(j%3?"#fffbd043":"#30609012"))
+   }
+   for(let x of [w*.88,w*.97]){
+      const y=horizon+19
+      for(let i=2;i<34;i+=6){line(x,y-36+i*.6,x+i,y,lit);line(x,y-36+i*.6,x-i,y,lit)}
+      r(x-2,y-40,4,53,f);r(x,y-40,1,53,lit)
+   }
+   r(w*.8,horizon+19,w*.2,3,f);r(w*.8,horizon+18,w*.2,1,light)
+   for(let x=0;x<w;x+=9+n(11)){
+      const y=h*.99+n(28)
+      tower(x,y,13+n(18),Math.round(25+38*Math.sin(x*.025)**2+n(36)),f,sh,n(4))
+   }
+   for(let x=-12;x<w;x+=4){
+      const y=Math.round(h*.92-15*Math.sin(x*.041)-n(10))
+      oval(x,y+15,16,18,tr)
+      for(let j=0;j<7;j++)oval(x+n(10)-7,y+n(13),n(6)+3,4,j%3?leaf:k)
+   }
+   r(0,h*.71,w,h*.3,grad(h*.71,h*.3,["#19456300","#112d4e88"]))
+   r(0,0,w,h,night?"#42255626":"#caece320")
+   return c
+ }
+ function outside(c,sky,t,theme){
+   use(c);g.drawImage(sky,0,0);const w=c.width,h=c.height
+   for(let i=0;i<4;i++){
+     const x=(w*1.25+i*59+Math.floor(t/12))%(w+80)-45,y=h*.53+9+i*7
+     r(x-4,y,22,1,"#ffffff9c");r(x,y-1,14,1,ink);r(x+2,y-3,10,2,cream);r(x+5,y-4,5,1,"#f09a59")
+   }
+   for(let i=0;i<6;i++){
+     let x=Math.round(((i<3?.22:.92)*w+i*11-t/9+w)%w),y=Math.round(h*.248+Math.sin(t/22+i)*3+i%3*4),z=t%9>3?1:-1
+     for(let j of [-1,1])line(x,y,x+j*3,y-z*2,"#31546b")
+   }
+   for(let i=0;i<49;i++){
+     const x=Math.floor((i*184.63)%w),y=h*(.555+(i*53%31)/115)
+     if((i+Math.floor(t/3))%6<2){r(x-1,y,3,1,"#ffffe6");r(x,y-1,1,3,"#ffffe6")}
+   }
+ }
+ return {el,use,r,line,poly,oval,grad,ink,pine,cream,white,sun,letters,logo,skyline,outside,get ctx(){return g},rnd,n,randomize(s){seed=s}}
+})()
+
+</script>
+<script>
+/* The three founders. The portrait and the office sprite share the same face. */
+const People=(()=>{
+ const {el,use,r,line:L,poly:P,oval:O,ink:I,cream:C,white:W,sun:Y,pine}=Art
+ const pals=[
+   ['#2a91bc','#20588b','#84dfff','#194569','#32293b','#494056'],
+   ['#f89536','#bc4938','#ffe273','#823445','#732d37','#a84637'],
+   ['#8276c6','#4a4e96','#cdbafb','#363156','#253042','#43546a']
+ ]
+ const skin='#ffd5a2',shade='#e99877',pink='#ed876d'
+ function face(i,x,y,dir,blink,talk){
+   const g=Art.ctx;g.save();g.translate(x,y);g.scale(dir,1)
+   const [a,b,c,d,h,j]=pals[i]
+   if(i===1) {
+     O(-12,-11,8,8,I);O(-12,-11,7,7,h);O(-11,-13,6,4,j);r(-14,-17,5,1,'#ee8c50')
+     L(-16,-9,-10,-13,Y,3)
+   }
+   O(0,-1,15,15,I);O(0,-1,14,14,h)
+   if(i===1){r(-15,-1,6,11,I);r(-14,-1,4,10,h);r(-13,-3,2,10,j)}
+   O(2,3,12,11,I);O(2,3,11,10,shade);O(3,4,10,8,skin)
+   r(-5,5,16,5,skin);r(5,6,2,1,shade)
+   O(-10,5,3,4,I);O(-10,5,2,3,skin);r(-11,5,2,2,shade)
+   for(let ax of [-2,9]){
+     r(ax-2,7,4,2,pink)
+     if(!blink){
+       r(ax-2,2,4,4,W);r(ax-1,1,3,5,I);r(ax-2,1,4,1,I);r(ax,5,1,1,'#995048');r(ax-1,2,1,1,W)
+     }else r(ax-2,4,4,1,I)
+     L(ax-2,-2,ax+1,-2+(i===0&&ax===9?1:0),h)
+   }
+   if(talk){r(2,9,5,2,'#823644');r(3,10,3,1,'#ff9075')}
+   else {r(2,9,4,1,'#863a40');r(6,8,1,1,'#863a40')}
+   if(i===2){
+     for(let x of [-3,9]){
+       r(x-4,0,9,1,I);r(x-4,7,9,1,I)
+       for(let j of [-5,4])r(x+j,1,1,6,I)
+       r(x-3,1,1,2,W);r(x-2,1,1,1,W)
+     }
+     r(1,2,4,1,I);L(-11,1,-8,2,I)
+   }
+   if(i===0){
+     P([-14,-5,11,-9,12,-4,9,-6,5,-2,5,-5,-1,-1,0,-4,-5,1,-7,-1,-8,6,-13,0],h)
+     O(-1,-8,15,10,I);O(-1,-8,14,9,b);O(0,-10,12,6,a)
+     r(-9,-16,9,1,c);r(-12,-14,5,2,c);r(-2,-19,4,2,I)
+     P([2,-16,8,-15,12,-12,13,-7,1,-6],c)
+     r(5,-13,3,3,W);r(4,-11,5,2,W);r(6,-11,1,2,a)
+     P([-14,-6,8,-9,17,-8,21,-6,20,-3,13,-3,8,-4,-11,0,-14,0],I)
+     P([-13,-6,6,-8,16,-7,20,-5,10,-5,-11,-1],a)
+     L(-10,-6,6,-8,c);r(11,-7,6,1,c);r(-11,-4,4,2,b)
+     r(-12,1,4,2,h)
+   } else if(i===1) {
+     P([-14,-3,-12,-10,-5,-14,7,-13,13,-7,14,1,11,-1,5,-5,0,-2,-5,0,-8,6,-11,1],h)
+     P([-14,-4,-10,-12,-4,-14,5,-13,10,-11,13,-6,9,-7,5,-10,-1,-7,-5,-3,-10,0,-9,-4],j)
+     r(-9,-11,4,2,'#e5734c');r(-5,-12,4,1,'#f0874d');r(6,-10,2,1,'#f0874d')
+     L(-10,-3,-7,-6,Y,2);L(-8,-2,-5,-5,C);r(-11,8,2,3,Y)
+   }else{
+     P([-15,0,-17,-5,-14,-6,-16,-9,-10,-9,-11,-15,-5,-14,-2,-18,2,-15,10,-16,10,-13,15,-13,14,-9,17,-5,12,0,10,-5,6,-3,7,-6,1,-3,1,-7,-4,-3,-6,-5,-8,3,-11,0],I)
+     P([-14,-5,-11,-7,-13,-8,-8,-9,-9,-13,-4,-12,-1,-16,2,-13,8,-14,7,-11,13,-12,12,-8,14,-6,11,-4,10,-8,7,-5,7,-9,0,-6,2,-9,-5,-5,-6,-7,-10,-1],h)
+     P([-12,-6,-7,-10,-8,-12,-4,-11,0,-14,2,-11,7,-13,4,-9,-1,-10,-5,-7,-6,-9],j)
+     r(-6,-11,3,1,'#73859b');r(-11,-7,2,1,'#73859b')
+   }
+   g.restore()
+ }
+ function portrait(c,i,talk=false,transparent=false){
+   c.width=64;c.height=64;const g=use(c),[a,b,hi,d]=pals[i]
+   if(!transparent){r(0,0,64,64,Art.grad(0,64,[b,a,hi]))
+   for(let y=0;y<64;y+=4)for(let x=0;x<64;x+=4)r(x+(y%8?2:0),y,2,2,'#fff9c629')
+   P([0,61,61,0,64,0,64,9,9,64,0,64],'#ffffff22')
+   }
+   g.translate(31,0);g.scale(1.25,1.25)
+   P([-20,52,-18,41,-8,35,-8,31,7,31,9,36,17,40,20,53],I)
+   P([-18,52,-16,42,-7,36,7,36,16,41,18,53],b)
+   P([-17,52,-15,42,-8,38,5,39,12,40,15,53],a)
+   P([-7,36,7,35,6,40,1,49],C)
+   P([-5,34,5,34,4,39,1,41,-4,39],shade)
+   if(i===2){
+     P([-8,34,-4,40,1,43,-4,46,-11,38],W);P([6,34,10,39,6,46,2,43],W);r(0,43,4,7,d)
+   }else{
+     P([-10,32,-16,36,-11,42,0,47,-5,39],d);P([-11,33,-15,36,-9,40,-1,44,-5,38],hi)
+     P([8,33,13,37,6,41,2,46],b)
+     r(-5,44,1,6,C);r(8,43,1,7,C)
+   }
+   L(-15,42,-18,48,hi,2);L(-12,47,-10,52,b,2)
+   face(i,0,22,1,false,talk)
+ }
+ function sprite(i,x,y,dir,t,active=false){
+   const g=Art.ctx
+   const [a,b,c,d]=pals[i],blink=(t+i*13)%43<2,up=(t+9*i)%24>=13?1:0
+   g.save();g.translate(x,y);g.scale(dir,1)
+   O(0,0,14,4,'#3b1e3640');O(0,0,9,2,'#3618374a')
+   for(let side of [-1,1]){
+     const x=side*5
+     r(x-3,-12,7,12,I);r(x-2,-12,4,8,'#375272')
+     r(x-3,-4,9,5,I);r(x-2,-3,7,3,C);r(x-2,-3,4,2,b)
+   }
+   g.translate(0,-up)
+   O(0,-16,10,10,I);r(-9,-18,19,10,I);r(-8,-18,17,8,b);r(-7,-21,14,9,a)
+   P([-4,-22,6,-22,1,-14],C);r(1,-16,1,5,b)
+   const hand=active?2:(t%20>14?1:0)
+   r(7,-20-hand,6,9,I);r(8,-20-hand,4,7,a);O(12,-15-hand*2,3,3,I);O(12,-15-hand*2,2,2,skin)
+   r(-11,-20,7,10,I);r(-10,-20,5,9,b);r(-10,-19,5,5,a);r(-10,-19,2,4,c)
+   O(-7,-11,3,3,I);O(-7,-11,2,2,skin)
+   if(i===1){r(-6,-14,1,3,C);r(5,-14,1,3,C)}
+   if(i===2){P([-3,-21,2,-15,6,-21],d);r(2,-15,2,3,d)}
+   face(i,0,-32,1,blink,active&&t%21>15)
+   g.restore()
+ }
+ function staff(x,y,i,t){
+   const g=Art.ctx;g.save();g.translate(x,y)
+   const hair=['#673843','#29314c','#9c4b2d','#49325c'][i%4],shirt=['#448ea4','#aa664d','#f1c260','#aca7e1','#5fc4a5'][i%5]
+   O(0,0,10,3,'#35152e42');r(-6,-8,12,9,I);r(-5,-2,4,2,C);r(2,-2,4,2,C)
+   O(0,-11,8,8,I);O(0,-11,7,7,shirt);r(-6,-9,13,3,shirt)
+   if((i+t)%25>14)r(6,-12,3,4,skin)
+   O(0,-22,10,10,I);O(0,-22,9,9,hair);O(1,-19,7,6,skin);r(-5,-25,12,3,hair);r(-6,-22,3,3,hair)
+   r(-2,-20,2,3,I);r(4,-20,2,3,I);r(0,-15,2,1,'#a54e48')
+   if(i%2){O(-5,-30,4,4,hair);r(-2,-30,3,2,Y)}
+   else {r(-5,-28,7,1,'#ffffff60');r(-7,-27,4,1,'#ffffff50')}
+   g.restore()
+ }
+ return {portrait,sprite,staff}
+})()
+
+</script>
+<script>
+
+/* Story locations at 336 × 196 native pixels. Reuse the original characters. */
+const Sets=(()=>{
+ const {use,el,r,line:L,oval:O,poly:P,grad,letters:T,ink:I,cream:W,sun:Y}=Art
+ const ice='#abefe5',red='#f76b47',stem='#347468',deep='#102734'
+ let back,mode,variant
+ function rect(x,y,w,h,c,edge=I){r(x,y,w,h,edge);r(x+1,y+1,w-2,h-2,c)}
+ function label(str,x,y,c=Y,n=1){T(str,x,y,c,n)}
+ function stars(day=false){
+  r(0,0,336,134,grad(0,131,day?['#57b6d8','#a6e5f1','#ffefbe']:['#263451','#524f83','#da7387','#ffc582']))
+  for(let i=0;i<57;i++){
+   const x=i*41%338,y=(i*i*13)%82
+   if(!day){r(x,y,1,1,'#fff8d3b8');if(!(i%12)){r(x,y-1,1,3,W);r(x-1,y,3,1,W)}}
+  }
+  for(let i=24;i>10;i-=4)O(266,28,i,i,'#ffebb21a')
+  O(266,28,10,10,'#fff2b5')
+  if(!day)O(270,24,9,9,'#514d75')
+  for(let i=0;i<14;i++){
+   const x=(i*97)%320-10,y=(i*13)%66+12
+   r(x,y,21+i,2,day?'#fffff6b5':'#ff998637');r(x+12,y-3,25,2,day?'#fffbebc9':'#f6b3ac44')
+   if(day){O(x+17,y-3,8,5,'#fff9e1');O(x+28,y-4,7,6,'#fff9e1')}
+  }
+  for(let i=0;i<29;i++){
+   let x=i*12,y=92-i%4*6-Math.floor(11*Math.sin(i))
+   r(x,y,13,132-y,day?'#6395a8':'#555075')
+   for(let k=0;k<3;k++)for(let j=0;j<6;j++)r(x+2+k*4,y+3+j*6,2,3,(k+j+i)%3===0?day?'#e2ebdb':'#ffc085':'#85a2c460')
+  }
+ }
+ function tree(x,y,k=1){
+   r(x-4,y-78*k,8,78*k,'#4b343e');r(x-3,y-74*k,3,74*k,'#985441')
+   L(x,y-20*k,x+20*k,y-56*k,'#553743',4)
+   for(let i of [0,1,2,3,4,5,6,7,8]){
+      let a=x+Math.round(Math.sin(i*1.54)*k*24),b=y-(38+i*6)*k
+      O(a,b,Math.round(k*19),Math.round(k*16),deep);O(a,b-3,Math.round(k*17),Math.round(k*14),i%3===0?'#245354':'#265b53')
+      O(a-4,b-7,Math.round(k*12),Math.round(k*9),i%3===0?'#43825e':'#40855e')
+      for(let n=0;n<6;n++)r(a+(n*7)%21-12,b-n*3,4,2,'#acc96b75')
+   }
+ }
+ function ground(c='#396f5e',day=false){
+    r(0,123,336,73,grad(123,73,[c,day?'#528964':'#163f42']))
+    for(let i=0;i<300;i++)r((i*73)%337,125+((i*21+i*i*11)%71),2+i%6,1,i%4?'#a3c67b3b':'#14394743')
+ }
+ function lamps(flags=false){
+  for(let j=0;j<2;j++){
+   const start=j*168
+   for(let x=0;x<168;x++)r(start+x,8+Math.sin(x/168*Math.PI)*19,1,1,deep)
+   for(let i=0;i<10;i++){
+     let x=9+start+i*17,y=Math.round(8+Math.sin((x-start)/168*Math.PI)*19)
+     if(flags){P([x-5,y,x+5,y,x,y+10],['#ff6e52',Y,'#5b8bb9','#fff6cf'][i%4]);continue}
+     r(x-1,y,3,4,I);O(x,y+5,7,7,'#ffdb5e16');O(x,y+5,4,4,'#ffb85450');O(x,y+5,2,3,i%3?Y:'#ff9874');r(x-1,y+4,2,3,'#fff8d6')
+   }
+  }
+ }
+ function box(x,y,w=28,h=22){
+   rect(x,y,w,h,'#a76545');r(x+2,y+1,w-4,4,'#e39452');r(x+w/2-3,y+1,5,10,'#fed37e');r(x+4,y+h-8,8,4,W)
+ }
+ function amp(x,y,k=1){
+  const g=Art.ctx;g.save();g.translate(x,y);g.scale(k,k)
+  rect(-12,-44,25,44,'#35425a');r(-10,-42,20,3,'#6d8295')
+  for(const [h,z] of [[-31,5],[-14,9]]){O(0,h,z+1,z+1,deep);O(0,h,z,z,'#697e8a');O(0,h,z-1,z-1,'#21344a');O(0,h,2,2,'#819ab0')}
+  r(-9,-4,3,2,Y);g.restore()
+ }
+ function stool(x,y){
+   r(x,y,3,18,I);r(x+17,y,3,18,I);rect(x-1,y-1,22,6,'#aa4737');rect(x,y-10,20,11,'#c6643b')
+   r(x+2,y-9,16,2,'#ffb459');r(x+6,y-7,8,2,'#643b3b')
+ }
+ function tripod(x,y){
+   for(let s of [-1,0,1])L(x,y-34,x+11*s,y,I,2)
+   rect(x-10,y-45,20,13,'#40596c');rect(x-4,y-48,9,5,'#40596c');O(x,y-39,6,6,I);O(x,y-39,4,4,'#4b95aa');O(x-1,y-40,2,2,ice);r(x+6,y-43,2,2,red)
+ }
+ function cinema(){
+  stars();ground()
+  for(let k=0;k<2;k++)tree(k?307:30,134,k?.96:1.22)
+  for(let i of [100,236]){r(i,36,4,99,deep);r(i-5,133,15,3,I)}
+  rect(92,35,156,83,'#946b60');rect(95,38,150,77,'#f8ddab')
+  r(98,41,144,71,grad(40,75,['#fff5cc','#f8ce96']))
+  for(let x of [100,235])for(let i=0;i<9;i++)r(x,43+i*8,4,4,'#d29978')
+  label('THE END',128,58,'#73505b',2)
+  r(140,79,57,1,'#bb845f');r(153,83,31,1,'#d4a178')
+  lamps()
+  for(let k=0;k<3;k++){stool(7+k*23,144+k*3);stool(264+k*23,139-k*2)}
+  box(275,148,33,26);box(304,155)
+  amp(76,138,.94)
+  for(let x of [61,82]){r(x,160,3,27,I)}rect(54,157,38,7,'#9a5339')
+  rect(60,143,26,14,'#43807c');r(62,145,19,4,ice);r(79,151,4,4,red)
+  O(85,146,6,6,I);O(85,146,4,4,'#efdfad')
+  P([86,143,98,41,241,112,86,150],'#ffea9d23')
+  r(253,160,3,25,I);rect(235,137,39,28,'#fff4d0');label('EXIT',242,142,'#9b4c43')
+  L(245,157,263,157,I,2);L(258,153,263,157,I,2);L(258,161,263,157,I,2)
+ }
+ function theater(){
+   r(0,0,336,196,'#2c243a')
+   rect(34,10,268,119,'#60273d')
+   for(let x=40;x<300;x+=11)r(x,14,4,104,x%3?'#9e3943':'#b8433c')
+   rect(100,20,136,76,'#371f35');rect(103,23,130,70,'#ce6950');rect(106,26,124,64,'#482242')
+   label('OPEN MIC',123,42,'#ffd971',2)
+   label('120 SEATS',143,66,'#f7a874')
+   for(let x=107;x<232;x+=10){O(x,24,2,2,Y);O(x,92,2,2,Y)}
+   for(let d of [0,1]){
+    for(let k=0;k<7;k++){let x=d?332-k*10:k*10+4;O(x,25-k*5,19,110,'#6a213b');O(x,11-k*5,14,104,k%2?'#d04a3e':'#9f2738')}
+    P(d?[247,9,228,128,95,128]:[89,9,114,128,243,128],'#ffe6a224')
+   }
+   for(let i=0;i<5;i++){r(i*6,115+i*10,336-i*12,9,i===0?'#e5a25c':'#7e4849');r(i*6,115+i*10,336-i*12,2,'#edb66f')}
+   r(0,153,336,43,'#833344')
+   for(let j=0;j<4;j++)for(let x of [j*28,314-j*28]){if(j<3)stool(x,137);if(j<3)stool(x,165);stool(x,191)}
+   L(85,85,85,119,I,3);L(74,119,96,119,I,2);L(84,87,91,81,I,3);O(92,80,3,3,'#d1eee1')
+   rect(239,100,28,22,'#fff4d7');label('17',247,107,'#a24a38')
+ }
+ function college(){
+   stars(true);ground('#8eb67a',true)
+   rect(36,44,264,87,'#b36152')
+   for(let x=46;x<=295;x+=23)for(let y of [54,86]){rect(x,y,16,24,'#427990');r(x+2,y+2,12,8,'#a8e0e0');r(x+7,y,2,23,'#ffe6af');r(x,y+10,16,2,'#ffe6af')}
+   r(33,40,270,5,W);r(33,78,266,5,'#edab77')
+   rect(105,41,126,88,'#87514b');rect(133,53,70,74,'#294451')
+   for(let x=112;x<=217;x+=34){rect(x,51,11,80,'#fbda9f');r(x+2,54,3,67,'#fff6e2');r(x-2,50,15,6,W)}
+   P([89,46,168,14,247,46],I);P([95,45,168,17,241,45],'#ffe7b2');P([110,43,168,21,226,43],'#c26949')
+   O(168,33,9,9,I);O(168,33,8,8,W);L(168,28,168,33,I);L(168,33,172,34,I)
+   for(let k=0;k<8;k++){r(60-k*6,122+k*10,216+12*k,10,'#af856a');r(60-k*6,122+k*10,216+12*k,6,'#ffda9e')}
+   for(const x of [24,309])tree(x,136,1.1)
+   lamps(true);tripod(65,177);box(265,142);r(269,134,4,10,'#9f6046')
+   for(let k=0;k<6;k++)O(259+k*4,136-k%2*6,4,4,[red,W,Y][k%3])
+ }
+ function grass(){
+   stars(true);ground('#92bc60',true);tree(312,138,1.35);tree(18,138,1.15)
+   for(let x of [57,277])r(x,53,4,77,I)
+   rect(90,43,155,62,'#314d58');r(94,47,147,55,'#238c82')
+   label('LIVE',130,53,'#fff3c9',3)
+   for(let j=0;j<28;j++){let h=4+j*15%17;r(99+j*5,97-h,3,h,j%2?Y:'#87d587')}
+   for(let j=0;j<5;j++)r(20,110+j*6,296,5,['#e2a359','#ac6848'][j%2])
+   amp(67,115,1.3);amp(268,115,1.3)
+   for(const x of [100,236]){L(x,84,x,109,I,2);L(x-5,109,x+5,109,I,2);L(x-3,83,x+4,79,deep,3)}
+   lamps(true);amp(34,161,1.26);box(261,146);box(282,157)
+   L(282,121,299,161,I,5);L(282,121,299,161,'#c48854',3);O(296,158,10,12,'#8a3937');O(296,157,8,10,red);O(294,153,4,4,I)
+   for(let j=0;j<14;j++){let x=11+(j*71)%322,y=158+(j*37)%38;r(x,y,1,4,'#547854');r(x-1,y,3,2,j%2?Y:W)}
+ }
+ function food(day){
+    stars(day);ground('#655259')
+    rect(44,34,248,99,'#793943')
+    for(let k=0;k<7;k++){rect(54+33*k,42,31,69,'#fcaa59');r(56+33*k,45,25,42,'#ffd17e');r(57+33*k,92,18,10,'#663d42')}
+    for(let i=0;i<15;i++){let x=31+i*18;r(x,18,18,27,i%2?'#fbd684':'#e75f46');O(x+9,45,9,6,i%2?'#fbd684':'#e75f46')}
+    rect(111,15,117,32,'#144545');label('NOODLES',128,24,'#fff0b8',2)
+    for(let x of [51,287]){L(x,43,x,64,I);O(x,67,21,21,'#ffb53227');O(x,67,11,15,'#b94332');O(x,67,8,14,'#ff7945');r(x-3,55,5,22,'#feba55');r(x-5,81,11,3,I);r(x,84,2,7,Y)}
+    for(let x of [81,242]){rect(x,63,19,31,W);for(let k=0;k<4;k++)r(x+4,68+5*k,10,2,'#ba5032')}
+    rect(30,106,279,9,'#855435');r(33,108,272,3,Y)
+    for(let x of [57,245]){stool(x,151);stool(x+15,170)}
+    for(let k=0;k<2;k++){let x=27+k*267;rect(x,126,28,36,'#2f5650');for(let j=0;j<3;j++)r(x+3,130+j*8,20,4,'#ef9850')}
+ }
+ function office(){
+  stars(true)
+  for(let x of [0,89,177,260,328]){r(x,0,9,119,'#875842');r(x+1,0,5,119,'#ffc581')}
+  r(0,0,336,7,'#f5c789');r(0,108,336,20,'#8b5f52');r(0,108,336,5,'#ffcc8b')
+  r(0,128,336,68,'#df945e')
+  for(let k=0;k<7;k++){r(0,129+k*11,336,1,'#c1784f');for(let x=10;x<345;x+=50)r(x+k%2*26,130+k*11,1,10,'#be7549')}
+  rect(49,20,163,87,'#8b553d');rect(52,23,157,81,'#faf9d8')
+  label('DELTA SPACE',67,32,'#32776a',2)
+  for(let j=0;j<3;j++){
+   let x=68+44*j,c=['#4589b6','#e48c4c','#9771bc'][j]
+   r(x,55,31,20,c);r(x+3,59,16,2,W);r(x+3,64,24,2,W);r(x+3,69,19,2,W)
+   r(x,79,30,2,'#948d70')
+  }
+  r(66,100,19,3,red);r(91,100,16,3,stem)
+  rect(266,73,66,65,'#9b6648');for(let k=0;k<3;k++)for(let x=0;x<8;x++){let z=271+x*7,h=9+(x+k)*5%8;r(z,93+k*19-h,6,h,[red,ice,Y,'#487f8c'][x%4])}
+  rect(276,53,26,21,'#ce7545')
+  for(let i=0;i<8;i++){let x=266+i*6,y=20+i*19%29;L(290,59,x,y,stem,2);O(x,y,6,8,['#69a455','#28765e'][i%2])}
+  box(21,138,39,29);box(34,115,31,23);box(274,153)
+ }
+ function badge(canvas,i){
+    canvas.width=38;canvas.height=38;use(canvas)
+    if(i===0){rect(2,7,34,25,'#ffa351');rect(4,9,30,21,'#fff6c6');r(10,10,1,19,'#b78359');label('17',14,13,'#63403b',2)}
+    if(i===1){rect(8,6,15,26,'#944a4b');rect(1,10,36,21,'#e9924d');r(3,12,31,6,'#ffcb6a');O(21,21,11,11,I);O(21,21,8,8,'#4c7f9a');O(21,21,5,5,'#2d4855');O(18,17,2,2,W);r(5,13,4,3,W)}
+    if(i===2)amp(18,36,.76)
+ }
+ function paint(tag,route){
+   back=el(336,196);use(back);mode=tag;variant=route
+   if(tag==='screen')cinema()
+   else if(tag==='seats')theater()
+   else if(tag==='steps')college()
+   else if(tag==='grass')grass()
+   else if(tag==='supper'||tag==='lunch')food(tag==='lunch')
+   else office()
+ }
+ function frame(c,t){
+   const g=use(c);g.drawImage(back,0,0)
+   const meal=mode==='supper'||mode==='lunch',ending=mode==='photo'
+   if(!ending&&['screen','grass','steps'].includes(mode))for(let k=0;k<12;k++)r((k*23+t*.3)%330,89+(k*11+t*.12)%102,2,1,k%3?W:Y)
+   let group=ending?[[0,122,157,1],[2,168,161,1],[1,215,159,-1]]:[[0,113,160,1],[1,221,159,-1],[2,166,169,1]]
+   for(let [i,x,y,dir] of group){
+     g.save();g.translate(x,y);let f=ending?1.53:1.22;g.scale(f,f)
+     People.sprite(i,0,0,dir,ending?4:t,i===variant&&t%38<18&&!ending)
+     g.restore()
+   }
+   if(ending){
+     if(variant===0){rect(227,120,24,19,W);label('17',232,126,'#a24a38')}
+     if(variant===1){rect(226,120,24,20,W);r(228,122,20,12,'#77bcb9');for(let j=0;j<5;j++)r(229+j*4,128,3,6,[red,'#edf0ae',I][j%3])}
+     if(variant===2){O(234,130,9,9,I);O(234,130,8,8,red);O(234,130,4,4,W);r(236,137,2,8,red)}
+     for(let x of [12,308])for(let y of [10,181]){r(x,y,16,2,W);r(x===12?x:x+14,y===10?y:y-13,2,15,W)}
+   }
+   if(meal){
+     for(let x of [112,221])r(x,172,6,23,I)
+     rect(101,147,138,28,'#cf5b3e');r(103,149,134,18,'#f6ab5b')
+     for(let x of [126,170,213]){
+       O(x,157,11,6,I);O(x,157,10,5,W);O(x,155,9,4,'#a14627');O(x,155,7,3,Y);r(x,153,3,2,stem)
+       L(x+4,154,x+12,143,'#622b2b',2)
+       for(let i=0;i<8;i++)r(x+Math.sin((t+i)*.4),150-i,2,1,'#fffde1ac')
+     }
+   }
+ }
+ return {paint,frame,badge}
+})()
+
+</script>
+<script>
+
+/* Project-specific operations. All organisations and quotations are fictional. */
+const Projects=[
+ {id:'seat',name:'留个座',type:'校园活动平台',token:'17 号座位票',art:'seats',client:'小剧场的岑姐',pitch:'120 个座，能帮我把退票补上吗？',sale:'按场收费',growth:'接入全校剧场',income:450,outlay:150,bills:[[450,150,'核票帮手'],[450,240,'空座退款'],[180,0,'']],
+  problem:'空着的 17 号座',line:'票都抢光了，怎么还空着一排？',brief:'岑姐愿付 450 元，包周日 120 人的报名和候补。她要你今晚就保证坐满。',job:'给小剧场做报名和候补',thing:'散场后，陈屿在最后一排捡到了这张票。那天门外站了十二个人，17 号座一直空着。',
+  tech:'报名工具和签到机',ops:'排队、核票和候补',work:'复查候补顺序',detail:'排到了第 18 号，第 17 号说一直没收到通知。我得把发送时间找出来。',
+  first:{
+   quotes:['退票我能马上通知下一个人，可收到消息的人也可能不来。','现场得留一个人核票。我花 150 元叫个同学来，还是自己拿名单喊？','岑姐给 450 元，要我们保证 120 个座全满。公司还没注册，她等我今晚签字。'],
+   rows:[['客户要求','周日小剧场，120 个座。岑姐想写“保证满座”。'],['能做到的','每次退票都通知下一位，保留时间记录。观众最终来不来，我们管不了。']],
+   prompt:'你准备怎么回岑姐？',
+   options:[
+    ['我签，保证通知到位','收 450，花 150 请人核票。写清候补流程，允许空座。','岑姐同意按通知记录付钱。最后空了两张椅子，接到通知的第 17 号赶上了开场。','按通知结算',300],
+    ['三个人一起签，保满座','收 450，林禾自己核票。每空一座退 30，最多退 450。','现场空了八个座。你们按约退了 240 元，林禾把那八张票夹进账本。','空八座，退 240',210],
+    ['只做入口签到','收 180，不花钱。岑姐自己叫号，我们不接候补。','门口没堵。岑姐举着喇叭喊到开场，下次想把候补也包给你们。','只接签到',180]
+   ]},
+  issue:{title:'那段代码能卖吗',who:'写程序的董瑶',line:'我只答应给你们做演示。',lead:0,
+   quotes:['之前我们人工叫号。下学期要接十场，我想把董瑶写的自动通知装上去。她只准我演示。','有这段程序，一个人能盯三场。重写得等三周，开学可不会等我。','钱付过了，源码也拿到了。董瑶说，商用得另签。'],
+   doc:'委托开发单 · 自动候补模块',rows:[['签名','陈屿付费委托董瑶独立开发。主程序已有许可。'],['约定','源码一份，仅限陈屿校内演示。没有写软件著作权归谁。'],['核对','董瑶有权许可，之前的收费场次没用这个模块。']],
+   prompt:'下学期，退票提醒怎么发？',options:[
+   ['付 200 元补商用许可','董瑶保留权利。写清谁能用、能否修改及公司成立后的安排。','董瑶签了许可，约好公司成立时再确认。开学能自动补位。','获准自动通知'],
+   ['花 380 元另做一套','隔离旧代码，请人独立开发，三周后上线。','新程序赶上了下一场。陈屿把开发记录和权属约定放进同一个文件夹。','独立开发新模块'],
+   ['继续人工叫号','暂不花钱，旧模块只留作演示，扩大规模前再解决。','林禾又买了一支记号笔。她只能同时守住一个入口。','人工候补']],
+   law:'本单由董瑶独立接受委托。双方没有明确约定软件著作权归属，权利归董瑶。收到源码后，能用到哪里仍取决于许可。',act:'逐段标明程序来源、可用版本、使用人和用途，核实公司成立后能否继续用。',ask:'董瑶后来入职，旧模块的权利会跟着工牌一起交过来吗？',links:['计算机软件保护条例|8、11、13']},
+  fix:'自动候补服务',big:'校园戏剧节',small:'城南小剧场',package:'十场演出的报名与签到',criterion:'每场查看签到表和补位通知时间，漏发 24 小时内核查',snag:'闭幕式空了两排，主办方坚持算漏发',win:'第 17 号收到两条提醒。主办方看完时间记录，认了这笔账',feat:'让几百个人不用在门口排队',scale:'把系统接进隔壁大学',returning:'岑姐发来一张照片。第 17 号坐在第一排。'},
+ {id:'photo',name:'一个不少',type:'毕业摄影工作室',token:'二手相机',art:'steps',client:'隔壁班班长阿遥',pitch:'全班 31 人，能等晚到那一个吗？',sale:'按班收费',growth:'承接跨校毕业季',income:720,outlay:300,bills:[[720,480,'摄影费及加时费'],[600,300,'摄影费'],[360,0,'']],
+  problem:'迟到的第 31 个人',line:'别再让合照里少了他。',brief:'阿遥出 720 元拍 31 人的毕业照。去实习的同学要晚半小时，摄影师加时要 180 元。',job:'给毕业班拍全员合照',thing:'林禾翻遍了社团相册，找不到一张有摄影师本人的合影。后来她买了个二手三脚架。',
+  tech:'相机、备份和修图',ops:'点名、机位和交片',work:'检查底片备份',detail:'我先对着名单数了三遍，最后排的男生被学士帽挡住半张脸。能补拍吗？',
+  first:{
+   quotes:['我借了个三脚架。摄影师走了，林禾也能拍。可阿遥要的是刚才看的那种样片。','那个男生坐最早一班车也会晚半小时。再等他半小时，要多给摄影师 180 元。','阿遥出 720 元拍 31 人的毕业照，最后一个人要迟到。公司还没注册，她催我今晚签。'],
+   rows:[['这单怎么赚','全班出 720 元。约好的摄影师收 300 元，超时再收 180 元。'],['为什么非等他','迟到的男生给班里拍了四年照片。阿遥说，他一次也没入过镜。']],
+   prompt:'同学晚到半小时，你怎么安排？',options:[
+    ['我签，付钱等齐再拍','收 720，摄影师收 480。写明延长半小时和交片日期。','第 31 个人冲进画面时还背着包。阿遥一眼就挑中了这张。摄影师拿走了 480 元。','付加时费，拍齐 31 人',240],
+    ['三个人签，分两组拍','改收 600，摄影师收 300。说好先拍大合照，再由林禾给他补一组。','阿遥收到了两组照片。每个人都在相册里，没有一张把全班凑齐。','分两组，少收 120',300],
+    ['林禾接手，改报低价','收 360，不请外援。取消预约免费，但林禾会错过报社试拍。','林禾等到人齐才按快门。她把报社的未接来电按灭了。','林禾拍摄，错过试拍',360]
+   ]},
+  issue:{title:'合照上了海报？',who:'班长阿遥',line:'等下，他说不想露脸。',lead:1,quotes:['摄影师把宣传使用的授权发来了。照片里的同学，咱们还没问过。','阿遥很喜欢成片，想帮我们发招生海报。可最后一排那位同学说，他不想露脸。','学院要看样片才好推荐我们。明早就得交，今晚来得及重做吗？'],
+   doc:'海报草稿 · 明早九点提交',rows:[['原约定','成年同学同意拍摄和班内交付。摄影作品的宣传使用已获权利人授权。'],['新用途','在公开招募海报上展示可辨认的同学。没有法定例外。班长没拿到大家的授权。']],
+   prompt:'明早的公开海报放什么？',options:[
+   ['只用愿意出镜的人','花 200 元重排版，逐人取得明确许可，其余人完整裁掉。','阿遥发来六份确认。海报只用了这六个人，完整合照留在班群里。','六人授权版'],
+   ['另拍一组示范样片','花 380 元约模特，签明用途和展示期限。','新样片在清晨拍完。林禾把可发布的平台和期限写在照片背面。','另拍获准样片'],
+   ['先用空镜和报价单','这次不花钱。没有人物样片，接大单前还要补作品集。','相册锁回硬盘。第一张宣传单上，只有一排学士帽和你们的电话。','先用空镜']],
+   law:'本次是商业宣传。拍摄、交付给同学和公开投放分别要看同意范围。拿到摄影作品的使用权，也要核对能被认出的人是否同意这种用途。',act:'按人和用途保存确认，列明平台、时限与撤下方式。拒绝出镜的人从宣传素材里移除。',ask:'班长能代表每个同学同意商用吗？凭什么文件确认？',links:['民法典|1018、1019、1020']},
+  fix:'获准展示的人像样片',big:'联合毕业季工作组',small:'校友会',package:'十个班的毕业照套餐',criterion:'逐班确认名单、精修张数和提交时间，七天内统一提一次修改',snag:'有人要求把十个班的天空全换成蓝色，尾款被扣住了',win:'阿遥拿出约定的交片清单，班长们一次勾完了十个班',feat:'把毕业季的交片时间缩短了一半',scale:'去第二个校区搭摄影棚',returning:'阿遥把班级相册寄到了办公室。最后一页，给拍照的人也留了位置。'},
+ {id:'sound',name:'借个响',type:'校园设备租赁',token:'草坪音箱',art:'grass',client:'乐队主唱阿岑',pitch:'周六草坪开唱，能送两支麦来吗？',sale:'按天收租',growth:'开第二个器材点',income:600,outlay:120,bills:[[600,120,'来回打车'],[600,300,'器材店送取'],[200,0,'']],
+  problem:'雨里的两支麦',line:'要是淋坏了，算谁的？',brief:'阿岑愿付 600 元租两支麦和音箱。周六可能下雨，谁来运、谁看管、进水算谁的？',job:'给校园乐队出租音响设备',thing:'大一你替家里送来两只音箱，陈屿趴在地上接线，林禾让你帮忙举五分钟路牌。你举到了散场。',
+  tech:'调音和设备检测',ops:'排期、清点和返还',work:'调试无线麦',detail:'我在左边那支麦上贴了红点。它昨天摔过，出库时得再试一次。',
+  first:{
+   quotes:['草坪没雨棚。能借到防水箱，可没人盯着，进水就麻烦了。','我可以跟完全场。还有，出库前就掉的漆先拍下来，不然明天说不清。','阿岑出 600 元租一套音响。周六有雨，公司还没注册，家里的箱子我能借。谁签？'],
+   rows:[['客户要什么','周六草坪音乐会，两支无线麦加一套音箱。送到收回算一天。'],['谁能出设备','家里书面同意这次借出转租，来回打车 120 元。器材店包送取收 300 元。']],
+   prompt:'这单用谁的设备，谁盯现场？',options:[
+    ['我签，借家里的，全程盯场','收 600，车费 120。写清遇雨停用，林禾会错过报社试拍。','雨一下，林禾拔了电。设备没事，她却错过了报社试拍。家里说下次得按月谈。','借家中器材，林禾盯场',480],
+    ['三人签，找器材店包送取','收 600，店里收 300。店员交接拍照，事先写明看管责任。','乐队在还机单上圈出旧划痕。店员拿出送机照片，没算你们的钱。','店员送取，拍照交接',300],
+    ['只做调音，让乐队自己租','收 200，不垫钱。乐队直接找店里签租单。','陈屿调完音就走了。阿岑又打来两次电话，问下周能不能把设备也包了。','只接调音',200]
+   ]},
+  issue:{title:'音箱能转租吗',who:'周朗的父亲',line:'我说租给你，没说能再租。',lead:2,
+   quotes:['我想把这个型号写进套餐。要是只能自己用，乐队就不能带走。','下周有三支乐队排队。每场都跟人过去，哪排得开？','这回是长期租家里的器材。爸说我签的单子里，没写能转手租给社团。'],
+   doc:'月租单 · 首批两只音箱',rows:[['长期租单','你以个人名义向家里的器材店租入，准备转租给社团。租单没有转租条款。'],['范围','首单已经结清，店里今早才知道新的转租打算。公司成立后另办交接。']],
+   prompt:'要不要把音箱交给社团带走？',options:[
+   ['加 200 元，谈妥转租','取得店里书面同意，约好期限、损坏赔付和归还检查。','你爸签了字，又往箱子里塞了张验收表。“回来一项一项勾。”','获准转租'],
+   ['花 380 元换自有旧设备','取消新租单不收违约费，买下两只二手音箱，自担维修。','型号旧了点，能自己安排档期。陈屿把两个序列号抄进了台账。','买入自有设备'],
+   ['先只接跟场调音','暂不花钱，取消新租单。由乐队直接租，团队不转租。','乐队自己去店里取货。林禾在日历上划掉两个撞期的询价。','只提供调音']],
+   law:'转租要核对出租人是否同意。擅自转租，出租人可以解除合同。取得同意后原租约仍然继续，第三人损坏租赁物，承租人仍应向出租人赔偿。',act:'核对设备编号、转租期限和同意范围，双方各存一份交还记录及损坏处理约定。',ask:'店里答应周朗转租，公司成立后能直接照用这份同意吗？',links:['民法典|716、717、718']},
+  fix:'获准转租的设备',big:'大学城音乐节',small:'校园乐队联盟',package:'十场巡演的音响服务',criterion:'逐场按设备清单试音，双方记录故障和换机时间，返还时复检',snag:'场地方临时换了草坪，主唱嫌后排听不见，拒签验收',win:'调音师调出试音记录，双方按清单换了麦，演出照常开场',feat:'让每个乐队都能查到备用麦在哪儿',scale:'在大学城再开一个器材点',returning:'阿岑留了两张返场票。散场前，台上还在用那两支麦。'}
+]
+
+</script>
+<script>
+
+Projects.forEach((p,index)=>p.index=index)
+let P=Projects[0]
+function project(){return P}
+const Campus=(()=>{
+ const $=id=>document.getElementById(id),home=$('opening'),game=$('game'),fly=$('arrival')
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ const prefix='delta-inc:campus:v1:',key=p=>prefix+p.id
+ const memory=new Map()
+ const get=k=>{if(memory.has(k))return memory.get(k);try{return localStorage.getItem(k)}catch{return null}}
+ const set=(k,v)=>{memory.set(k,v);try{localStorage.setItem(k,v)}catch{}}
+ let onSelect,running=false,clock,handle,prev,timer,oldFocus
+ const slot=p=>{try{const r=JSON.parse(get(key(p)))?.run;return r&&Array.isArray(r.a)?r:null}catch{return null}}
+ function updateNight(){
+  if(home.hidden)return
+  const now=performance.now()
+  if(!prev||now-prev>110){prev=now;Sets.frame($('night'),clock++%720)}
+  if(!reduce.matches)handle=requestAnimationFrame(updateNight)
+ }
+ function choose(p){
+   if(home.hidden)return
+   cancelAnimationFrame(handle);home.hidden=true;game.inert=false;P=p;running=true
+   set(prefix+'current',p.id)
+   Crew.assign()
+   onSelect(key(p))
+ }
+ function open(){
+   game.inert=true;home.hidden=false;home.scrollTop=0
+   Art.logo($('campusLogo'));$('backRun').hidden=!running
+   $('friends').innerHTML=[0,2,1].map(i=>`<span><canvas id="mini${i}"></canvas><span><b>${Game.cast[i][0]}${i===2?' · 你':''}</b><small>${['技术设备','现场交付','接单管钱'][i]}</small></span></span>`).join('')
+   for(let j=0;j<3;j++)People.portrait($('mini'+j),j)
+   $('offers').innerHTML=Projects.map(p=>{
+     const run=slot(p),done=run?.a.length,k=run?Math.min(Math.max(1,done+(run.phase==='play'?1:0)),12):0
+     const tag=run?(run.phase==='end'&&done===12?'已通关':'续玩 '+k+'/12'):'接单'
+     return `<button class="offer" data-id="${p.id}">
+      <span class="object"><canvas id="badge${p.index}"></canvas></span>
+      <span class="pitch">
+       <span class="ptop"><b>${p.type}</b><span class="accept">${tag}　▶</span></span>
+       <span class="client">${p.client}</span><span class="ask">${p.pitch}</span>
+       <span class="termsline">${p.sale} ¥${p.income} · ${["请人核票","外请摄影","来回车费"][p.index]} ¥${p.outlay}</span>
+       <span class="grow">「${p.name}」　→　${p.growth}</span>
+      </span></button>`
+   }).join('')
+   Projects.forEach(p=>{Sets.badge($('badge'+p.index),p.index)})
+   Sets.paint('screen',2);clock=0;prev=0;updateNight()
+ }
+ function init(fn){
+   onSelect=fn
+   $('offers').addEventListener('click',e=>{
+    const id=e.target.closest('[data-id]')?.dataset.id
+    if(id)choose(Projects.find(p=>p.id===id))
+   })
+   $('backRun').onclick=()=>choose(P)
+   const saved=Projects.find(p=>p.id===get(prefix+'current'))
+   if(saved&&slot(saved))choose(saved);else open()
+ }
+ function intro(){
+   return `毕业前一个月，你是周朗，和林禾、陈屿各拿出 200 元，在 DELTA SPACE 借到一张桌子。你们的生意叫「${P.name}」，${P.job}。${P.client}是第一位客户。`
+ }
+ function brief(q,s){
+   return [
+    [P.client,P.line,3+P.index],
+    ['林禾','我下个月全职，陈屿呢？',1],
+    ['陈屿','下周一，我就去录音棚报到了。',0],
+    [P.issue.who,P.issue.line,[6,4,7][P.index]],
+    ['周朗 · 你','我们有三万，敢填三十万吗？',2],
+    [s.client,'先把合同签了，细节再说。',8],
+    ['新同事董瑶','上班二十天，我的合同呢？',6],
+    ['董瑶','你说的两个点，到底是什么？',6],
+    ['投资人','一百二十万，换两成股份。',9],
+    s.raise===2?[s.client,'这一年，只接我们的单？',8]:['林禾','业绩没达标，我掏钱买回股份？',1],
+    ['陈屿','我想把手上的股份卖了。',0],
+    ['周朗 · 你','今晚九点，再不签就来不及了。',2]
+   ][q.i]
+ }
+ function drawGuest(c,i){
+   if(i<3){People.portrait(c,i,true,true);return}
+   const {use,ink:I,white:W,poly:d,r,oval:o,line:l}=Art
+   const [coat,edge,hair,accent]=[
+   ['#b65639','#6e3445','#612b44','#ffbb51'],['#50c8a0','#1c6362','#3e3257','#d4fa6d'],
+   ['#844db1','#45264e','#202945','#ff4561'],['#729aee','#453076','#79454a','#ffc65e'],
+   ['#557d79','#234550','#39414f','#acafa0'],['#168e94','#234058','#60412c','#ffb342'],['#454770','#21263b','#332c43','#eb6074']][i-3]
+   const s='#ffd598',v='#d87b5b',female=[3,4,6].includes(i)
+   c.width=c.height=64;use(c)
+   const blob=(x,y,w,h,col)=>{o(x,y,w,h,I);o(x,y,w-2,h-2,col)}
+   if(female){blob(17,33,12,18,hair);blob(41,35,9,17,hair)}
+   if(i===4)blob(13,18,10,12,hair)
+   d([3,64,6,52,21,43,41,43,55,52,61,64],I)
+   d([6,64,9,53,22,45,39,45,52,53,58,64],edge)
+   d([10,64,12,53,24,47,41,47,50,53,54,64],coat)
+   d([19,46,27,63,33,58,40,63,45,47],W)
+   d([26,46,31,52,35,51,40,46],v)
+   if(i>=8)d([30,53,36,53,34,57,37,64,30,64,32,57],accent)
+   blob(30,24,21,22,hair);blob(33,29,17,18,v);o(35,31,14,14,s);r(22,34,25,6,s)
+   blob(16,31,5,6,s);r(15,30,2,3,v)
+   for(const x of [27,42]){
+    r(x-4,34,7,3,'#f58a73');r(x-3,26,6,2,I);r(x-2,27,5,6,I);r(x-2,27,2,2,W);r(x,32,2,1,'#9b5942')
+    l(x-3,23+(x===42?1:-1),x+2,23,hair,2)
+   }
+   r(32,38,7,3,'#7b3543');r(33,40,4,1,'#fd8961')
+   if(i===7){r(29,36,12,2,hair);r(30,43,10,2,hair)}
+   if([6,9,7].includes(i)){
+    for(let x of [27,42]){r(x-6,24,12,2,I);r(x-5,33,11,2,I);r(x-6,25,2,8,I);r(x+5,25,2,8,I);r(x-4,26,2,3,W)}r(33,26,4,2,I)
+   }
+   d([10,26,9,17,16,9,25,4,37,5,47,10,51,18,48,25,43,17,30,22,34,16,23,21,17,32],hair)
+   l(18,13,26,9,'#ffffff35',3);r(27,8,7,2,'#ffffff42')
+   if(female){l(14,23,20,17,accent,3);r(15,36,3,4,accent)}
+   if(i===5){d([11,22,3,13,14,13,11,4,21,7,25,0,36,6,49,3,47,11,55,13,45,17,25,13,13,27],hair);r(10,17,38,4,accent);r(31,18,8,2,W);l(50,64,47,51,I,4);blob(46,46,6,7,'#9fb8c0');r(42,47,9,2,I)}
+   if(i===7){l(13,18,18,20,accent,4);r(12,18,3,9,accent)}
+   if(i===8){r(15,9,28,5,hair);r(13,10,31,2,'#ffffff39')}
+   if(i===9){l(11,20,22,9,'#686280',3);l(16,20,25,12,'#686280',2)}
+ }
+ function dismiss(){
+   if(fly.hidden)return
+   clearTimeout(timer);fly.hidden=true;game.inert=false;Stage.resize()
+   if(oldFocus?.isConnected&&!oldFocus.closest('[hidden]')&&oldFocus!==document.body)oldFocus.focus({preventScroll:true})
+ }
+ function enter(q,s){
+   const [who,line,i]=brief(q,s)
+   if(reduce.matches||get(prefix+'skip')==='1')return
+   oldFocus=document.activeElement
+   $('number').textContent='任务 '+String(q.i+1).padStart(2,'0')+' / 12'
+   $('whoArrives').textContent=who
+   $('conflict').textContent=q.title
+   $('challenge').textContent='“'+line+'”'
+   drawGuest($('burstArt'),i)
+   fly.dataset.tone=q.i===2||q.i===10?'blue':q.i===8||q.i===9?'gold':'red'
+   fly.hidden=false;fly.focus({preventScroll:true});game.inert=true
+   Stage.tone('case')
+   clearTimeout(timer);timer=setTimeout(dismiss,2200)
+ }
+ fly.addEventListener('click',dismiss)
+ document.addEventListener('keydown',e=>{
+   if(!fly.hidden&&['Escape','Enter',' '].includes(e.key)){e.stopImmediatePropagation();e.preventDefault();dismiss()}
+   else if(!home.hidden&&e.key==='Escape'&&running)choose(P)
+ })
+ return {open,init,enter,intro,get,set,hidden:()=>!home.hidden||!fly.hidden,skip:()=>get(prefix+'skip')==='1',toggle:()=>set(prefix+'skip',get(prefix+'skip')==='1'?'0':'1')}
+})()
+
+</script>
+<script>
+
+/* In order of joining. Keep an employee's colours and workstation between chapters. */
+const Crew=(()=>{
+ const {r,oval:O,line:L,poly:P,ink:I,white:W,cream:C,sun:Y}=Art
+ const list=[["董瑶","项目运营","code","在整理活动排期","报到时我带了自己做的工具。交接清单里分开写了原来的和进公司后做的。"],
+ ["杜青","现场技术","test","在复查现场清单","客户要加一个环节。咱们先看仓库里有没有能临时顶上的设备。"],
+ ["唐可","客户联络","call","在接主办方电话","客户改到周六了。我得请对方把日期发在群里，再把同事的班次排开。"],
+ ["余川","活动执行","pack","在装现场物料","多出来的那一箱是给隔壁校区的，两个地址只差三个字。"],
+ ["方舟","现场支持","carry","在送回工具箱","空箱也要清点。上次那张大家找了半天的签收单就夹在盖子里。"],
+ ["黎晓","产品设计","draw","在改预约页面","临时取消要扣多少钱？我把这行字移到付款按钮上面了。"],
+ ["季涵","财务","calc","在核对到账明细","营业执照上的数字是认缴额。我看的这张银行回单，才是进账。"],
+ ["邱澄","网站开发","code","在更新排期","网页上写的时间和合同要一样。上回我们忘了把旧日期改掉。"],
+ ["陶敏","采购","stamp","在核对采购单","第一批物料是谁签收的？我找到了周朗留的那张小票。"],
+ ["南乔","现场统筹","test","在核对交付清单","现场临时加了两项。白纸黑字签一下，回来报账容易多了。"],
+ ["任飞","商务","call","在跟进大客户","对方想签独家。我先问清楚，是这所学校，还是整个大学城？"],
+ ["安宁","项目协调","file","在递送签字页","合同正文改过一次。签字前我会再查一遍骑缝处的版本号。"],
+ ["肖桐","排期专员","calc","在排周末班次","同一天来了三份预约。再接一场，就得找外援了。"],
+ ["贺楠","平面设计","draw","在画社团海报","新字体很好看。我先翻一下授权，看看能不能印在客户的海报上。"],
+ ["何嘉","客户支持","call","在做远程演示","我把相邻的预约信息都遮住了，屏幕上只留这一场。"],
+ ["金然","软件测试","code","在检查预约表单","测试用的是我自己编的名字，正式名单另放。"],
+ ["高阳","物料管理","pack","在给器材贴编号","临时借来的和自己买的放两排，明早我还得去还。"],
+ ["林漫","人事","stamp","在整理入职档案","工牌比劳动合同早了几天。我把实际到岗的那天记在名册里。"],
+ ["冯夏","技术助理","test","在调试现场设备","我留了备用线。我们第一次放电影时，音画差了半拍。"],
+ ["邵晨","财务分析","calc","在核算本月毛利","回购那一页的承诺人是谁？公司账户和个人账户要分开看。"],
+ ["路远","后勤","pack","在打包备用电源","白天借出去一块，晚上回来了两块，得弄清楚多的那块是谁的。"],
+ ["岳宁","合同管理","stamp","在登记用印记录","审批页、签字页和寄走的版本要能对上。我给这一份留了编号。"],
+ ["余洛","驻场执行","carry","在运送器材箱","箱子上黄色的签收条得留到活动结束，别提前撕。"],
+ ["萧明","新人培训","file","在发岗位手册","手册里原来有学生照片，我换成了示意图。"],
+ ["陶然","仓储","carry","在转运活动物料","客户寄存在这儿的和下场要用的，暂时分两处放。"],
+ ["苏唯","行政","file","在送会议材料","我只把这次会议要看的页码印出来，收回时再按份数点一遍。"],
+ ["罗乔","法务","file","在核对股东名册","白板上的名字留着做纪念。这次谁来开会，我得对着股东名册确认。"]]
+ function assign(){
+   const p=project()
+   list[0][1]=['平台运营','摄影统筹','设备调度'][p.index]
+   list[1][1]=['票务支持','数码后期','调音师'][p.index]
+   list[1][3]='在'+p.work;list[1][4]=p.detail
+   list[2][4]=p.client+'问咱们下周还有没有空。我翻出第一张订单，报价到现在已经改过好几轮了。'
+ }
+  const keys=['code','test','call','pack','draw','calc','stamp','file','carry']
+ const colors=['#419bd5','#2eaa9a','#e26e63','#eda046','#ac81d6','#67ae58','#6876b9','#ecaa54','#549ba5']
+ const hues=['#463954','#3c3140','#88432c','#553346','#2b4056','#754945','#253249','#884552','#403340']
+ const light=['#ffd8a7','#f3bd88','#f7c399','#d99772','#ffddb8']
+ const action2={code:'在敲键盘',test:'在核对清单',call:'在记下客户反馈',pack:'在贴物料标签',draw:'在画定位线',calc:'在按计算器',stamp:'在比对两份文件',file:'在查看签字栏',carry:'在清点箱内物件'}
+ const unit=i=>list[i][2]
+ const facing=(i,t)=>Math.floor((t+i*11)/(26+i%6))%2
+ const idle=(i,t)=>{
+   if(['file','carry'].includes(unit(i)))return -1
+   const frame=(t+i*17)%(88+(i%5)*9)
+   return frame<14?frame:-1
+ }
+ function motion(i,t,moving){
+   if(moving)return list[i][3]
+   if(idle(i,t)>=0)return ['在喝水','在活动肩膀','在整理头发','在擦汗'][i%4]
+   return facing(i,t)?action2[unit(i)]:list[i][3]
+ }
+ function team(l,project){
+   const staff=[]
+   if(l<2)return staff
+   // First two bays are the original hires. Only the walking lanes cross the front.
+   const add=(id,left,x,y,route=null)=>staff.push({id,dir:left?1:-1,x,y,route,base:[x,y]})
+   let p=(id,left,d,a)=>{const pt=project(left?a:d,left?d:a);add(id,left,...pt)}
+   for(let side=0;side<2;side++){
+     let left=side===0
+     const ids=left?[0,1,5,7,9]:[2,3,6,8,10]
+     for(let k=0;k<(l===2?2:5);k++)p(ids[k],left,247,(l===2?48:29)+k*(l===2?79:41))
+     if(l===4)for(let k=0;k<5;k++)p(12+side*5+k,left,311,35+45*k)
+   }
+   const walk=(i,sign,u,v,w,z,span)=>{
+     const b=project(u,v),end=project(w,z)
+     add(i,sign===1,...b,{end,span})
+   }
+   if(l===2)walk(4,1,180,265,264,183,40)
+   if(l===3){walk(4,1,111,293,207,293,37);walk(11,-1,293,191,293,104,42)}
+   if(l===4){
+     walk(4,1,221,352,276,352,35)
+     walk(11,-1,352,220,352,270,30)
+     walk(22,1,45,351,99,351,42)
+     walk(23,-1,351,46,351,99,30)
+     walk(24,1,141,351,183,351,31)
+     walk(25,-1,351,140,351,182,34)
+     walk(26,1,247,279,283,246,36)
+   }
+   return staff.sort((a,b)=>a.id-b.id)
+ }
+ function position(e,t){
+   if(!e.route)return
+   const {end,span}=e.route,hold=18+(e.id*5)%16
+   let s=(t+e.id*19)%((span+hold)*2),back=s>=span+hold
+   s%=span+hold
+   const f=back?1-Math.min(1,s/span):Math.min(1,s/span)
+   e.x=Math.round(e.base[0]+(end[0]-e.base[0])*f);e.y=Math.round(e.base[1]+(end[1]-e.base[1])*f)
+   e.dir=(end[0]>e.base[0]?1:-1)*(back?-1:1);e.walk=s<span
+ }
+ function person(e,t,icon=false){
+   let {x,y,id:i,dir,walk}=e
+   const g=Art.ctx;g.save();g.translate(x,y);g.scale(dir,1)
+   const u=t+i*19,kind=unit(i),body=colors[keys.indexOf(kind)],skin=light[(i*3)%5],hair=hues[(i*7)%9],style=i%9
+   const phase=Math.floor(u/(2+i%3)),step=walk?Math.round(3*Math.sin(u*.8)):0
+   if(!icon)O(0,0,10,3,'#38203946')
+   for(let s of [-1,1]){
+     let a=s*(4+step),b=s*step>0?-1:0
+     r(a-2,-8,5,8+b,I);r(a-2,-3+b,6,4,I);r(a-1,-2+b,4,2,C)
+   }
+   const bounce=walk?Math.floor(Math.abs(Math.cos(u*.8))*2):+(u%(23+i%7)<7)
+   g.translate(0,-bounce)
+   O(0,-11,8,8,I);O(0,-11,7,7,body);r(-6,-10,13,5,body);r(-5,-7,11,2,'#203f574e')
+   P([-3,-17,4,-17,1,-11],C);r(1,-11,1,4,I)
+   if([1,3,6].includes(style)){r(-6,-14,2,7,C);r(4,-14,2,7,C)}
+   if(style===0||style===5)r(-6,-14,12,3,body)
+   // Hair, faces, spectacles, hard hats and headsets.
+   if(style===0||style===4||style===8){O(-6,-31,5,5,I);O(-6,-31,4,4,hair);r(-4,-32,3,2,Y)}
+   if(style===6||style===8){O(-8,-19,4,7,I);O(-9,-20,3,6,hair)}
+   O(0,-23,10,10,I);O(0,-23,9,9,hair);O(1,-20,7,6,skin);r(-6,-26,14,4,skin)
+   r(-8,-25,4,5,hair);r(-6,-27,12,2,hair)
+   if(style%2===0){P([-8,-26,3,-29,6,-26,-2,-23,0,-26,-6,-22],hair);r(-7,-29,6,1,'#ffffff60')}
+   else {r(-5,-26,11,2,hair);r(-4,-25,1,2,hair);r(-7,-29,8,2,'#ffffff40')}
+   if(style===2||style===7){P([-9,-26,-10,-33,-5,-31,0,-36,2,-31,7,-34,8,-27],I);r(-5,-31,10,4,hair)}
+   if(kind==='pack'||kind==='carry'){
+     O(0,-28,10,6,I);O(0,-28,9,5,body);r(-9,-28,21,4,I);r(-8,-27,20,2,Y);r(1,-32,4,4,C)
+   }
+   for(let eye of [-2,4]){
+     const blink=u%(33+i%7)<2
+     r(eye,-21,2,blink?1:3,I);if(!blink)r(eye,-21,1,1,W)
+     if(kind==='test'||i%4===0){r(eye-2,-23,6,1,I);r(eye-2,-18,6,1,I);r(eye-2,-23,1,5,I);r(eye+3,-23,1,5,I)}
+   }
+   if(kind==='test'||i%4===0)r(1,-22,2,1,I)
+   r(0,-16,3,1,'#a54540')
+   if(kind==='call'||kind==='code'&&i!==0){r(-9,-28,2,9,'#b0cedd');r(-11,-24,5,7,I);r(-10,-23,3,5,body);L(-9,-19,-5,-16,I);r(-6,-17,4,2,I)}
+   if(style===0||style===3)r(-7,-25,3,1,'#ffda62')
+   if(icon){g.restore();return}
+   const hand=(sx,sy,tx,ty)=>{
+     L(sx,sy,tx,ty,I,4);L(sx,sy,tx,ty,body,3);O(tx+1,ty+1,2,2,I);r(tx,ty,3,3,skin)
+   }
+   const stop=idle(i,t)
+   if(stop>=0){
+     const z=Math.min(4,stop,13-stop)
+     if(i%4===0){
+       const h=-14-z
+       hand(-7,-13,-6,h);hand(5,-12,7,-8)
+       r(-9,h-2,9,8,I);r(-8,h-1,7,6,'#ffb444');r(-8,h-1,7,2,W);r(-11,h,3,4,C)
+     }else if(i%4===1){
+       for(const dir of [-1,1])hand(6*dir,-13,(14-z)*dir,-16-3*z)
+     }else if(i%4===2){
+       hand(-6,-13,-10,-17-3*z);hand(5,-12,8,-10)
+     }else{
+       hand(-6,-13,-6,-16-2*z);hand(6,-13,8,-10)
+       r(-9,-19-2*z,7,5,I);r(-8,-18-2*z,5,3,W)
+     }
+   }else if(e.route){
+     let lift=walk?0:facing(i,t)?3:0
+     if(kind==='carry'){
+       r(0,-15-lift,16,13,I);r(1,-14-lift,14,11,'#cb824b');r(1,-14-lift,14,3,'#ffc477');r(6,-14-lift,4,6,C);r(10,-7-lift,4,2,C)
+     }else{
+       r(1,-17-lift,12,14,I);r(2,-16-lift,10,12,Y);r(5,-19-lift,9,13,I);r(6,-18-lift,7,11,W)
+       for(let a of [14,12,10])r(7,-a-lift,4,1,'#659492')
+     }
+     hand(-6,-13,2,-8-lift);O(14,-8-lift,2,2,skin)
+   }else if(kind==='call'){
+     hand(-8,-13,-11,-20+phase%2);hand(6,-12,10,-10-3*(phase%2))
+   }else if(kind==='test'){hand(-6,-13,1,-8);hand(6,-14,9,-14-(phase%3))}
+   else if(kind==='draw'||kind==='stamp'){hand(-6,-12,1,-9);hand(5,-12,10,-12-(phase%3)*2)}
+   else {hand(-6,-12,1,-9-(phase%2)*2);hand(5,-12,9,-9-((phase+1)%2)*2)}
+   g.restore()
+ }
+ function workstation(e,t){
+   const {x,y,id:i,dir}=e
+   const g=Art.ctx;g.save();g.translate(x,y);g.scale(dir,1)
+   const kind=unit(i),u=t+13*i,phase=Math.floor(u/(3+i%3))
+   // Keep the face clear. The desk edge sits under the hands.
+   for(let j of [0,20]){r(j,-5,3,11,I);r(j+1,-5,1,10,'#87a299')}
+   P([-4,-7,8,-13,27,-8,27,-4,16,2,-4,-3],I)
+   P([-3,-7,9,-12,26,-8,16,-2],kind==='test'?'#9ed3d1':'#ffe8aa')
+   P([-3,-6,16,-1,16,1,-3,-4],'#cd8f60');L(16,0,25,-5,'#80534a')
+   if(kind==='code'||kind==='call'){
+     r(15,-12,4,5,I);r(10,-24,15,14,I);r(11,-23,13,11,'#315270')
+     if(kind==='code'){
+       for(let j=0;j<4;j++)r(12,-21+2*j,3+((j*7+phase)%8),1,['#b9f887','#75f4dc',C,'#82acf3'][j])
+       if(phase%2)r(14,-14,3,1,W)
+     }else for(let k=0;k<5;k++){let a=1+(phase+k*3)%7;r(12+2*k,-17-Math.floor(a/2),1,a,'#a4eee8')}
+     L(2,-8,10,-6,I,2);r(5,-8,2,1,C);r(7,-7,2,1,C)
+   }else if(kind==='test'){
+     r(9,-10,16,4,I);r(17,-22,3,12,I);r(10,-24,11,6,I);r(11,-23,9,4,Y)
+     r(11,-19,4,2,I);r(10,-11,9,2,'#94e5d4');const off=u%12
+     if(off<8){r(12,-17+off,6,1,'#ff734f');r(19,-23,2,2,'#ff463e')}
+     else r(18,-23,2,2,'#b9fc6f')
+   }else if(kind==='pack'){
+     r(9,-19,15,12,I);r(10,-18,13,10,'#c77d48');r(10,-18,13,2,'#f9bb6d');r(15,-18,3,6,'#fae6c3')
+     if(phase%5>=2){r(17,-13,5,4,W);r(18,-12,3,1,I)}
+     r(10+(phase%5)*2,-20,5,3,'#e66247')
+   }else{
+     P([4,-9,12,-12,23,-9,15,-5],W)
+     for(let j=0;j<3;j++)r(10+j,-10+j,7,1,'#94a7a5')
+     if(kind==='calc'){
+       r(12,-20,12,12,I);r(13,-19,10,10,'#598688');r(14,-18,8,3,'#b7eb96')
+       for(let j=0;j<6;j++)r(14+j%3*3,-14+Math.floor(j/3)*2,2,1,(phase+j)%6===1?Y:W)
+       r(4,-9,4,2,'#378499')
+     }else if(kind==='draw'){
+       const x=8+Math.round(4*Math.sin(u*.45))
+       L(x+4,-18,x,-9,I,2);L(x+5,-18,x+1,-10,Y)
+       r(19,-17,5,9,I);r(20,-16,3,7,'#da7961');L(20,-15,18,-20,'#35838b')
+     }else{
+       const h=-11-(phase%4===1?0:5)
+       if(phase%4>=1)r(11,-10,4,3,'#e56345')
+       r(10,h,7,3,I);r(12,h-3,4,4,'#a7373a');r(20,-12,5,4,'#b34544')
+     }
+   }
+   g.restore()
+ }
+ function card(c,i,t=0,walk=false){
+   c.width=50;c.height=46;Art.use(c);r(0,0,50,46,'#d9ecbf')
+   for(let k=0;k<50;k+=4)r(k,0,2,46,'#fffbe649')
+   const e={id:i,x:19,y:41,dir:1,route:['file','carry'].includes(unit(i))}
+   e.walk=walk
+   person(e,t);if(!e.route)workstation(e,t)
+ }
+ function draw(staff,t){
+   for(const e of staff)position(e,t)
+   for(const e of [...staff].sort((a,b)=>a.y-b.y)){
+     person(e,t)
+     if(!e.route)workstation(e,t)
+   }
+ }
+ return {assign,list,team,draw,card,motion,position}
+})()
+
+</script>
+<script>
+
+/* Five sets share the first whiteboard, the prototype, the loading dock and the cat. */
+function Studio(env){
+ const {lv,mid,N,items,xy,table,slab,tile,wall,sample,plant,mug,pc,boxes,couch,desk,wood,birch,steel,teal,chalk,facts}=env
+ const {r,oval:O,poly:P,line:L,letters:T,ink:I,cream:C,pine:G,white:W,sun:Y}=Art
+ const walnut=['#c58860','#975435','#5b3d39'],cherry=['#a85b42','#713a34','#492f38'],ice=['#d5f5e5','#8cbdbf','#47798e']
+ const charts=['#143c45','#633841','#153f52','#123b45','#272849']
+ const rugs=[null,['#9d5937','#ecab53','#ffe0a5','#d88844'],['#184268','#3682ae','#afe3ea','#266793'],['#0e4548','#268673','#ecd286','#285a58'],['#4c2537','#943e47','#ecad69','#7d334b']]
+ const actorPos=[
+  [[106,58],[49,108],[178,94]],[[110,78],[44,111],[182,94]],
+  [[121,58],[42,109],[181,88]],[[111,64],[41,112],[184,96]],[[108,66],[41,114],[188,96]]
+ ][lv]
+ function carpet(){
+   if(!lv)return
+   if(lv>=2){
+     for(const [s,c] of [[0,['#5f9d9a','#6496af','#5e6592'][lv-2]],[1,['#5386a7','#307f81','#366477'][lv-2]]]){
+       const b=(a,d,w,h,color)=>s?tile(d,a,h,w,0,color):tile(a,d,w,h,0,color)
+       b(0,225,s?N:225,N-225,c)
+       for(let i=230;i<N;i+=10)b(0,i,s?N:225,1,'#adf1f226')
+       b(0,225,225,1,'#24415b');b(0,227,225,2,'#fff3b7')
+       for(let k=10;k<210;k+=27)b(k,N-5,11,2,'#d0dfbb74')
+       if(lv===4){
+         b(0,283,277,2,'#132e466f');b(0,285,277,1,'#e2d79f')
+         for(let i=0;i<270;i+=16)b(i,288,5,2,'#ffdef655')
+       }
+     }
+     tile(225,225,N-225,N-225,0,lv===4?'#435a70':'#5b9c98')
+     for(let k=230;k<N;k+=12){tile(225,k,N-225,1,0,'#ffffff13');tile(k,225,1,N-225,0,'#ffffff13')}
+     if(lv>2){
+       tile(N-58,N-58,52,52,0,'#203a45');tile(N-56,N-56,48,48,0,'#eace89')
+       tile(N-54,N-54,44,44,0,lv===4?'#832e48':'#297b70')
+       for(let [a,b] of [[-10,-3],[-3,-3],[4,-3],[-3,-10]])tile(N-30+a,N-30+b,6,6,0,'#f2d994')
+     }
+   }
+   const [a,b,c,d]=rugs[lv]
+   for(let [j,color] of [[0,a],[2,b],[5,c],[7,d]])tile(34+j,43+j,154-2*j,137-2*j,0,color)
+   if(lv===2){
+     for(let k=55;k<170;k+=10){
+       tile(k,51,1,121,0,'#6bd7ea50');tile(43,k,135,1,0,'#99dfcc3a')
+     }
+   }else{
+     for(let k=42;k<181;k+=9){tile(k,52,4,2,0,c);tile(k,169,4,2,0,c)}
+     if(lv===4)for(let u=47;u<=178;u+=13)for(let v=63;v<164;v+=12)tile(u,v,2,2,0,'#e8a38757')
+   }
+ }
+ function product(x,y,size){
+   const g=Art.ctx;g.save();g.translate(x,y);g.scale(size,size);sample(0,0);g.restore()
+ }
+ function file(x,y,clr='#ff6950'){
+   r(x,y-11,12,12,I);r(x+1,y-10,10,10,clr);r(x+3,y-12,9,10,W)
+   for(let j=0;j<3;j++)r(x+4,y-10+j*2,5,1,'#737f7c')
+ }
+ function rack(u,v,w,l,top,face=steel){
+   slab(u,v,w,l,0,top,face)
+   for(let i=0;i<l-3;i++){
+     const [x,y]=xy(u+w,v+2+i,3)
+     r(x,y-top+6,1,top-6,charts[lv]);r(x,y-top/2+3,1,1,face[0])
+     for(let j=0;j<2;j++){
+       const yy=y-1-j*(top/2-1)
+       if(i%6<5){
+         r(x,yy-11-i%2,1,11+i%2,['#df8358','#ebce85','#8dbfb3','#92a5ba','#e5c296'][Math.floor(i/6)%5])
+         if(i%6>0&&i%6<4)r(x,yy-7,1,4,W)
+       }
+     }
+   }
+ }
+ // Self-standing instrument/display facing into the room.
+ function display(x,y,w,h,kind){
+   for(let dx of [6,w-7]){
+     let b=y-Math.round(dx/3);r(x+dx,b-6,3,10,I);r(x+dx-4,b+2,10,2,I)
+   }
+   for(let j=0;j<w;j++){
+     const top=y-h-Math.round(j/3)
+     r(x+j,top,1,h,I);if(j>0&&j<w-1)r(x+j,top+1,1,h-2,'#7f9292')
+     if(j>2&&j<w-3)r(x+j,top+3,1,h-6,kind==='pitch'?'#fffae1':'#153a50')
+   }
+   const draw=(u,v,c,hh=1)=>r(x+u,y-h+v-Math.round(u/3),1,hh,c)
+   if(kind==='pitch'){
+     for(let j=6;j<w-6;j++){
+       draw(j,h-7,G)
+       if(j%10<7&&j>10){
+         let a=Math.floor(j/10)*3+1
+         draw(j,h-7-a,j%20>9?'#378879':'#75b797',a)
+       }
+       draw(j,Math.round(h*.57-j*.2+Math.sin(j/7)*2),'#e26843',2)
+     }
+     for(let j=7;j<29;j++)draw(j,6,G,3)
+   }else{
+     for(let j=4;j<w-4;j++){
+       if(j%6===0)draw(j,4,'#2a5460',h-8)
+       for(let k=10;k<h-4;k+=7)draw(j,k,'#326074')
+       draw(j,Math.round(h/2+Math.cos(j/4)*5+Math.sin(j/2)*2),'#7bedc9',2)
+     }
+     for(let j=8;j<w*.45;j++)draw(j,6,Y,2)
+   }
+ }
+ function prep(){
+   table(8,117,36,79,19,birch)
+   file(...xy(24,127,20))
+   product(...xy(21,150,20),.78)
+   document(13,163,20,'#48a792');mug(...xy(29,188,20),Y)
+   plant(...xy(17,203),.56)
+ }
+ function fixture(){
+   if(!lv){
+     couch();boxes(71,192,2);boxes(96,196,1);plant(...xy(125,210),.67)
+     slab(136,195,35,23,0,11,teal);slab(139,198,17,13,11,4,chalk);slab(139,198,17,13,15,1,wood);mug(...xy(163,205,12),Y)
+     return
+   }
+   // The first registration document remains by the rear shelf.
+   wall(1,10,18,48,19,'#8b5c46');wall(1,11,16,49,17,W);wall(1,13,12,62,2,'#de7352')
+   for(let j=0;j<4;j++)wall(1,13,10,52+j*2,1,'#ad976b')
+   if(lv===1){
+     prep();boxes(32,58,1);boxes(191,62,2);boxes(172,178,1);boxes(98,191,2)
+     const [x,y]=xy(67,192)
+     for(let i of [0,28])O(x+i-8,y+9,3,3,I)
+     slab(48,183,36,23,4,5,wood);slab(48,183,3,23,9,16,steel);slab(55,186,23,16,9,12,birch)
+     tile(65,186,4,16,21,C);plant(...xy(140,206),.73)
+   }
+   if(lv===2){
+     table(7,119,32,78,22,ice)
+     display(...xy(9,188,25),52,26,'scope')
+     slab(11,124,20,13,22,20,steel)
+     let [x,y]=xy(12,136,40)
+     r(x,y,13,11,I);r(x+1,y+1,11,6,'#40a898');r(x+3,y+2,5,2,W)
+     for(let k=0;k<3;k++)r(x+2+k*4,y+8,2,2,k===1?Y:'#7ddad4')
+     product(...xy(31,151,23),.62);mug(...xy(32,180,22),Y)
+     rack(65,189,24,27,33,ice)
+     slab(98,184,48,26,0,14,steel)
+     for(let j=0;j<2;j++)product(...xy(109+22*j,197,15),.63)
+     slab(185,59,25,22,0,26,ice)
+     plant(...xy(195,72,26),.53)
+   }
+   if(lv===3){
+     slab(4,115,46,85,0,4,walnut)
+     display(...xy(17,195,11),76,49,'pitch')
+     slab(41,144,15,15,3,22,walnut)
+     slab(40,143,18,17,24,5,wood);mug(...xy(46,153,29),W)
+     plant(...xy(48,196),.7)
+     for(let i of [0,1]){slab(68+31*i,188,26,25,1,8,teal);slab(68+31*i,208,26,5,6,15,teal)}
+     slab(132,189,26,20,1,10,birch);mug(...xy(145,197,12),C)
+     slab(178,60,35,18,0,23,walnut);plant(...xy(201,70,23),.55)
+   }
+   if(lv===4){
+     for(let v of [121,159])rack(6,v,28,36,39,walnut)
+     plant(...xy(21,137,39),.48);file(...xy(16,172,39))
+     slab(63,182,29,28,0,27,steel)
+     let [x,y]=xy(63,210,27)
+     P([x+2,y+3,x+26,y+11,x+26,y+33,x+2,y+25],I)
+     P([x+3,y+4,x+25,y+11,x+25,y+31,x+3,y+24],'#4b6263')
+     O(x+14,y+17,6,6,I);O(x+14,y+17,4,4,'#98aba2');r(x+13,y+13,2,7,I)
+     slab(106,187,38,22,0,15,walnut);file(...xy(112,200,16),'#db5c3e');mug(...xy(136,202,16),Y)
+     rack(184,49,26,28,34,walnut)
+     // Brass framed low glass partitions with a doorway in the centre.
+     for(let dir of [-1,1])for(let j=0;j<=62;j++){
+       const x=mid+dir*(158-j),y=Math.round(88+(276+j)/3)
+       r(x,y-20,1,21,'#6dcdcf45')
+       if(j%31===0){r(x-1,y-23,3,24,I);r(x,y-22,1,21,'#d69c63')}
+       r(x,y-21,1,2,'#efc181');r(x,y-1,1,1,I)
+       if(j%31<4)r(x,y-19,1,15,'#eff6ea47')
+     }
+   }
+ }
+ function document(u,v,z,c){
+   tile(u,v,19,14,z,c);tile(u+2,v+1,15,12,z+1,W)
+   for(let j=3;j<10;j+=2)tile(u+5,v+j,9,1,z+1,'#789194')
+   tile(u+12,v+9,4,4,z+1,'#dc5d45')
+ }
+ function makeDesk(){
+   if(!lv){desk();return}
+   let pt
+   if(lv===1){
+     table(66,90,98,53,24,birch)
+     tile(70,94,89,45,24,'#fff2c6')
+     slab(75,100,19,17,24,13,wood);tile(83,100,4,17,37,C)
+     pt=xy(106,110,24)
+     document(125,118,25,'#cf643f');document(143,107,25,'#2e8179')
+     const [x,y]=xy(143,100,25);r(x-6,y-4,12,4,I);r(x-4,y-6,9,4,'#d44738');r(x-2,y-12,5,8,'#9b4132')
+     mug(...xy(95,132,24),'#f2884d')
+   }else if(lv===2){
+     table(60,83,101,64,23,ice)
+     tile(80,96,66,44,23,'#125967')
+     for(let j=0;j<10;j++)tile(82+j*6,96,1,44,23,'#388a8f')
+     for(let j=0;j<7;j++)tile(80,98+j*6,66,1,23,'#459799')
+     for(let k=0;k<3;k++)tile(97+k*5,114,3,9,23,Y)
+     pc(...xy(80,117,23),1,false)
+     pt=xy(117,110,24)
+     slab(138,99,13,18,23,6,steel)
+     slab(141,103,6,6,29,13,ice)
+     for(let j=0;j<4;j++)tile(130+5*j,131,2,10,24,j%2?Y:'#e97546')
+   }else{
+     const isBoard=lv===4,p=isBoard?cherry:walnut
+     table(61,85,113,65,24,p);tile(65,89,105,57,24,isBoard?'#c58258':'#f0c186')
+     tile(68,92,99,51,24,p[0])
+     for(let z=0;z<3;z++)tile(74+31*z,123,23,15,24,isBoard?'#334b48':'#64433c')
+     pt=xy(89,110,24)
+     document(119,114,25,isBoard?'#a53536':'#f5ce77');document(137,111,25,G)
+     if(isBoard){
+       file(...xy(141,99,24))
+       let [x,y]=xy(110,133,25)
+       r(x-8,y-4,16,5,I);r(x-7,y-4,14,3,'#d3462e');r(x-4,y-8,9,5,'#a83636')
+       O(x,y-10,4,5,I);O(x,y-10,3,4,'#d64b3d');r(x-1,y-12,2,1,C)
+     }else{
+       slab(104,102,20,14,24,6,chalk);let [x,y]=xy(105,116,29)
+       r(x+4,y,7,5,I);r(x+6,y+1,3,3,'#59e3f6')
+       const [xx,yy]=xy(156,103,24)
+       r(xx-5,yy-12,12,13,I);r(xx-4,yy-11,10,10,'#c4f5df')
+       for(let k=0;k<3;k++)r(xx-3+3*k,yy-4-k*2,2,3+k*2,G)
+     }
+     mug(...xy(81,138,24),C);mug(...xy(157,130,24),'#74beb0')
+   }
+   sample(...pt);items.camera=[pt[0],pt[1]-12]
+ }
+ function animate(t){
+   if(lv===0){
+     for(let [u,v,z] of [[78,129,24],[163,205,12]]){
+      let [x,y]=xy(u,v,z)
+      for(let j=0;j<8;j++)r(x+Math.sin((j+t)*.52)*1.5,y-10-j,1,1,'#ffffffad')
+     }
+   }else if(lv===1){
+     const [x,y]=xy(29,188,20)
+     for(let j=0;j<9;j++)r(x+Math.sin((j+t)*.52)*2,y-10-j,1,1,'#fffcebba')
+   }else if(lv===2){
+     const [x,y]=xy(9,188,25),u=5+(t%42)
+     r(x+u,y-21-Math.floor(u/3),1,16,'#f9ed7fbd')
+     const [ax,ay]=xy(144,106,41),dx=10+Math.round(6*Math.sin(t/5))
+     L(ax,ay,ax-6,ay-9,I,4);L(ax-6,ay-9,ax-dx,ay-5,I,4);L(ax,ay,ax-6,ay-9,Y,2);L(ax-6,ay-9,ax-dx,ay-5,Y,2)
+     O(ax-5,ay-8,3,3,I);O(ax-5,ay-8,2,2,C);r(ax-dx,ay-4,3,6,I)
+     if(t%20<5)r(ax-dx,ay+2,2,6,'#ff614c')
+   }else if(lv===3){
+     const [x,y]=xy(17,195,11),k=14+Math.round(48*(Math.sin(t*.088)+1)/2)
+     O(x+k,y-24-Math.floor(k*.53),2,2,'#e94f3c')
+     O(x+k,y-24-Math.floor(k*.53),1,1,W)
+   }else{
+     const [x,y]=xy(63,210,27);r(x+20,y+13,3,2,t%30<8?'#72e3c1':'#da6a49')
+   }
+   if(facts?.code===2&&facts?.hire!==0&&facts?.term===undefined&&lv>=1){
+     const [x,y]=items.camera;r(x-11,y+6,7,5,'#d44731');r(x-9,y+7,3,2,C)
+   }
+ }
+ return {actors:actorPos.map(v=>xy(...v)),carpet,fixture,makeDesk,animate}
+}
+
+</script>
+<script>
+/* Dimensioned pixel set. u and v follow the wall axes, z is height. */
+const Office=(()=>{
+const {el,use,r,line:L,poly:P,oval:O,grad,ink:I,cream:C,white:W,sun:Y,pine:G,letters:T,n}=Art
+let N=225,mid=241,lv=0,bg,fg,theme=0,actors,items
+const xy=(u,v,z=0)=>[mid+u-v,Math.round(88+(u+v)/3-z)]
+const shade='#41213638',wood=['#ffce85','#d58152','#a15943'],birch=['#ffedb6','#e8bd80','#c1855a'],chalk=['#fff9df','#e7e5c7','#9cbcb0'],steel=['#89aaa6','#536d71','#314c5b'],teal=['#78d7b5','#2c9e94','#296778']
+function slab(u,v,w,l,z,h,p,edge=I){
+ const [a,b,c]=p,x=mid+u-v,y=88+(u+v)/3-z-h
+ const X=x+w-l,D=y+(w+l)/3
+ P([x-l,y+l/3,X,D,X,D+h,x-l,y+l/3+h],b)
+ P([x+w,y+w/3,X,D,X,D+h,x+w,y+w/3+h],c)
+ P([x,y,x+w,y+w/3,X,D,x-l,y+l/3],a)
+ if(!edge)return
+ L(x-l,y+l/3,x,y,edge);L(x,y,x+w,y+w/3,edge)
+ for(let [s,d] of [[x-l,y+l/3],[x+w,y+w/3]]){
+   L(s,d,s,d+h,edge);L(s,d+h,X,D+h,edge)
+ }
+ L(X,D,X,D+h,edge)
+ if(h>3){L(x-l+1,y+l/3+1,X,D+1,'#fff2c382');L(X,D,x+w-1,y+w/3,'#4b355843')}
+}
+function tile(u,v,w,l,z,c){P([...xy(u,v,z),...xy(u+w,v,z),...xy(u+w,v+l,z),...xy(u,v+l,z)],c)}
+function floor(){
+ const x=mid,m=N
+ slab(0,0,m,m,-16,16,['#e5a864','#365761','#1d374a'])
+ slab(0,0,m,m,-6,6,['#e5a864','#c27956','#a3614e'])
+ for(let i=0;i<m;i+=9)for(let j=0;j<m;){
+   let l=Math.min(m-j,(j===0?15:47)+n(26)),d=Math.min(9,m-i)
+   tile(j,i,l,d,0,['#efb979','#ffca87','#f7c17e','#fbc784','#ffd496','#f3b878'][n(6)])
+   L(...xy(j,i),...xy(j+l-1,i),'#d894607d');L(...xy(j,i),...xy(j,i+d-1),'#d894607d')
+   if(l>14){let k=n(l-12);L(...xy(j+k,i+5),...xy(j+k+7,i+5),'#fff2c264')}
+   j+=l
+ }
+ for(let s of [-1,1]){
+   for(let [y,c] of [[88,C],[89,'#ffce88'],[94,'#382835'],[96,'#619192'],[102,'#284657'],[104,I]])L(x+s*m,y+m/3,x,y+2*m/3,c)
+   for(let i=0;i<m;i+=24){r(x+s*(m-i),95+(m+i)/3,2,8,I);r(x+s*(m-i)+1,96+(m+i)/3,1,2,'#a2c5b1')}
+ }
+ tile(0,0,225,30,0,'#aa5c453b');tile(0,0,28,225,0,'#b570463d')
+ for(let j=42;j<184;j+=33){
+   let x=mid-j,y=89+j/3
+   P([x,y,x-30,y+10,x+41,y+54,x+71,y+44],'#fff5ad70')
+ }
+ if(lv>=2){
+   tile(225,0,N-225,N,0,'#377e88');tile(0,225,225,N-225,0,'#80af96')
+   for(let j=228;j<N;j+=9){
+     L(...xy(j,0),...xy(j,N),'#86caba46');L(...xy(0,j),...xy(225,j),'#b8dcac63')
+   }
+   for(let j of [225,228]){L(...xy(j,0),...xy(j,N),C);L(...xy(0,j),...xy(j,225),C)}
+ }
+ for(let [i,c] of [[0,'#ad6a48'],[1,'#1d6c72'],[4,'#82d3af'],[6,'#378685'],[8,'#1c737a']])tile(40+i,50+i,144-i*2,122-i*2,0,c)
+ for(let j=0;j<27;j++){tile(58+j*4,164,2,3,0,'#6db598');tile(55+j*4,56,2,3,0,'#6db598')}
+ for(let j=0;j<16;j++){tile(46,67+j*5,2,2,0,'#6db598');tile(177,67+j*5,2,2,0,'#6db598')}
+}
+function wall(side,u,w,z,h,c){
+ let x=mid+side*u,y=88+u/3-z
+ P([x,y,x+side*w,y+w/3,x+side*w,y+w/3-h,x,y-h],c)
+}
+function vine(x,y,k){
+ for(let j=0;j<k;j+=2){
+   let s=(j%4?1:-1),u=x+Math.round(2*Math.sin(j*.25))
+   r(u,y+j,1,3,G)
+   if(n(5)){O(u+2*s,y+j,2,2,'#307564');r(u+s*2,y+j-1,2,1,'#a4d25c')}
+ }
+}
+function walls(){
+ const night=theme===4
+ for(let s of [-1,1]){
+   wall(s,0,225,0,79,s===1?'#ffe6b0':'#fff1c9')
+   for(let j=6;j<211;j+=17)wall(s,j,1,6,62,'#cf966340')
+   for(let [z,h,c] of [[0,2,I],[2,5,'#87614b'],[6,1,'#ffd789'],[7,1,'#674b47'],[69,6,'#d9945b'],[74,2,'#98614b'],[76,4,G],[80,2,'#5f9994'],[82,1,I]])wall(s,0,225,z,h,c)
+   wall(s,221,5,-5,87,I);wall(s,222,3,-4,85,'#568b86');wall(s,219,2,1,74,'#f9c976')
+ }
+ r(mid-3,10,6,79,'#875642');r(mid-1,10,3,75,'#b98054')
+ wall(-1,28,159,9,62,I);wall(-1,30,155,10,59,'#497579')
+ wall(-1,32,151,12,55,grad(28,96,night?['#353860','#625586','#ec976d']:theme===1?['#eeae7b','#ffdb85','#fff9df']:['#4cabbc','#84d9e6','#fffad6']))
+ for(let j=33;j<181;j+=6){
+   let h=6+n(19)
+   wall(-1,j,6,12,h,night?'#374f71':'#7cc2c9')
+   for(let k=14;k<h+9;k+=4)wall(-1,j+1,2,k,1,night?Y:'#b1ece6')
+ }
+ for(let j of [57,90,126,161])for(let b of [0,4,7,9,12,21,22])for(let a=0;a<48;a++){
+   let i=j+b-a*.52
+   if(i>32&&i<182)r(mid-i,88+i/3-65+a,1,1,'#fffff59a')
+ }
+ for(let j=30;j<=184;j+=30){
+   wall(-1,j,4,10,59,I);wall(-1,j,2,10,57,'#51858a');wall(-1,j+3,1,11,57,C)
+ }
+ wall(-1,29,156,54,3,I);wall(-1,29,156,54,1,'#639a97')
+ slab(0,27,7,160,7,4,birch)
+ for(let j=0;j<6;j++)wall(-1,27,160,61+j*2,1,'#ffebc269')
+ wall(-1,190,24,28,33,'#a76d48');wall(-1,191,22,29,31,C);wall(-1,193,18,32,26,'#409f93')
+ for(let j=0;j<18;j++)wall(-1,193+j,1,32,Math.round(3+8*Math.sin(j/6)),G)
+ O(mid-199,104,4,4,Y)
+ for(let j of [30,33,40,171,180,185,190])vine(mid-j,16+j/3,12+n(20))
+ for(let [x,z] of [[31,48],[37,48],[37,54],[43,48]])wall(1,x,5,z,5,'#238068')
+ T("DELTA SPACE",mid+52,50,'#cc966996',1,1/3,1)
+ T("DELTA SPACE",mid+52,49,G,1,1/3,1)
+ wall(1,30,95,42,1,'#bd925d')
+ const x=mid+201,y=104
+ O(x,y,10,11,'#d99a67');O(x,y-1,10,11,I);O(x,y-1,8,9,C)
+ for(let j of [-1,1]){r(x+j*7,y-1,1,2,I);r(x,y-1+j*7,1,1,I)}
+ L(x,y,x+3,y-5,I);L(x,y,x-4,y-3,I);r(x,y,2,2,'#ea6248')
+ for(let j=0;j<2;j++){
+   const x=mid+147+22*j,y=81+7*j
+   wall(1,142+22*j,18,34,29,'#b06c49');wall(1,143+22*j,16,35,27,C)
+   wall(1,145+22*j,12,37,23,j?'#328179':'#f68a54')
+   r(x+2,y+1,3,9,W);r(x-1,y+6,9,3,W)
+ }
+ for(let [x,y,l] of [[mid-151,59,21],[mid+128,50,9]]){
+   L(x,y,x,y+l,I);r(x-3,y+l,7,2,G)
+   P([x-3,y+l,x+4,y+l,x+10,y+l+7,x-10,y+l+7],G)
+   r(x-10,y+l+7,20,2,I);r(x-7,y+l+8,14,1,Y);r(x-3,y+l+9,6,2,C)
+ }
+}
+function plant(x,y,size=1){
+ const g=Art.ctx;g.save();g.translate(x,y);g.scale(size,size)
+ O(1,0,13,4,shade);O(0,-2,9,3,I)
+ P([-11,-16,11,-16,9,-2,-9,-2],I);P([-10,-14,10,-14,8,-2,-7,-2],'#c77445')
+ P([-9,-14,4,-14,3,-2,-6,-2],'#f4ab65');r(-7,-11,3,7,'#ffda8c')
+ r(-12,-16,24,5,I);r(-11,-15,22,3,'#ee995b');r(-11,-15,17,1,C);O(0,-16,11,2,'#66443a')
+ for(let i=0;i<13;i++){
+   const d=i%2?1:-1,dx=(5+n(12))*d,h=18+n(22)
+   L(0,-15,dx*.5,-h,G)
+   P([dx*.4,-h+7,dx*.4,-h+1,dx*.82,-h-5,dx*1.24,-h-5,dx*1.1,-h,dx*.8,-h+4],G)
+   P([dx*.4,-h+5,dx*.62,-h-1,dx*1.14,-h-5,dx*.93,-h+1],i%3?'#51a653':'#90c951')
+   L(dx*.55,-h+1,dx,-h-4,i%3?'#bada5a':'#d9e981')
+ }
+ g.restore()
+}
+function bookcase(u,v,w,l,h){
+ slab(u,v,w,l,0,h,wood)
+ for(let row=0;row<3;row++){
+   let z=4+row*15
+   for(let j=2;j<l-2;j++){let [x,y]=xy(u+w,v+j,z);r(x,y-12,1,13,'#573e3b')}
+   for(let j=3;j<l-6;j+=5){
+     const [x,y]=xy(u+w,v+j,z),k=7+n(6)
+     r(x-4,y-k-1,4,k,['#77c3b3','#e76345','#ffd063','#7299b7','#ffe6b5'][n(5)]);r(x-4,y-4,3,1,W)
+   }
+ }
+ plant(...xy(u+w/2,v+l/2,h),.53)
+}
+function boxes(u,v,qty=2){
+ for(let j=0;j<qty;j++){
+   let z=j*15
+   slab(u,v,24,19,z,15,wood)
+   tile(u+9,v,5,19,z+15,'#ffe4a1')
+   let [x,y]=xy(u+8,v+19,z+14);r(x,y,6,5,'#ffdc95');r(x-4,y+6,7,4,C);r(x-3,y+7,4,1,'#603940');r(x-3,y+8,5,1,'#603940')
+   ;[x,y]=xy(u+24,v+10,z+10);r(x-3,y,6,2,'#6b4136')
+ }
+}
+function couch(){
+ tile(5,122,53,86,0,shade)
+ for(let i of [0,66])slab(15,128+i,27,4,0,6,steel)
+ slab(5,121,39,82,5,10,teal)
+ for(let j=0;j<3;j++){
+   slab(4,123+j*26,12,25,12,19,teal)
+   slab(16,123+j*26,27,25,12,5,teal)
+ }
+ for(let v of [120,197])slab(7,v,40,7,6,17,teal)
+ for(let j of [0,1]){
+   const [x,y]=xy(22,145+41*j,16)
+   P([x-9,y-10,x+4,y-14,x+10,y-4,x-4,y+1],I)
+   P([x-8,y-10,x+4,y-13,x+8,y-4,x-4,y],j?'#ff9a52':Y)
+   L(x-6,y-9,x+2,y-12,C);L(x-4,y-1,x+6,y-4,'#ea6355')
+ }
+}
+function board(){
+ for(let k of [125,187]){
+   let [x,y]=xy(k,30)
+   O(x,y,10,2,shade);r(x,y-54,3,54,I);r(x+1,y-54,1,51,'#669395');r(x-7,y-1,15,2,I);r(x-6,y,3,2,I);r(x+5,y,2,2,I)
+ }
+ const [x,y]=xy(119,30,61)
+ for(let j=0;j<75;j++){
+   const h=y+j/3
+   r(x+j,h,1,46,I);r(x+j,h+1,1,43,'#779593')
+   if(j>2&&j<72)r(x+j,h+3,1,39,W)
+ }
+ for(let j of [0,1,2]){
+   const X=x+12+j*14,B=y+14+j*4
+   L(x+26,y+14,X,B+5,'#678785');r(X-4,B+5,9,7,['#91d9ca','#ff9b62','#ae9ef6'][j])
+   L(X-2,B+14,X+2,B+15,I);L(X-2,B+17,X+1,B+18,'#547787')
+ }
+ T("01",x+21,y+7,G,1,1/3)
+ for(let j=0;j<4;j++)r(x+52+j%2*9,y+26+Math.floor(j/2)*11+j%2*3,7,8,['#ffce52','#ff8a64','#84d599',Y][j])
+ L(x,y+42,x+74,y+67,'#517076',2);L(x+10,y+45,x+22,y+49,'#db5844',2)
+ if(lv>0){r(x+55,y+13,12,10,'#e3f7c3');L(x+56,y+16,x+59,y+19,G,2);L(x+59,y+19,x+65,y+14,G,2)}
+ return [x+38,y+34]
+}
+function table(u,v,w,l,z,p=birch){
+ tile(u-1,v,w+6,l+6,0,shade)
+ for(let i of [u+3,u+w-8])for(let j of [v+3,v+l-8])slab(i,j,5,5,0,z-3,steel)
+ slab(u,v,w,l,z-5,5,p)
+}
+function pc(x,y,s=1,back=false){
+ const g=Art.ctx;g.save();g.translate(x,y);g.scale(s,1)
+ O(1,-1,13,3,shade);r(-7,-3,14,3,I);r(-3,-8,6,6,'#759594')
+ P([-13,-26,12,-18,12,-2,-13,-10],I)
+ P([-12,-25,11,-18,11,-4,-12,-11],back?'#88a4b0':'#213f52')
+ if(back){L(-10,-23,9,-17,C);r(-2,-16,4,4,C);r(-3,-11,6,5,'#63818b')}
+ else{
+   for(let j=0;j<4;j++)L(-10,-22+j*3,3-j,-18+j*3,['#7be2be','#efe383','#839fea','#ed8765'][j])
+   r(7,-12,2,4,'#73f8cb')
+   P([-19,-6,-3,0,-10,3,-26,-3],I);L(-22,-3,-9,1,'#8baba6')
+ }
+ g.restore()
+}
+function mug(x,y,c){
+ O(x,y,5,2,shade);r(x+3,y-6,4,4,I);r(x+4,y-5,2,2,C)
+ r(x-4,y-7,9,7,I);r(x-3,y-6,7,5,c);r(x-2,y-5,1,3,W)
+ O(x,y-7,4,1,C);r(x-2,y-7,5,1,'#7e4b38')
+}
+function sample(x,y){
+ const id=project().id
+ if(id==='seat'){
+   O(x,y,17,4,shade);r(x-13,y-5,26,6,I);r(x-11,y-4,22,3,'#ec7950')
+   r(x-11,y-25,22,22,I);r(x-9,y-23,18,18,'#ffdb76');r(x-7,y-21,14,3,'#d95b41')
+   T('17',x-7,y-16,I,2);r(x-7,y-6,14,1,W);return
+ }
+ if(id==='sound'){
+   O(x,y,17,4,shade);r(x-12,y-26,24,27,I);r(x-10,y-24,20,23,'#b0613d')
+   r(x-8,y-23,16,21,'#2d4553');r(x-8,y-23,16,2,Y);O(x,y-12,8,8,I)
+   O(x,y-12,6,6,'#557582');O(x,y-12,4,4,I);O(x,y-12,2,2,Y)
+   r(x-5,y-29,10,3,I);return
+ }
+ O(x,y,17,4,shade);r(x-12,y-4,24,5,I);r(x-10,y-4,20,3,'#678186')
+ r(x-3,y-10,6,7,I);r(x-2,y-8,3,4,'#c3cbc4')
+ r(x-13,y-23,26,16,I);r(x-11,y-25,22,20,I)
+ r(x-12,y-22,24,14,'#df762e');r(x-10,y-24,20,17,Y);r(x-10,y-24,17,2,C)
+ r(x-12,y-21,3,12,'#ea9931');r(x+8,y-21,2,2,'#ff5744')
+ O(x-1,y-15,8,8,I);O(x-1,y-15,6,6,'#528899');O(x-1,y-15,5,5,'#1d4050');O(x-2,y-16,3,3,'#32749a')
+ r(x-4,y-19,3,3,W);r(x+1,y-14,2,2,'#6bffea')
+}
+function desk(){
+ table(62,88,100,53,24,wood)
+ tile(64,90,96,49,24,'#ffdc93')
+ for(let j=0;j<4;j++)L(...xy(65,98+j*10,24),...xy(160,98+j*10,24),'#e2af76')
+ tile(92,98,42,32,24,'#548877')
+ for(let j=0;j<9;j++)tile(94+j*4,100,1,28,24,'#8dcc902e')
+ pc(...xy(83,113,24),-1,true)
+ mug(...xy(78,129,24),'#ff734a')
+ for(let j=0;j<2;j++){
+   tile(129+j*3,123+j*3,16,10,24+j,'#98785b')
+   tile(129+j*3,123+j*3,16,10,25+j,C)
+ }
+ for(let j=0;j<3;j++)L(...xy(135,128+2*j,26),...xy(143,128+2*j,26),'#978174')
+ const pt=xy(114,116,24);sample(...pt)
+ const [x,y]=xy(146,99,24)
+ P([x-8,y-6,x+11,y,x+3,y+4,x-16,y-2],I);P([x-9,y-6,x+10,y,x+3,y+3,x-14,y-2],'#c8d8c9')
+ P([x-8,y-6,x-6,y-19,x+14,y-13,x+11,y],I);P([x-6,y-7,x-5,y-18,x+12,y-12,x+10,y-2],'#7d98a3');r(x+2,y-11,3,4,C)
+ mug(...xy(124,93,24),W)
+ items.camera=[pt[0],pt[1]-12]
+}
+function cat(x,y,t){
+ const up=+(t%34>17)
+ O(x,y,18,5,'#67393658');O(x,y-2,17,5,'#883743');O(x,y-3,16,5,'#db6550');O(x,y-4,14,4,'#faab75')
+ const f='#f39341'
+ O(x+2,y-7-up,11,7,I);O(x+2,y-7-up,10,6,f);O(x,y-6,7,4,C)
+ for(let j=0;j<3;j++)r(x+j*3,y-13-up,1,3,'#b0543f')
+ let d=Math.floor(t/7)%4
+ L(x+9,y-5,x+17,y-6-d,I,3);L(x+9,y-5,x+16,y-6-d,f,2)
+ P([x-13,y-8,x-14,y-18,x-8,y-14,x-3,y-18,x,y-8],I)
+ O(x-7,y-9,8,6,I);O(x-7,y-9,7,5,f);O(x-7,y-7,6,3,C)
+ r(x-12,y-15,2,3,pink());r(x-4,y-15,2,3,pink())
+ r(x-12,y-9,3,1,I);r(x-6,y-9,3,1,I);r(x-8,y-7,2,1,'#955147')
+ if(d>1)T("Z",x+15,y-18-d,C)
+ function pink(){return '#ed8a60'}
+}
+let studio,staff=[]
+function build(level,palette=level,facts={}){
+ lv=level;theme=palette;N=[225,225,285,312,365][lv];mid=N+13
+ bg=el(mid*2,Math.ceil(N*2/3)+109);use(bg);Art.randomize(145)
+ items={};studio=Studio({lv,mid,N,items,xy,table,slab,tile,wall,sample,plant,mug,pc,boxes,couch,desk,wood,birch,steel,teal,chalk,facts});floor();studio.carpet();walls()
+ bookcase(4,5,20,33,50)
+ slab(39,5,70,22,0,24,birch)
+ for(let j=0;j<3;j++){
+   const [x,y]=xy(41+j*22,27,22)
+   L(x,y,x,y+19,'#845948');L(x+6,y+4,x+13,y+6,G,2)
+ }
+ slab(47,8,18,15,24,17,steel)
+ let [x,y]=xy(50,23,36);r(x,y,10,7,I);r(x+2,y-4,3,2,Y);mug(...xy(61,26,25),C)
+ plant(...xy(96,17,25),.54)
+ plant(...xy(16,95),.93);plant(...xy(25,214),.96)
+ studio.fixture()
+ items.board=board()
+ plant(...xy(209,42),1.04)
+ items.cat=lv>=2?xy(182,167):xy(191,165)
+ actors=studio.actors
+ staff=Crew.team(level,xy)
+ fg=el(bg.width,bg.height);use(fg);studio.makeDesk()
+ return {w:bg.width,h:bg.height,actors,items,staff}
+}
+function frame(canvas,t,active,balloon=true){
+ const g=use(canvas);g.clearRect(0,0,bg.width,bg.height);g.drawImage(bg,0,0)
+ for(let i of [0,1])People.sprite(i,...actors[i],i?1:-1,t,active===i)
+ g.drawImage(fg,0,0)
+ People.sprite(2,...actors[2],-1,t,active===2)
+ cat(...items.cat,t)
+ studio.animate(t);Crew.draw(staff,t)
+ const [x,y]=items.camera
+ r(x+8,y-9,2,2,t%14<8?'#e34032':'#f8ff87')
+ for(let j=0;j<23;j++)r(mid-182+(59*j+t/5)%305,73+(j*81+t/6)%113,1,1,'#fffad5ae')
+ if(theme===1){g.globalCompositeOperation='source-atop';r(0,0,bg.width,bg.height,'#ed672510');g.globalCompositeOperation='source-over'}
+ if(theme===4){
+   g.globalCompositeOperation='source-atop';r(0,0,bg.width,bg.height,'#221d4c42')
+   for(let [xx,yy] of [[mid-150,88],[mid+128,67],[mid,150]]){
+     let grad=g.createRadialGradient(xx,yy,1,xx,yy,95);grad.addColorStop(0,'#ffe38764');grad.addColorStop(1,'#ffc85600')
+     r(xx-95,yy-95,190,190,grad)
+   }g.globalCompositeOperation='source-over'
+ }
+ if(balloon&&active>=0){
+   let [ax,ay]=actors[active],y=ay-80+(t%18<9?1:0)
+   const X=ax
+   P([X-7,y+20,X+7,y+20,X,y+30],I)
+   r(X-11,y+2,23,20,I);r(X-9,y,19,24,I);r(X-9,y+3,19,17,Y);r(X-8,y+2,17,20,Y)
+   P([X-5,y+20,X+5,y+20,X,y+27],Y);r(X-7,y+2,15,2,'#fff8b6');r(X-2,y+5,5,10,I);r(X-2,y+17,5,3,I)
+ }
+}
+return {build,frame}
+})()
+
+</script>
+<script>
+
+const Game=(()=>{
+ const cast=[
+ ['陈屿','技术合伙人','计算机系大四。大一放映时声音慢了半拍，他从最后一排钻出来把线接好。这几年每次你说“顺手帮一下”，他都把工时记进一份叫《顺手》的备忘录。','我喜欢跟你们一起干。可录音棚那个岗位，我从大一就在等了。'],
+ ['林禾','产品合伙人','新闻系大四，拍完合照总要再数一遍。她在上个项目里替你改稿到凌晨，你当时跟对方说的只有四个字，改到满意。','你先别说“我们”。下周一下午两点，哪一个人到？'],
+ ['周朗','你 · 商务合伙人','会展专业大四，家里开音响店。大一替家里送音箱时认识了林禾和陈屿。毕业后店里给你留了张桌子，你想靠自己的客户做成一笔生意。','我想到了九月，咱们三个还有理由天天见面。']
+ ]
+ const levels=['创业开局','正式营业','招兵买马','资本入场','创始人危机']
+ const stages=['第一单和三个人的约定','注册公司，接大单','第一位核心员工','拿钱要答应什么','白板上的旧名字']
+ const starts=[0,4,6,8,10,12],crew=[3,3,8,15,30]
+ const dates=['第 1 天','第 3 天','第 8 天','第 12 天','第 2 月','第 3 月','第 6 月','第 8 月','第 12 月','第 13 月','第 20 月','第 21 月']
+ const defaults=[0,1,0,0,0,1,0,0,0,1,0,0]
+ const refs={
+ 公司法:'https://www.samr.gov.cn/xyjgs/flfg/art/2024/art_d4e84936a8a744f8928ac7aec7594345.html',
+ 民法典:'https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html',
+ 劳动合同法:'https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html',
+ 计算机软件保护条例:'https://ipc.court.gov.cn/zh-cn/news/view-6245.html'
+}
+ const money=x=>'¥'+Math.round(x).toLocaleString('zh-CN')
+ const pc=x=>Math.abs(x-1/3)<1e-7?'1/3':(+(x*100).toFixed(2))+'%'
+ function level(i){return starts.slice(1).filter(v=>v<=Math.min(i,11)).length}
+ const names=['陈屿','林禾','周朗','投资人']
+ function state(a){
+  const [cost,init,exit,code,cap,order,hire,bonus,raise,term,buy,seal]=a
+  let tech=[1/3,.1,.25][init]||0
+  if(exit===1)tech=.05
+  if(exit===2)tech=.2
+  const inv=term===undefined?0:([.2,.1,0][raise]||0)
+  const units=tech?[tech*(1-inv),(1-tech)/2*(1-inv),(1-tech)/2*(1-inv),inv]:[0,0,0,0]
+  const old=units[0]
+  if(buy===0){units[1]+=old/2;units[2]+=old/2;units[0]=0}
+  if(buy===1){units[1]+=old/2;units[0]=old/2}
+  const capsum=[30000,300000,3000000][cap]||0
+  const co=['三人各占三分之一，不设离岗条件','陈屿先占 10%，本月内全职加入且满一年再受让 20 个百分点','陈屿占 25%，新任务单独付费'][init]||'还没谈过股份'
+  const paid=[1200000,500000,0][raise]||0,fix=code===2&&hire===1?24000:0
+  const client=cap===0?P.small:P.big,deposit=cap===0?[18000,8000]:[36000,16000]
+  const delta=[P.first.options[cost]?.[4]||0,0,[0,-200,-100][exit],[-200,-380,0][code],30000,deposit[order],hire===0?(code===2?-18000:-12000):-8000,bonus===0?-9000:0,0,paid-fix,0,seal===1?-12000:0]
+  // Operating flows enter only when the corresponding case actually opens.
+  const flows=[0,0,0,0,0,0,(cap===0?58000:86000)-(order===0?(cap===0?15000:30000):0),32000,210000,0,raise===2?(term===0?-36000:-48000):-155000,0]
+  let balance=600
+  for(let k=0;k<a.length;k++)balance+=flows[k]+delta[k]
+  return {a,init,cost,exit,code,cap,order,hire,bonus,raise,term,buy,seal,tech,old,inv,units,capsum,co,paid,fix,delta,flows,balance,client,deposit}
+ }
+ const table=s=>s.units.map((v,j)=>v?names[j]+' '+pc(v):'').filter(Boolean).join('　')||'股权尚未商定'
+ const opt=(name,hint,result,record)=>({name,hint,result,record:record||name})
+ function scene(a){
+  const i=a.length,s=state(a),l=level(i)
+  const mk=(title,lead,quotes,doc,rows,prompt,options,law,act,ask,links)=>({i,l,title,lead,quotes,doc,rows,prompt,options,law,act,ask,links,date:dates[i],balance:s.balance+s.flows[i]})
+  const t=pc(s.tech),old=pc(s.old),debt=Math.round((s.capsum-30000)*s.tech)
+  const first=P.first.options[s.cost],missed=(P.id==='photo'&&s.cost===2)||(P.id==='sound'&&s.cost===0)
+  switch(i){
+   case 0:return mk(P.problem,2,P.first.quotes,P.client+' · 第一笔生意',[
+    ['你是周朗','你们每人出 200 元，在 DELTA SPACE 借到一张桌子，准备把「'+P.name+'」做成公司。'],
+    ...P.first.rows,['今晚','公司还没注册。这单由你签，还是三人一起签？钱都记到项目账上。']
+   ],P.first.prompt,P.first.options.map((o,k)=>opt(o[0],(k===2?'由你签。':'')+o[1]+(P.id==='seat'&&k===1?' 最多赚 ¥450。':' 预计剩 '+money(o[4])+'。'),o[2]+' 结余 '+money(o[4])+'。',o[3])),
+   '你们还在筹备。先查这单是谁签的、为谁做的。属于为设立公司而做的业务，公司成立与否会影响担责。设立股东用自己名义签约时，第三人还可能选择向该股东或成立后的公司主张。普通个人交易要另看合同。','把签约人、报价、交付范围和临时变更写进确认单。保留三人的筹备约定和账单，公司成立后再核对承接。','假如最终没成立公司，客户找谁退款？',['公司法|43、44','民法典|465、470'])
+   case 1:return mk('赚钱了，谁占多少？',1,[
+    '咱们群里说过“一人一份”。我做了四年的工具和设备调试，算在里面吗？',
+    (missed?'我为这单推掉了报社试拍。':'我把这单从头跟到了尾。')+'以后我和你准备全职干，陈屿还在等录用通知。股份也平分吗？',
+    '首单赚了 '+money(first[4])+'。又有客户找来，咱们毕业后把这事做成公司吧。'
+   ],'放完就散（3） · 那晚的消息',[
+    ['第一单',first[3]+'。结余 '+money(first[4])+'，留在项目账上。'],['陈屿','负责'+P.tech+'。能不能全职还没定。'],['林禾和你','她管'+P.ops+'，你谈客户。毕业后两人全职。'],['先谈哪件事','约定公司成立后谁占多少。三人愿意签字，注册和缴钱另办。']
+   ],'陈屿的老贡献和未来的时间，怎么算？',[
+    opt('三人平分','每人占三分之一。认可四年搭档关系，谁去上班也不自动退股。','陈屿把“一人一份”圈了两遍。合同里没写，如果他去上班要怎么办。','三人均分'),
+    opt('先给一成，全职后再加','陈屿先拿 10%，你和林禾各 45%。本月全职加入满一年，两人再各转给他 10 个百分点。','陈屿签了字，在“本月加入”下面画了条线。他手机里还有一封没点开的邮件。','先占 10%，满足条件再转'),
+    opt('老贡献换四分之一，以后按单付','陈屿占 25%，你和林禾各 37.5%。继续干活要另付钱。','陈屿把《顺手》那份工时记录发进群。下个月再请他，得先报预算。','占 25%，新任务另付')
+   ],'这份约定讲的是未来股权。首单利润是否分掉、注册时谁出多少钱、以后干活拿多少报酬，三件事可以分开谈。本局约定三人都用现金出资，投入工时另算。','约定持股比例、各人实际投入、全职条件和变化时的处理。成立时核对章程、出资和名册。','假如全职只做了十一个月，后面的股份还转吗？',['公司法|43、46、48、56','民法典|469、509'])
+   case 2:return mk('录音棚来信了',0,[
+     '录音棚录用我了。下周一报到，以后只能晚上和周末来。咱们谈好的 '+t+'，还留给我吗？',
+     '我知道他等了四年。可周一下午设备出问题，他在录音棚，最后谁来接？',
+     '我们请他把工作交清楚，或留他值周末的班。陈屿愿意重新谈，得三个人都签。'
+   ],'陈屿的录用信 · 周一到岗',[
+     ['原话',s.co+'。'],['缺口','周一至周五白天要有人负责'+P.tech+'。'],['钱从哪来','项目账还有 '+money(s.balance)+'。这次支付的是交接或值班费用，股权尚未登记。']
+   ],'白天少了一个人，股份要重新谈吗？',[
+     opt('按原约定走','陈屿仍是 '+t+'。你自己顶白班，暂不花钱。','周一下午，你推掉了一次客户见面。陈屿仍占拟定的 '+t+'。','维持 '+t+'，周朗补位'),
+     opt('谈成 5%，一次交接','三人同意调到 5%，另付 200 元交接费，以后不用他排班。','陈屿录完最后一段操作视频，把门卡放回桌上。三人在新约定上签了名。','改为 5%，一次交接'),
+     opt('谈成 20%，周末继续来','三人同意定为 20%。先付 100 元周末值班费，白班由你顶上。','陈屿把周六的闹钟设回七点半。白板上，他的名字后面添了“周末”。','定为 20%，周末协作')
+   ],'另找工作本身不会自动改写之前的设立约定。先看原条件有没有成就，再看各方是否同意变更。剧情里尚未注册，改的是设立安排。','把完成的交接、之后能来的时间、报酬和拟持股分开确认，所有签约人保留同一版本。','如果陈屿不同意新比例，另外两个人可以单方面改吗？',['民法典|465、543、544','公司法|43、46'])
+   case 3:{const z=P.issue;return mk(z.title,z.lead,z.quotes,z.doc,z.rows,z.prompt,z.options.map(v=>opt(...v)),z.law,z.act,z.ask,z.links)}
+   default:return more(mk,s,t,old,debt)
+  }
+ }
+ return {cast,levels,stages,starts,crew,dates,defaults,refs,money,pc,level,names,state,table,scene}
+})()
+
+</script>
+<script>
+function more(mk,s,t,old,debt){
+ const {money,table,pc}=Game
+ const opt=(name,hint,result,record)=>({name,hint,result,record:record||name})
+ const license=P.issue.options[s.code][3]
+ const cash=s.balance+s.flows[s.a.length]
+ switch(s.a.length){
+ case 4:return mk('执照上填几个零',2,[
+ '我现在拟占 '+t+'。注册资本填得越大，我以后要凑的钱就越多。',
+ P.small+'愿意签。想拿下更大的'+P.big+'项目，主办方要求注册资本至少三十万。',
+ '今晚注册「'+P.name+'」。三个人能再掏三万，填三十万能接更大的单，剩下的钱怎么办？'
+ ],P.name+' · 公司设立草案',[
+ ['拟定股权',table(s)],['会进账多少','三人按持股比例另拿出 3 万元。其余承诺的出资写进章程，约好在成立后第 4 年末前缴清。'],['客户要求',P.big+'的准入线是 30 万。填更多也不加分。这是该客户的采购条件。'],['旧项目','沿用「'+license+'」方案。三人核对了首单与账户，成立时另办必要的许可、财产和款项交接。']
+ ],'现在到账都只有 3 万，愿意承诺多少？',[30000,300000,3000000].map((v,i)=>opt('注册资本 '+v/10000+' 万元',['先接小单，全部缴清。','可以接大单，四年内再交 27 万。','可以接大单，四年内再交 297 万。'][i]+' 陈屿个人还需缴 '+money((v-30000)*s.tech)+'。','公司成立，实际进账 3 万。'+['你们拿到了小客户的合作意向。','大客户愿意签约，四年内还得缴足 27 万。','大客户愿意签约，但还有 297 万待缴。'][i]+' 陈屿还需缴 '+money((v-30000)*s.tech)+'。')),
+ '新设普通有限责任公司的认缴额通常须按章程在成立之日起五年内缴足。这里约了四年。公司不能清偿到期债务时，未到期出资也可能被要求提前缴纳。','列出每位股东的金额、方式、日期和资金来源。向客户核实真实准入要求。','投标资格值不值得让三人多承诺 27 万元？',['公司法|46、47、49、54'])
+ case 5:return mk('做到满意为止？',1,[
+ '咱们现在的办法是「'+license+'」。要把实际能做的写进去。'+(s.code===2?'先用原来的小单做法，客户同意。':''),
+ '上回你说“改到满意”，我在医院陪家人挂水，还改了两版。今天客户又把这句话写进合同了。',
+ s.client+'请我们做'+P.package+'。保留原稿预付 '+money(s.deposit[0])+'，分批验收就只先付 '+money(s.deposit[1])+'。'
+ ],s.client+' · 服务合同',[
+ ['这笔业务',P.package+'。采用「'+license+'」的方式，客户已知情。'],['原稿','以现场负责人满意为准，验收后付尾款。'],['修改稿',P.criterion+'。'],['收款','两份方案总价相同。首笔钱越多，越容易把下一场的人员安排好。']
+ ],'眼下多收一笔，还是先把验收写清？',[
+ opt('收大额预付，照原稿签','先收 '+money(s.deposit[0])+'，余款等客户满意。','预付款到账。'+P.snag+'。林禾把改稿的聊天记录一页页截了下来。','大额预付，验收待谈'),
+ opt('分两批做，写验收清单','先收 '+money(s.deposit[1])+'。'+P.criterion+'。','第一笔到账了。'+P.win+'。','分批结算，保留记录')
+ ],'履行不符合约定可能引出修理、重作或赔偿等责任。验收用语模糊会增加查清约定和举证的成本，不能据此直接认定谁违约。','写清服务范围、验收条件、修改次数和付款节点，留存双方确认记录。','客户临时换要求，谁能拿出最初的约定？',['民法典|470、509、577、582'])
+ case 6:return mk('工牌先到了',1,[
+ '我们沿用的是「'+license+'」。'+(s.code===2?'扩大规模还缺'+P.fix+'。':'资料得有人接过去。'),
+ '董瑶上班第 20 天了。公司里已经有八个人，她每天跟着排班，手里却只有一封录用邮件。',
+ s.order===0?'上一单为验收又花了不少钱。她想知道，天天加班救场算谁的活儿？':'上次的清单救了我们。董瑶想在接手之前，把自己的职责也列清楚。'
+ ],'董瑶 · 第 008 号工牌',[
+ ['入职事实','董瑶已毕业，受公司管理，全日制工作，按月领薪。双方认可劳动关系。'],['现有文件','录用邮件只写到岗日和岗位，未签书面劳动合同。'],['交接','她要负责'+P.work+'。'+(s.code===2?'先前没备齐的'+P.fix+'可以请她一起办。':'先前的业务文件可逐项核验。')+'以下费用用于业务交接，工资另计。'],['上笔回款',s.order===0?'返工和迟付使本期净流入减少了 '+money(s.cap===0?15000:30000)+'。':'按约结款，未产生返工扣款。']
+ ],'今天签劳动合同，同时交接哪些工作？',[
+ opt('把老项目一起理清','花 '+money(s.code===2?18000:12000)+'，列明旧资料、新职责和签收人。','劳动合同写明了实际用工日期。'+(s.code===2?'团队也备齐了'+P.fix+'。':'董瑶接过了从第一单起的交接清单。'),'入职和旧项目分别交接'),
+ opt('先接手新工作','花 8,000 元。旧事仍由创始人处理，暂不扩大原有业务范围。','双方拿到了各自的劳动合同。'+(s.code===2?'扩张前还得补齐'+P.fix+'，拖到那时会贵些。':'旧档案仍放在林禾的抽屉。'),'签约，先交接新工作')
+ ],'本局的全日制劳动关系从实际用工开始。未同时订立书面劳动合同，应自用工之日起一个月内订立。入职前的成果和入职后的任务要分别核对。','核对实际入职日、工资工时、社保、双方各执文本和交接清单，不倒签。','如果第 20 天改成第 50 天，还要核查哪些责任？',['劳动合同法|7、10、16、17、82'])
+ case 7:return mk('口头承诺的两个点',2,[
+ '开头我们也说过“一人一份”。董瑶听到两个点，想到的是工商登记。',
+ '她帮我们'+P.feat+'。我答应今年给她奖励，可没说谁来转股份。',
+ '我在招聘会上说过“给你两个点”。她今天问我，两个点是分红，还是股权？'
+ ],'招聘笔记 · 原话摘录',[
+ ['周朗','新项目按期交付，争取给你两个点。'],['董瑶','是公司股权吗？'],['记录中断','没有后续回复，也没有指定转让人或股东会决议。'],['本轮条件','董瑶愿意书面重谈。工资照付。']
+ ],'如何给这次交付定一个双方接受的回报？',[
+ opt('经协商换成现金奖','当期发 9,000 元，书面确认替代范围。','董瑶收到了奖金，也拿到了写明本次结算范围的文件。股权表没动。','一次性现金奖励'),
+ opt('约定未来股权方案','林禾提出个人转让方案，先协商条件，再走相应程序。','双方写下基准日、达标条件和未获同意的替代安排。目前未转股，融资时要披露。','有待落实的股权安排')
+ ],'先核对承诺人、权限和原话。现金奖励、原股东转让、公司增资所需的安排不同。对外转股还要查章程、通知和其他股东优先购买权。','标清比例的分母、授予主体、达标时间、行权价格、离职处理和审批失败怎么办。','若投资先到，两个点按融资前还是融资后算？',['公司法|66、84、227','民法典|469、543'])
+ case 8:return mk('有人要投一百二十万',2,[
+ '投完以后，我手里的 '+t+' 会变多少？老项目里的文件都备好了吗？',
+ '现有订单够养活团队，想'+P.scale+'得再投钱。我们也可以慢一点。',
+ '两封投资意向都来了。钱越多，投资人进来以后占得越多。你想跟谁谈？'
+ ],'投资意向 · 两份报价',[
+ ['当前股权',table(s)],['投后口径','纯增资，原股东按同一比例稀释。无同步期权池或老股转让。'],['员工安排',s.bonus===1?'董瑶的未来股权安排待落实，本轮先披露。':'已发现金奖，无本轮转股。'],['扩张准备',s.fix?'还缺'+P.fix+'。两种扩张路径下一轮都要花 24,000 元补齐。':'业务交接资料已备齐。']
+ ],'哪一份值得进下一轮谈判？',[
+ opt('120 万，投后占 20%','陈屿拟从 '+t+' 变成 '+pc(s.tech*.8)+'。','投资人送来带个人回购要求的草稿。钱还没到账。','拟融资 120 万'),
+ opt('50 万，投后占 10%','陈屿拟从 '+t+' 变成 '+pc(s.tech*.9)+'。','小额投资人也在问退出保障。周朗打开了协议附件。','拟融资 50 万'),
+ opt('暂不引资','维持持股，用客户回款扩张。','团队暂缓扩张计划。下一笔钱得跟客户谈。','暂不引资')
+ ],'本轮稀释按原比例乘以一减投资人投后比例计算。增资还涉及股东会决议、原股东优先认缴安排和章程。持股比例不能单独说明控制权。','把股权表和董事席位、表决规则、保留事项放在一起核对。','如果章程另定了表决权，同样的 20% 还意味着什么？',['公司法|65、66、227'])
+ case 9:{
+  const no=s.raise===2
+  return mk(no?'客户的钱也有条件':'藏在附件里的签名',1,[
+   s.fix?'还缺'+P.fix+'。董瑶说现在要花二万四，这次得补齐。':'交接记录已经对上了。这次最麻烦的在合同最后一页。',
+   no?''+s.client+'愿意保底，条件是一年内本校同类活动只能接他们的。我们敢接吗？':'这页写着，营收不达标，我个人要买回投资人的股权。能不能把我名字划掉？',
+   no?'不签独家，客户也肯继续按单买。量就没准了。':'我问过了，可以把个人回购改成定期复盘，但要增加月报和现场检查。'
+  ],no?'合作框架 · 独家条款':'协议附件 · 退出安排',[
+   ['原文',no?'本校同类活动一年独家，客户承诺季度最低场次。':'投后满两年，若营收未达约定目标，投资人可要求林禾个人按投资本金受让其全部股权。'],
+   ['备选',no?'按单采购，不保底，不排他。':'双方删除个人回购，另签经营月报与现场检查安排。'],
+   ['现金',no?'均无预付。':'完成决议、优先认缴安排、文件和交割后到账 '+money(s.paid)+'。'],
+   ['扩张',s.fix?'另花 24,000 元备齐'+P.fix+'。':'本轮不需另付交接费。']
+  ],no?'要不要为保底场次签一年独家？':'愿意由林禾个人承担回购承诺吗？',no?[
+   opt('接受一年独家','本校同类活动只接这一家，换取保底场次。','排期稳了。隔壁社团来问价，团队只能婉拒。','一年独家合作'),
+   opt('保留多客户渠道','接受订单量波动。','采购拒绝保底。林禾重新铺开客户名单。','非独家，订单浮动')
+  ]:[
+   opt('接受个人回购条款','保留原信息披露节奏，林禾签字。','资金到账。林禾在日历上圈出两年后的检查日，届时可能需要个人筹款。','林禾有条件个人回购承诺'),
+   opt('谈掉个人回购','接受额外月报与现场检查。','投资人同意改稿，完成增资交割。周朗每月要多做一套经营报告。','月报与检查，无个人回购')
+  ],no?'核对独家涉及的产品、地域、期限、最低量及违约后果。这里仅模拟履约选择。':'先找承诺人，再核触发条件、计算口径和履行方式。个人受让和目标公司收购是两条路径，本局不判断条款最终效力或能否强制履行。',
+  no?'写清未达最低采购量时是否可解除独家。':'把签字页和正文逐一对应，单列每位创始人的个人责任及金额上限。',no?'客户少买一半，独家还继续吗？':'公司有钱，是否等于林禾个人有能力履约？',no?['民法典|509、577']:['民法典|465、509','公司法|84、89'])
+ }
+ case 10:return mk('白板上的旧名字',0,[
+ '今天公司三十个人了。我的名字还留在第一块白板上。我想把手里的 '+old+' 卖掉。',
+ '还记得他去上班那天吗？我们最后给他留了 '+t+'。后来的融资也得算进去。',
+ '买价得咱俩自己出。'+(debt?'他原来认缴的钱，还有 '+money(debt)+' 没到期。':'好在他认缴的钱已经交齐。')+''
+ ],'股东名册 · 与旧协议比对',[
+ ['第 3 天',s.co+'。'],['注册时','陈屿占 '+t+'，其余两人平分剩余份额。'],['本次谈判前',table(s)],['出资台账','陈屿认缴未到期余额 '+money(debt)+'。假设章程无特别限制，所需同意均已取得。']
+ ],'陈屿愿意协商。谁来接他的股权？',[
+ opt('林禾、周朗共同接手','双方各买一半，私人付款，不动公司资金。','陈屿退出股东名册。'+(debt?'接手的两人还得按期出资，陈屿仍要关注他们的缴款。':'原有认缴已缴足。'),'陈屿全部转让'),
+ opt('林禾先接一半','陈屿保留 '+pc(s.old/2)+'，余下部分再谈。','林禾个人买下一半。双方更新名册，陈屿仍是股东。','陈屿只卖一半'),
+ opt('报价没谈拢，暂不成交','维持现有名册，约定下次估值时间。','陈屿暂时收回报价。他离开了工位，表决权如何行使仍要看章程。','保留原持股')
+ ],'股东间可以依法转让，另查章程限制。原认缴尚未到期的，受让人承担缴纳义务，受让人未按期足额缴纳时，转让人对未按期缴纳部分承担补充责任。','把转让价款和出资义务分开列。核验章程，通知公司、更新股东名册和出资证明，办理所需变更登记。','如果陈屿其实早已逾期未缴，责任还一样吗？',['公司法|84、86、87、88'])
+ case 11:return mk('最后一枚印章',2,[
+ s.buy===0?'股权已转完，可旧文档里还把我列为技术签字人。账号权限也查一遍吧。':'我还持股，可从来没说过日常采购都得等我签字。',
+ '法定代表人是我。今晚'+s.client+'要续签，周朗却没找到这次的内部审批记录。',
+ '公章在我手里。客户说今晚不盖就换供应商。咱们先做什么？'
+ ],''+s.client+'续签单 · 今晚 21:00 前',[
+ ['旧安排','印章由周朗保管，林禾任法定代表人。超预算合同按章程需先取得董事会同意。'],['实际情况','流程尚未走完，仍来得及紧急召集，客户知道需要审批。'],['前情',s.raise===2?(s.term===0?'续签的是原有独家客户。':'无独家限制。'):(s.term===0?'林禾还承担附条件个人回购承诺。':'下一次投资人检查在下周。')],['成本','明天再签可补排期，需多花 12,000 元。']
+ ],'同一份续签单，今晚怎么处理？',[
+ opt('紧急召集，审批后签','全员今晚加班，按章程完成决议，核对终稿再用印。','董事赶上了这场会。林禾签下审过的版本，周朗把编号、去向和扫描件归档。','紧急审议后续签'),
+ opt('协商顺延，重排交付','客户书面同意延期一天，公司多花 12,000 元。','第二天补齐决议并签约。多付了 12,000 元，团队也重新整理了用印权限。','书面顺延，次日续签')
+ ],'持有印章不等于拥有全部代表权。法定代表人越权时，还要核对相对人是否知道或应当知道越权。内部审批、对外效力和内部责任应分开判断。','写清签约权限和替补机制，留存决议、相对人沟通、终稿及用印记录。','若客户从未听说内部限制，判断会怎样改变？',['公司法|11','民法典|61、504'])
+ }
+}
+</script>
+<script>
+
+const Stage=(()=>{
+ const $=s=>document.getElementById(s)
+ const sky=$('sky'),room=$('office'),world=$('world'),main=$('game'),scene=$('scene')
+ const {r,line,oval,ink,pine,sun,cream,white}=Art
+ let view,skyLayer,palette,speaker=0,hiddenMark=false,last=0,tick=0
+ const less=matchMedia('(prefers-reduced-motion: reduce)')
+ let sound=false,synth
+ function icon(host,name){
+   const c=Art.el(20,20);host.replaceChildren(c);Art.use(c)
+   const i=ink,g='#1c4d48',b='#eb9452',y=sun,w=cream
+   if(name==='pin'){
+     oval(9,7,6,6,g);Art.poly([3,8,16,8,10,19],g);oval(9,7,2,2,'#aaf0df')
+   }else if(name==='coin'){
+     for(let j of [0,1,2]){let x=7+j%2*2,h=15-j*4;r(x-6,h-3,13,5,i);r(x-5,h-2,11,3,b);r(x-4,h-2,7,2,y);r(x-1,h-2,2,2,w)}
+     oval(13,10,6,7,i);oval(13,10,5,6,b);oval(13,9,5,5,y);oval(13,9,3,3,'#ee9a34');r(12,7,2,5,w);r(10,5,3,1,w)
+   }else if(name==='day'){
+     r(1,3,18,16,i);r(2,4,16,13,w);r(2,4,16,4,'#ff7959');r(2,16,16,1,'#acb7a4')
+     for(let x of [5,13]){r(x,1,2,5,i);r(x,1,1,4,'#dbe8df')}
+     for(let x of [4,8,12])for(let z of [9,13])r(x,z,3,2,x===4&&z===9?b:g)
+   }else if(name==='team'){
+     for(let [x,k,color] of [[5,0,'#5cb1d3'],[14,0,'#fb8e4a'],[9,4,'#aeed7b']]){
+       oval(x,5+k,4,4,i);oval(x,5+k,3,3,w);r(x-2,3+k,6,2,'#ad7040');oval(x,12+k,5,4,i);oval(x,12+k,4,3,color);r(x-3,11+k,2,1,w)
+     }
+   }else if(name==='book'||name==='file'){
+     r(2,2,16,17,i);r(3,3,14,14,w);r(3,15,14,3,w);r(3,3,14,13,name==='book'?'#379883':'#fcb851')
+     r(4,3,2,13,g);r(8,6,7,4,w);r(9,7,4,1,g);r(12,14,3,5,'#ff6e46');r(6,3,10,1,'#f8f0a3')
+   }else if(name==='full'){
+     for(let x of [2,12])for(let y of [2,12]){r(x,y===2?2:15,6,3,g);r(x===2?2:15,y,3,6,g)}
+   }else{
+     r(1,7,5,6,g);Art.poly([4,7,10,2,10,18,4,13],g)
+     if(name==='on'){for(let k of [0,4]){line(12+k,6-k*.5,14+k,8-k*.25,g);r(14+k,8-k*.25,1,5+k*.5,g);line(14+k,12+k*.25,12+k,14+k*.5,g)}}
+     else{line(12,7,17,12,g,2);line(12,12,17,7,g,2)}
+   }
+ }
+ function init(){
+   Art.logo($('logo'));document.querySelectorAll('[data-ico]').forEach(x=>icon(x,x.dataset.ico))
+   icon($('sound'),'off')
+   addEventListener('resize',resize);new ResizeObserver(resize).observe(scene);requestAnimationFrame(loop)
+ }
+ function resize(){
+   if(!view||main.inert||!main.clientWidth||!main.clientHeight)return
+   const w=main.clientWidth,h=main.clientHeight,sw=scene.clientWidth,sh=scene.clientHeight
+   const scale=Math.min(sw*.996/view.w,(sh-(sw>760?Math.max(13,sh*.034):0))/view.h)
+   world.style.width=view.w*scale+'px';world.style.height=view.h*scale+'px'
+   let ratio=w<h?Math.max(1.35,w/278):Math.max(1.1,Math.min(w/495,h/315))
+   let W=Math.round(w/ratio),H=Math.round(h/ratio)
+   if(!skyLayer||W!==sky.width||H!==sky.height){
+      sky.width=W;sky.height=H;skyLayer=Art.skyline(W,H,palette)
+   }
+   repaint()
+ }
+ function draw(level,who,quiet=false,facts={}){
+   speaker=who;hiddenMark=quiet;main.classList.toggle("night",level===4)
+   const marker=[P.id,facts.code,facts.hire,facts.term].join('|')
+   if(!view||palette!==level||view.marker!==marker){
+     palette=level;skyLayer=null;view=Office.build(level,level,facts);view.marker=marker;room.width=view.w;room.height=view.h
+   }
+   const spots=$('spots');spots.replaceChildren()
+   const spot=(action,text,x,y,w,h)=>{
+      const btn=document.createElement('button');btn.className='hit';btn.dataset.go=action;btn.setAttribute('aria-label',text)
+      btn.style.cssText=`left:${100*x/view.w}%;top:${100*y/view.h}%;width:${100*w/view.w}%;height:${100*h/view.h}%`
+      spots.append(btn);return btn
+   }
+   view.actors.forEach(([x,y],j)=>spot('person:'+j,Game.cast[j][0]+' · '+Game.cast[j][1],x,y-27,39,55))
+   spot('board','旧白板',...view.items.board,68,47);spot('camera',P.token,...view.items.camera,32,27);spot('cat','工位旁的橘猫',...view.items.cat,39,33)
+   for(const e of view.staff){
+     const person=Crew.list[e.id]
+     e.btn=spot('worker:'+e.id,person[0]+' · '+person[1],e.x,e.y-16,30,35)
+     e.btn.classList.add('worker')
+   }
+   if(!quiet){
+     let [x,y]=view.actors[who];spot('person:'+who,'听听'+Game.cast[who][0],x,y-67,26,30)
+   }
+   resize()
+ }
+ function repaint(){
+   if(!view||!skyLayer)return
+   Art.outside(sky,skyLayer,tick,palette);Office.frame(room,tick,speaker,!hiddenMark)
+   for(const e of view.staff)if(e.route&&e.btn){
+     e.btn.style.left=e.x*100/view.w+'%';e.btn.style.top=(e.y-16)*100/view.h+'%'
+   }
+   if(watching>=0&&view.staff[watching]){
+     let e=view.staff[watching],a=Crew.motion(watching,tick,e.walk)
+     if($('tourRole').textContent!==a)$('tourRole').textContent=a
+     Crew.card($('tourAvatar'),watching,tick,e.walk)
+   }
+ }
+ function loop(t){
+   if(!main.inert&&!less.matches&&t-last>=110&&!document.hidden){last=t;tick++;repaint()}
+   requestAnimationFrame(loop)
+ }
+ function tone(success=false){
+   if(!sound)return
+   try{
+     if(!synth)synth=new(window.AudioContext||window.webkitAudioContext)()
+     if(synth.state==='suspended')synth.resume()
+     ;(success==='case'?[147,196,294,440]:success?[392,523,659]:[554,698]).forEach((hz,j)=>{
+       const o=synth.createOscillator(),a=synth.createGain(),t=synth.currentTime+j*.065
+       o.type='square';o.frequency.value=hz;o.connect(a);a.connect(synth.destination)
+       a.gain.setValueAtTime(.022,t);a.gain.exponentialRampToValueAtTime(.0001,t+.1)
+       o.start(t);o.stop(t+.11)
+     })
+   }catch{}
+ }
+ function toggle(){
+   sound=!sound;icon($('sound'),sound?'on':'off')
+   $('sound').title=sound?'关闭音效':'开启音效';$('sound').setAttribute('aria-label',$('sound').title)
+ }
+ let watching=-1
+ function focusOn(target,zoom){
+   const chosen=target?$('spots').querySelector('[data-go="'+target+'"]'):null
+   watching=target?.startsWith('worker:')?Number(target.split(':')[1]):-1
+   $('spots').querySelectorAll('.chosen').forEach(b=>b.classList.remove('chosen'))
+   chosen?.classList.add('chosen')
+   $('lens').textContent=zoom?'看全景':chosen?'近看这里':'近看中央'
+   if(!zoom){world.style.transform='';repaint();return}
+   const x=chosen?parseFloat(chosen.style.left):50
+   const y=chosen?parseFloat(chosen.style.top):44
+   const k=scene.clientWidth<700?(palette<2?1.72:2.35):1.52
+   const limit=50-50/k, shift=v=>Math.max(-limit,Math.min(limit,50-v))
+   world.style.transform='translate(-50%,-50%) scale('+k+') translate('+shift(x)+'%,'+shift(y)+'%)'
+   repaint()
+ }
+ return {init,draw,toggle,tone,resize,focusOn}
+})()
+
+</script>
+<script>
+
+/* One screen, one facilitator. No timer and no private data leave this tab. */
+;(()=>{
+ const $=s=>document.getElementById(s),panel=$('panel'),paper=$('paper')
+ const {cast,levels,stages,starts,crew,dates,defaults,refs,money,pc,level,table,state,scene}=Game
+ let key
+ const nums='ABCDE',lv=l=>'LV.0'+(l+1)
+ let a=[],preset=0,phase='play',q,who,heard=[],sel=-1,backup=null,preview=0,mode='',toastTimer
+ const btn=(go,title,cls='btn')=>`<button class="${cls}" data-go="${go}">${title}</button>`
+ const menu=(...b)=>`<div class="menu">${b.join('')}</div>`
+ const row=(b,v)=>`<div class="row"><b>${b}</b><span>${v}</span></div>`
+ const next=(go,name)=>btn(go,name,'btn next')
+ const muted=t=>`<p class="hint">${t}</p>`
+ const focus=t=>`<div class="focus">${t}</div>`
+ const signed=x=>(x<0?'−':x>0?'+':'')+money(Math.abs(x))
+ const now=()=>phase==='play'?a.length:a.length-1
+ const change=i=>state(a.slice(0,i+1)).delta[i]
+ const record=i=>scene(a.slice(0,i)).options[a[i]]
+ const title=l=>lv(l)+'　'+levels[l]
+ const snapshot=()=>({a:a.slice(),preset,phase,who,heard:heard.slice()})
+ function persist(){try{Campus.set(key,JSON.stringify({run:snapshot(),backup}))}catch{}}
+ function load(o){
+   if(!o||!Array.isArray(o.a)||o.a.length>12||!['play','result','end'].includes(o.phase)||(o.a.length===12&&o.phase==='play')||(!o.a.length&&o.phase!=='play'))return false
+   if(o.a.some((v,i)=>!Number.isInteger(v)||!scene(o.a.slice(0,i)).options[v]))return false
+   a=o.a.slice();preset=o.preset||0;phase=o.phase;who=o.who;heard=o.heard||[];return true
+ }
+ function tell(t){
+   $('toast').hidden=false;$('toast').textContent=t;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2200)
+ }
+ function show(tag,name,html,type=''){
+   mode=type;$('ptag').textContent=tag;paper.innerHTML=`<h2 id="ptitle">${name}</h2>`+html
+   paper.querySelectorAll('[data-face]').forEach(c=>People.portrait(c,+c.dataset.face))
+   if(!panel.open)panel.showModal()
+   panel.scrollTop=0
+   panel.querySelector('.close').focus({preventScroll:true})
+ }
+ function close(){if(panel.open)panel.close();mode=''}
+ function render(fresh=false,arrival=fresh){
+   close();sel=-1;q=scene(a.slice(0,now()))
+   const {l,i}=q
+   if(phase==='play'&&fresh)window.scrollTo(0,0)
+   if(fresh||!cast[who]){who=q.lead;heard=[who]}
+   const run=phase==='play',end=phase==='end'
+   $('team').textContent=crew[l]+' 人'
+   $('money').textContent=money(run?q.balance:state(a).balance)
+   $('date').textContent=q.date
+   $('location').textContent=P.name+' · '+['DELTA SPACE','项目工作室','运营中心','总部路演厅','创始人会议室'][l]
+      const count=starts[l+1]-starts[l],k=i-starts[l]+1
+   $('stage').innerHTML=`<strong>${lv(l)}</strong>${levels[l]}<i>${Array.from({length:count},(_,j)=>`<b class="${j<k?'on':''}"></b>`).join('')}</i><em>${k}/${count}</em>`
+   $('portrait').dataset.go='bio:'+who
+   People.portrait($('face'),who,run)
+   $('speaker').innerHTML=run?`<strong>${cast[who][0]}</strong><span>${who===0&&i>2?(state(a).buy===0?'已退股的创始人':'技术创始人'):cast[who][1]}</span><small>${q.title}</small>`:`<strong>${end?'本期结束':'决定已执行'}</strong><span>${q.title}</span>`
+   $('quote').textContent=run?q.quotes[who]:end?endLine(l):record(i).result
+   $('next').innerHTML=run?next('doc',i===0?'看首单，做决定':'看材料，做决定')+btn('listen',heard.length===3?'再听一次':'听听合伙人','link'):end?next('summary','本期复盘')+btn('chapters','选择章节','link'):next('review','查看复盘')+btn('advance',starts.includes(a.length)?'结束本期':'下一件事','link')
+   Stage.draw(l,who,!run,state(a));persist()
+   $('caseName').innerHTML='<b>任务 '+String(q.i+1).padStart(2,'0')+'</b>　'+q.title+'<span>'+P.name+'　▸</span>'
+   $('caseName').dataset.go=run?'doc':end?'summary':'review'
+   if(run&&arrival)Campus.enter(q,state(a))
+ }
+ function endLine(l){
+   const s=state(a)
+   return [
+    '陈屿去录音棚报到了。注册草案给他留了 '+pc(s.tech)+'。白板上的三个名字，谁都没擦。',
+    '营业执照挂上了墙。'+s.client+'打来第一笔预付款。下一笔开支是给新同事发工资。',
+    s.bonus===1?'董瑶把那份股权方案夹进了工牌套里。投资人明天就会问起它。':'董瑶收到了奖金。周朗打开邮箱，第一封投资意向书到了。',
+    s.raise===2?'没有新股东。下个学期能走多远，得靠老客户的订单。':'新股东进了名册。陈屿算了一遍自己的份额，然后约大家回老办公室坐坐。',
+    s.buy===0?'三十个人的公司，第一位创始人正式退股。'+P.returning:s.buy===1?'陈屿卖了一半股权。下一次股东会上，老同学们还要坐在一起。':'三十个人，三位创始人。价格没谈拢，那块白板又多了一行待办。'
+   ][l]
+ }
+ function listen(){
+   show(title(q.l)+'　/　'+q.title,'先听谁说？',muted('点头像听当事人讲，也可以直接翻材料。')+`<div class="opts">${cast.map(([n,r],j)=>`<button data-go="person:${j}" class="person"><canvas data-face="${j}"></canvas><div><b>${n}</b><span>${r}</span></div><small>${heard.includes(j)?'已听过':'听听看'}</small></button>`).join('')}</div>`+menu(btn('doc','查看'+q.doc.split(' ·')[0])),'listen')
+ }
+ function doc(){
+   show(title(q.l)+'　/　事件材料',q.doc,(q.i===1?focus("第一单刚做完，"+P.client+"又推荐了两个客户。你把群名从“放完就散”改成了“"+P.name+"筹备组”。"):"")+q.rows.map(v=>row(...v)).join('')+focus(q.prompt)+menu(btn('listen','听取意见','btn cream'),btn('vote','讨论方案')),'doc')
+ }
+ function vote(){
+   show(title(q.l)+'　/　共同决策',q.prompt,muted('可用资金 '+money(q.balance)+'　·　选好一项，再确认决定。')+`<div class="opts">${q.options.map((v,j)=>`<button class="opt ${sel===j?'sel':''}" data-go="pick:${j}" aria-pressed="${sel===j}"><i>${nums[j]}</i><div><b>${v.name}</b><span>${v.hint}</span></div></button>`).join('')}</div>`+menu(btn('doc','再看材料','btn cream'),`<button id="confirm" data-go="commit" class="btn" ${sel<0?'disabled':''}>确认决定</button>`),'vote')
+ }
+ const cites=m=>`<div class="terms">${m.links.map(z=>{const [k,p]=z.split('|');return `<a target="_blank" rel="noopener noreferrer" href="${refs[k]}">《${k}》第 ${p} 条</a>`}).join('')}</div>`
+ function review(i=now(),past=false){
+   const m=scene(a.slice(0,i)),o=record(i),end=starts.includes(i+1)
+   show(title(m.l)+'　/　'+(i<preset?'预设前情':'决策复盘'),m.title,
+    `<p><b>${nums[a[i]]}　${o.name}</b></p><p>${o.result}</p><div class="result">可用资金变动 <b>${signed(change(i))}</b></div>`+
+    `<h3>为什么会有争议</h3><p>${m.law}</p><h3>现在能补哪一步</h3><p>${m.act}</p>`+focus('现场追问　'+m.ask)+cites(m)+
+    muted('中国大陆法律讨论素材 · 剧情为虚构，未经律师审定。')+
+    menu(btn('compare:'+i,'对照其他方案','btn cream'),past?btn('journal','回到档案'):btn('advance',end?'本期结算':'进入下一轮')),'review')
+ }
+ function jump(idx,pre,base){
+   backup=snapshot();a=base.slice(0,idx);preset=Math.min(idx,pre);phase='play';render(true)
+ }
+ function advance(){
+   if(phase!=='result')return
+   if(starts.includes(a.length)){phase='end';render();summary()}
+   else {phase='play';render(true)}
+ }
+ function summary(){
+   const l=q.l,s=state(a)
+   const prior=state(a.slice(0,starts[l])).balance
+   const text=a.slice(starts[l]).map((_,k)=>{const j=k+starts[l];return row(scene(a.slice(0,j)).title,record(j).record)}).join('')
+   let last=''
+   if(l===4){
+    const unpaid=money((s.capsum-30000)*s.tech)
+    last='<h3>当年的约定，今天的结果</h3>'+row('当时',s.co+'。')+row('后来','陈屿注册时占 '+pc(s.tech)+(s.raise===2?'，本轮未融资':'，融资后 '+pc(s.old))+'，最终 '+pc(s.units[0])+'。')+row('还要追踪',(s.capsum>30000?'陈屿原未届期出资 '+unpaid+'。'+(s.buy===2?'仍由他按期缴纳。':s.buy===0?'已转部分由受让人缴纳，陈屿仍可能负补充责任。':'受让人承担其中一半，陈屿还须缴另一半并关注补充责任。'):'三人原认缴已缴足。')+(s.term===0&&s.raise!==2?'林禾个人的回购承诺还在。':''))
+   }
+   show('本期结算　/　'+title(l),['说好放完就散','公司开张了','一张新工牌','股东名册翻了一页',s.buy===0?'门卡留在了桌上':s.buy===1?'半张离场券':'下一轮谈判'][l],
+    `<p>${endLine(l)}</p>`+`<div class="result">团队 ${crew[l]} 人　含阶段经营收支<b>${money(prior)} → ${money(s.balance)}</b></div>`+text+focus((l?'股权记录':'拟持股')+shares(s))+last+
+    menu(btn('export','导出本局记录','btn cream'),btn('redo:'+starts[l],'重玩本期','btn cream'),l===4?btn('projects','体验其他项目'):btn('continue','下一期 · '+levels[l+1])),'summary')
+ }
+ function chapters(){
+   show('DELTA INC.　/　'+P.name,'从哪一期开始？',muted('可从任一期试玩。跳过的决定会用预设前情补齐，进入前可核对。')+
+     `<div class="opts">${levels.map((name,j)=>`<button class="opt" data-go="preview:${j}"><i>0${j+1}</i><div><b>${name} ${q.l===j?'<small class="chip">当前</small>':''}</b><span>${stages[j]} · ${crew[j]} 人 · ${starts[j+1]-starts[j]} 次决策</span></div></button>`).join('')}</div>`+menu(btn('projects','切换项目','btn cream'),backup?btn('restore','恢复上次路线','btn cream'):'',btn('close','回到办公室')),'chapters')
+ }
+
+ function shares(d){
+   const colors=['#50b5db','#ffa34c','#a094e3','#6ab86d']
+   if(!d.tech)return '尚未确定持股'
+   return '<div class="caps">'+d.units.map((u,j)=>u?`<i style="flex:${u};background:${colors[j]}"></i>`:'').join('')+'</div><div class="hold">'+d.units.map((u,j)=>u?`<span><i style="background:${colors[j]}"></i>${Game.names[j]} ${pc(u)}</span>`:'').join('')+'</div>'
+ }
+ function stageInfo(j){
+   preview=j
+   const target=starts[j],missing=target>a.length,base=a.concat(defaults.slice(a.length,target)),d=state(base.slice(0,target))
+   const intro=Campus.intro()
+   let text='<p>'+intro+'</p>'
+   if(target){
+    const sub=['','陈屿已去录音棚任职。'+scene(base.slice(0,3)).options[base[3]].record+'。','公司已经注册。'+scene(base.slice(0,5)).options[base[5]].record+'。','董瑶入职后，团队谈的是'+scene(base.slice(0,7)).options[base[7]].record+'。','当年约定“'+d.co+'”。陈屿另找了全职工作，陈屿最终按 '+pc(d.tech)+' 注册。'+(d.raise===2?'本轮没有引资。':'后来投资人增资占 '+pc(d.inv)+'，陈屿稀释至 '+pc(d.old)+'。')][j]
+    const count=base.slice(0,target).filter((_,k)=>k<preset||k>=a.length).length
+    text='<p>「'+P.name+'」'+P.job+'。'+sub+'</p>'+focus((j===1?'拟持股':'当前股权')+shares(d))+
+    row('开场可用',money(scene(base.slice(0,target)).balance)+'　·　团队 '+crew[j]+' 人')+
+    '<details><summary>展开 '+target+' 项前情，含 '+count+' 项预设</summary>'+
+    base.slice(0,target).map((v,k)=>row(scene(base.slice(0,k)).title,((k<preset||k>=a.length)?'<small class="chip">预设</small> ':'')+scene(base.slice(0,k)).options[v].record)).join('')+'</details>'
+   }
+   show(title(j),stages[j],text+muted('从本期第一轮开始。上一条路线可在章节菜单恢复。')+menu(btn('chapters','返回','btn cream'),btn('jump',missing?'采用前情开场':'从本期开始')),'preview')
+ }
+ function compare(i){
+   const before=a.slice(0,i),m=scene(before)
+   let html=muted('同一份前情，只换这一轮的决定。以下是假设结果，不会改动本局记录。')
+   m.options.forEach((v,j)=>{
+     const sim=state(before.concat(j))
+     const split=[1,2,9,10].includes(i)?shares(sim):''
+     html+=`<h3>${nums[j]}　${v.name} ${a[i]===j?'<small class="chip">当前</small>':''}</h3><p>${v.result}</p>`+focus('剩余可用资金　'+money(sim.balance)+split)
+   })
+   show(title(m.l)+'　/　对照推演',m.prompt,html+menu(btn('redo:'+i,'回到这轮重选','btn cream'),btn(phase==='result'&&i===now()?'review':'past:'+i,'返回复盘')),'compare')
+ }
+
+ const tabs=active=>'<div class="menu left">'+[['journal','决定'],['company','团队'],['ledger','账本'],['guide','玩法']].map(([a,b])=>btn(a,b,'switch '+(active===a?'active':''))).join('')+'</div>'
+ function journal(){
+   const logs=a.map((v,i)=>`<button class="opt" data-go="past:${i}"><i>${nums[v]}</i><div><b>${scene(a.slice(0,i)).title} ${i<preset?'<small class="chip">预设</small>':''}</b><span>${record(i).record}　${signed(change(i))}</span></div></button>`).reverse()
+   show('公司档案　/　'+P.name,'决策记录',tabs('journal')+(a.length?`<div class="opts">${logs.join('')}</div>`:focus('还没做第一项决定。点“看首单，做决定”，就能看到客户提出的条件。'))+
+    menu(btn('projects','切换项目','btn cream'),btn('chapters','切换章节','btn cream'),a.length?btn('export','导出记录'):btn('guide','怎么玩')),'journal')
+ }
+ function ledger(){
+   const s=state(a)
+   const entries=[row('三人凑钱 · 每人 200','<b>+¥600</b>')]
+   const line=(text,x)=>`<div class="row"><span>${text}</span><b class="value">${signed(x)}</b></div>`
+   for(let i=0;i<=now();i++){
+     if(s.flows[i])entries.push(line(dates[i]+' · 期间经营净收支',s.flows[i]))
+     if(i<a.length){
+       if(i===0){
+         const [fee,spent,reason]=P.bills[a[0]]
+         entries.push(line('首单 · '+P.client,fee))
+         if(spent)entries.push(line(reason,-spent))
+       }else if(i===9&&s.fix){entries.push(line('扩张准备 · '+P.fix,-s.fix));if(s.paid)entries.push(line('融资实际到账',s.paid))}
+       else entries.push(line((i<preset?'预设 · ':'')+(i===4?'设立时实际缴纳':record(i).name),s.delta[i]))
+     }
+   }
+   show('公司档案　/　'+P.name,'可用资金 '+$('money').textContent,tabs('ledger')+muted('按项目连续记账，包含设立前经费，已预留款从可用额扣除。期间净收支是剧情设定。股东私下买股不走公司账。')+entries.join('')+menu(btn('close','回到办公室')),'ledger')
+ }
+ function company(){
+   const s=state(a)
+   show('公司档案　/　'+P.name,'创始团队',tabs('company')+muted(Campus.intro())+focus((a.length<5?'拟持股':'当前股权')+shares(s))+
+   (s.capsum?row('原始认缴',money(s.capsum)+'，三名创始人首期合计实缴 3 万元。'):'')+
+   cast.map(([n,role,bio],j)=>`<div class="stack"><canvas data-face="${j}"></canvas><div><b>${n} · ${role}</b><p>${bio}</p></div></div>`).join('')+
+   muted('团队人数随剧情阶段变化。点“看办公室”可以认识每位同事。股比显示可能有四舍五入。')+menu(btn('close','回到办公室')),'company')
+ }
+ function guide(){
+   show('DELTA INC.　/　主持手册','今晚，你们一起开公司',tabs('guide')+
+    '<p>'+Campus.intro()+'</p>'+menu(btn('projects','换一个项目','btn cream'),btn('cutin',Campus.skip()?'开启登场动画':'关闭登场动画','btn cream'))+
+    row('看办公室','自由切换五个阶段，点同事听现场情况。返回游戏后，原来的选择和进度都会保留。')+
+    row('先听人说','点击创始人听不同说法。桌上的物件、白板和猫也可以点。')+
+    row('看材料','打开聊天、合同或台账，讨论后确认决定。一个人玩也可以自己选。没有倒计时。')+
+    row('留给嘉宾','决定后停在办公室，点“查看复盘”才显示法律讨论与条文链接。点击回到这轮可以比较另一条路线。')+
+    row('快捷键','空格推进对话或打开复盘，A / B / C 选方案，Esc 收起窗口。决定需要单独确认。')+
+    row('存档','浏览器允许时自动保留本机进度。导出记录可留作复盘。三个项目进度独立。点左下角的关卡名可切换项目或从任一期开始。')+
+    focus('虚构教学模拟 · 中国大陆普通有限责任公司。三人共同同意方视为变更协议，完成必要手续后才更新持股。所有金额、报价与经营结果均为剧情设定，未经过律师审定。')+menu(btn('chapters','选一期','btn cream'),btn('close','回到办公室')),'guide')
+ }
+ function exportRun(){
+   const s=state(a)
+   const text=['# DELTA INC. · '+P.name+'创业记','虚构模拟记录，未经过律师审定。','可用资金 '+$('money').textContent,table(s)]
+   a.forEach((x,i)=>{
+     const m=scene(a.slice(0,i)),v=m.options[x]
+     text.push('## '+title(m.l)+' · '+m.title+(i<preset?'（预设前情）':''),m.prompt,nums[x]+'　'+v.name+'。'+v.hint,v.result,'期间净收支 '+signed(s.flows[i])+'，本轮变动 '+signed(s.delta[i]),m.law,m.act,'现场追问　'+m.ask,m.links.map(z=>{const [k,p]=z.split('|');return '[《'+k+'》第 '+p+' 条]('+refs[k]+')'}).join('　'))
+   })
+   const u=URL.createObjectURL(new Blob(['\uFEFF'+text.join('\n\n')],{type:'text/markdown;charset=utf-8'}))
+   const x=document.createElement('a');x.href=u;x.download='DELTA-INC-'+P.name+'-本局记录.md';x.click();setTimeout(()=>URL.revokeObjectURL(u),1800)
+ }
+
+ // These views are read-only, even when entered halfway through a decision.
+ const rooms=['拼桌','交付','运营','路演','会议']
+ function visitsAt(l){
+   return [
+    ['共享办公室',Campus.intro()],
+    ['第一笔大单',P.big+'和'+P.small+'，谁的单更合适？门口挂着执照，桌上摆着新合同。'],
+    ['运营中心','八个人挤进了新工位。问问董瑶，拿到工牌那天，她还在等哪份文件。'],
+    ['融资路演室','投影幕前要讲增长，财务桌上要对回单。投资人想知道我们准备怎么'+P.scale+'。'],
+    ['股东会议室','三十个人的团队，中央会议桌上摆着陈屿的退股方案。'+P.returning]
+   ][l]
+ }
+ const objects={cat:['橘子','编外成员','工位从三个添到三十个，只有它的垫子一直朝着太阳。'],get board(){return ['旧白板','第一天的分工','陈屿负责'+P.tech+'，林禾负责'+P.ops+'，周朗管合同。']},get camera(){return [P.token,P.name,P.thing]}}
+ let tourLevel=-1,chosen='',zoom=false
+ $('rooms').innerHTML=rooms.map((r,l)=>`<button data-go="tourLv:${l}" aria-label="第${l+1}期 ${visitsAt(l)[0]}"><small>0${l+1}</small>${r}</button>`).join('')
+ function visit(l,target=''){
+   const changed=l!==tourLevel
+   tourLevel=l
+   $('game').classList.add('visiting')
+   $('tourTools').hidden=$('tourBar').hidden=false
+   $('location').textContent='自由参观 · 不影响进度'
+   Array.from($('rooms').children).forEach((el,i)=>el.setAttribute('aria-pressed',i===l))
+   if(changed)Stage.draw(l,-1,true)
+   chosen=target
+   zoom=!!target&&($('scene').clientWidth<710||(!changed&&zoom))
+   const [type,num]=target.split(':'),j=+num
+   let name,role,words,c=$('tourAvatar')
+   c.hidden=true
+   if(type==='worker'){
+     const u=Crew.list[j]
+     name=u[0]+' · '+u[1];words=u[4];role=u[3];c.hidden=false
+   }else if(type==='person'){
+     const u=cast[j]
+     name=u[0];role=u[1];words=u[3];c.hidden=false;People.portrait(c,j,true)
+   }else if(objects[type]){
+     [name,role,words]=objects[type]
+   }else{
+     [name,words]=visitsAt(l);role=crew[l]+' 人 · 点人物听听看'
+   }
+   $('tourTitle').textContent=name;$('tourRole').textContent=role;$('tourWords').textContent=words
+   $('switcher').textContent=!target?(l<2?'认识创始人':'认识新同事'):'换位同事'
+   Stage.focusOn(chosen,zoom)
+ }
+ function cycle(){
+   const n=crew[tourLevel]-3
+   const people=Array.from({length:n},(_,i)=>'worker:'+i).concat(['person:0','person:1','person:2'])
+   visit(tourLevel,people[(people.indexOf(chosen)+1)%people.length])
+ }
+ function leave(){
+   tourLevel=-1;zoom=false;chosen=''
+   $('game').classList.remove('visiting')
+   $('tourTools').hidden=$('tourBar').hidden=true
+   Stage.focusOn('',false)
+   render()
+ }
+ addEventListener('resize',()=>{if(tourLevel!==-1)Stage.focusOn(chosen,zoom)})
+
+ function doAction(cmd){
+   if(!cmd)return
+   const [action,s]=cmd.split(':'),j=Number(s)
+   Stage.tone(action==='commit')
+   if(action==='tour')return visit(q.l)
+   if(action==='worker')return visit(tourLevel<0?q.l:tourLevel,cmd)
+   if(tourLevel!==-1){
+     if(action==='tourLv')return visit(j)
+     if(action==='leave')return leave()
+     if(action==='cycle')return cycle()
+     if(action==='wide'){zoom=!zoom;return Stage.focusOn(chosen,zoom)}
+     if(action==='person'||objects[action])return visit(tourLevel,cmd)
+     if(!['sound','full'].includes(action))return
+   }
+   switch(action){
+    case 'projects':close();Campus.open();break
+    case 'cutin':Campus.toggle();guide();break
+    case 'close':close();break
+    case 'sound':Stage.toggle();Stage.tone();break
+    case 'full':(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.())?.catch(()=>tell('当前浏览器不支持全屏，可按 F11'));break
+    case 'guide':guide();break
+    case 'journal':journal();break
+    case 'ledger':ledger();break
+    case 'company':company();break
+    case 'chapters':chapters();break
+    case 'preview':stageInfo(j);break
+    case 'jump':{const k=starts[preview];jump(k,k>a.length?k:preset,a.concat(defaults.slice(a.length,k)));break}
+    case 'restore':{const b=snapshot();if(load(backup)){backup=b;render()}break}
+    case 'bio':show(P.name+'　/　创始人',cast[j][0]+' · '+cast[j][1],`<div class="stack"><canvas data-face="${j}"></canvas><p>${cast[j][2]}</p></div>`+focus(cast[j][3])+menu(btn('company','查看团队','btn cream'),btn('close','返回')));break
+    case 'person':if(phase!=='play'){doAction('bio:'+j);break}
+     who=j;if(!heard.includes(j))heard.push(j);render();break
+    case 'listen':listen();break
+    case 'board':show('办公室　/　旧白板','第一天的分工',row('陈屿',P.tech)+row('林禾',P.ops)+row('周朗','报价、合同、经费')+focus(a.length>1?'最初写着“'+state(a).co+'”。':'全职时间那一栏，至今没有人落笔。')+(a.length>2?row('后来',record(2).record):'')+menu(btn('journal','翻记录','btn cream'),btn('close','回办公室')));break
+    case 'camera':show('办公室　/　'+P.name,P.token,'<p>'+P.thing+'</p>'+focus(a.length>3?(state(a).code===2&&(state(a).hire===0||a.length>=10)?'后来已经备齐了'+P.fix+'。':record(3).record):P.brief)+menu(btn('close','放回桌上')));break
+    case 'cat':show('办公室　/　编外成员','橘子，工龄最长的同事','<p>它从宿舍跟到十三楼。工位从三个添到三十个，只有它的垫子一直朝着太阳。</p>'+focus('垫子下压着第一版白板照片。')+menu(btn('board','看白板','btn cream'),btn('close','让它睡吧')));break
+    case 'doc':doc();break
+    case 'vote':vote();break
+    case 'pick':if(mode==='vote'&&q.options[j]){sel=j;paper.querySelectorAll('.opt').forEach((b,k)=>{b.classList.toggle('sel',k===j);b.setAttribute('aria-pressed',k===j)});$('confirm').disabled=false}break
+    case 'commit':if(mode==='vote'&&phase==='play'&&sel>=0){a.push(sel);phase='result';render()}break
+    case 'review':review();break
+    case 'compare':compare(j);break
+    case 'past':review(j,true);break
+    case 'advance':advance();break
+    case 'summary':summary();break
+    case 'continue':if(phase==='end'&&a.length<12){phase='play';render(true)}break
+    case 'redo':show('路线回溯','回到「'+scene(a.slice(0,j)).title+'」？',muted('这一轮和后面的决定将重新进行。切换章节菜单中可恢复上一次路线。')+menu(btn('close','先不改','btn cream'),btn('rewind:'+j,'确认重选')));break
+    case 'rewind':jump(j,preset,a);break
+    case 'export':exportRun();break
+   }
+ }
+ $('book').dataset.go='guide'
+ if(!document.fullscreenEnabled)$('full').hidden=true
+ document.addEventListener('click',e=>{
+   if(Campus.hidden())return
+   const b=e.target.closest('button[data-go]')
+   if(b&&!b.disabled){doAction(b.dataset.go);return}
+   if(e.target===panel){const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}
+ })
+ document.addEventListener('keydown',e=>{
+   if(Campus.hidden()||e.repeat||e.altKey||e.metaKey||e.ctrlKey)return
+   if(panel.open){
+     if(mode==='vote'&&/^[abcABC]$/.test(e.key)){e.preventDefault();doAction('pick:'+nums.indexOf(e.key.toUpperCase()))}
+     return
+   }
+   if(tourLevel!==-1){
+     if(e.key==='Escape')leave()
+     if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();visit((tourLevel+(e.key==='ArrowRight'?1:4))%5)}
+     return
+   }
+   if(e.code!=='Space'||e.target.closest('button:focus-visible'))return
+   e.preventDefault()
+   const unread=[0,1,2].find(x=>!heard.includes(x))
+   doAction(phase==='result'?'review':phase==='end'?'summary':unread===undefined?'doc':'person:'+unread)
+ })
+ document.addEventListener('fullscreenchange',()=>{
+   const name=document.fullscreenElement?'退出全屏':'进入全屏';$('full').title=name;$('full').setAttribute('aria-label',name)
+ })
+ Stage.init()
+ Campus.init(k=>{
+   key=k;a=[];preset=0;phase='play';who=undefined;heard=[];backup=null
+   let resumed=false
+   try{const old=JSON.parse(Campus.get(key));if(old&&load(old.run)){backup=old.backup||null;resumed=true}}catch{}
+   render(!resumed)
+ })
+})()
+
+</script>
+</body></html>
