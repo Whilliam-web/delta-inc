@@ -1,0 +1,1143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102e31">
+<meta name="description" content="你在创业园的 17 号窗口值班。五次来访，三次查证，跟着一家公司从三个人走到三十个人。">
+<title>DELTA INC. · 17 号窗口</title>
+<link rel="icon" href="data:,">
+<style>
+
+*{box-sizing:border-box}
+:root{--ink:#10262b;--sea:#173f3d;--pale:#fffae3;--lemon:#ffce56;--lime:#c0f578;--muted:#accbc0;--bone:#fdf5dc;font-family:"HarmonyOS Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:var(--pale);font-size:clamp(14px,1.14vw,21px);background:#102b2e}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;align-items:center;background:radial-gradient(ellipse at 18% 12%,#305b4c 0,transparent 58%),linear-gradient(155deg,#12373a,#101e2a);line-height:1.5;-webkit-text-size-adjust:100%}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(#ffeab613 1px,transparent 1px) 0 0/7px 7px;pointer-events:none}
+button,a,summary{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{font-weight:700;appearance:none;background:none;border:0;padding:0}
+button:disabled{cursor:default;opacity:.6}
+button:active:not(:disabled){transform:translateY(2px)}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ec9130;outline-offset:2px}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+canvas{display:block;image-rendering:pixelated}
+svg{display:block;flex:none}
+#cabinet{width:min(93vw,83em);margin:auto;padding:1.3em 0 1em;position:relative}
+header,#brand,nav,#bottomleft,#who,#missionTop,.doctype,.signature,#actionrow button,#popbar,.choices,.archive,.bio,.empty,#tabs button,#hintbar,#tabs,.line{display:flex;align-items:center}
+header,#bottomleft,#missionTop,.doctype,.signature,#popbar,.archive,#hintbar{justify-content:space-between}
+header{padding-bottom:1.28em}
+#logo{width:12.7em}
+#brand{gap:1.1em}
+#brand span{padding-left:1em;border-left:2px solid #8ba79498;font-weight:900;color:#ffe797;letter-spacing:.08em;font-size:1.18em;line-height:1.1}
+.timeline{display:flex;align-items:center;gap:1em;font-size:.94em;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+#ticks{display:flex;gap:.34em}
+#ticks i{width:1.9em;height:.57em;background:#54807a;box-shadow:0 2px 0 #091e26}
+#ticks .now{background:var(--lemon)}
+#ticks .done{background:var(--lime)}
+nav{gap:.65em}
+nav button,.choices button{padding:.38em .84em;background:#254d4b;border:2px solid var(--ink);border-radius:5px;min-height:2.5em;box-shadow:0 3px 0 #0d2026,inset 0 0 0 1px #71928a}
+nav button{display:grid;place-items:center}
+nav .help,#audio{width:2.6em;padding:0}
+main{display:grid;grid-template-columns:minmax(0,36fr) minmax(0,58fr);gap:1.25em;align-items:stretch}
+#counter,#desk{border:4px solid #091f24;border-radius:12px;box-shadow:0 6px 0 #091d23,0 13px 26px #07161e44;min-width:0;position:relative}
+#counter{background:#173837;overflow:hidden;display:flex;flex-direction:column;box-shadow:inset 0 0 0 2px #55796b,0 6px 0 #091d23,0 13px 26px #07161e44}
+.view{position:relative;overflow:hidden;isolation:isolate;border-bottom:4px solid #10272e}
+#city{width:100%;height:auto}
+.badge,#badge{position:absolute;font-size:.78em;letter-spacing:.02em;color:#fffae5;background:#142f34ef;border:1px solid #fdf0ac6b;box-shadow:0 2px #1029318a;border-radius:4px;padding:.26em .7em;font-weight:700;top:.8em}
+.badge{left:.85em}
+.badge i{display:inline-block;width:.6em;height:.6em;background:var(--lime);margin-right:.5em;box-shadow:0 0 10px #bbfa81a6}
+#badge{right:.85em;top:auto;bottom:.7em;color:#ffea9d}
+#walkin{position:absolute;display:none;align-items:center;justify-content:center;gap:1em;top:30%;left:-5%;width:110%;padding:.5em 5%;font-size:1em;line-height:1.3;background:repeating-linear-gradient(120deg,#fff1 0 5px,transparent 5px 13px),#bb4c2b;box-shadow:0 3px #11262e,0 -3px #11262e;border-block:3px solid #ffcd59;transform:rotate(-5deg);pointer-events:none}
+#walkin.run{display:flex;animation:slide 1.38s both}
+#walkin b{font:bold italic 3.5em/1 monospace;color:#ffe383;text-shadow:3px 3px #162833}
+#walkin strong{font-size:1.55em;text-shadow:2px 2px #132a31}
+@keyframes slide{0%,100%{translate:-110% 0}15%,84%{translate:0 0}99%,100%{translate:110% 0}}
+#speech{padding:1.18em 1.38em 1.38em;flex:auto;min-height:10em;background:linear-gradient(130deg,#23554b8c,#173d3b00)}
+#who{gap:.72em}
+#who strong{color:var(--lime);font-size:1.34em;font-weight:900}
+#who small{color:#bbe0cf;font-size:.92em}
+#who span{margin-left:auto;color:#9fc5ba;font-size:.8em;letter-spacing:.1em}
+#words{font-weight:600;font-size:1.13em;line-height:1.6;margin-top:.35em;text-wrap:pretty}
+#mission{margin:0 1.2em;position:relative;padding:1.08em 1.1em 1.15em;color:#36352b;background:repeating-linear-gradient(0deg,transparent 0 24px,#a6854812 24px 25px),#ffedb9;border-radius:3px;box-shadow:inset 0 0 0 2px #daba74,0 4px 0 #0a2224}
+#mission:before{content:"";position:absolute;left:40%;top:-.43em;width:20%;height:.86em;rotate:-4deg;background:#ede1b9a8;border-inline:2px dotted #a3896c66}
+#missionTop{gap:4px;font-weight:850;color:#643d24;font-size:1.14em}
+#missionTop b:before{content:"本期";background:#6e452b;color:#fff1bc;font-size:.7em;padding:.16em .48em;border-radius:3px;margin-right:.6em;vertical-align:.12em}
+#missionTop strong{font:900 1.24em/1.1 Consolas,monospace;color:#ae4829}
+#condition{line-height:1.59;margin-top:.56em;font-size:1.02em;font-weight:600}
+#bottomleft{color:#b8d5c9;margin:1.12em 1.55em;font-size:.94em}
+#bottomleft b{color:#fff4da;margin-left:.35em;font-variant-numeric:tabular-nums}
+#phones{color:var(--lemon)!important}
+#desk{background:repeating-linear-gradient(3deg,transparent 0 8px,#4f22110c 8px 10px),repeating-linear-gradient(0deg,#723f2c 0 2px,#b57647 2px 4px,#a66a42 4px 64px,#985a39 64px 66px);padding:1.4em;box-shadow:inset 0 0 0 3px #d29863,inset 0 0 0 7px #69412e,0 6px 0 #091d23,0 13px 26px #07161e44;display:flex;flex-direction:column}
+#tabs{gap:5px;align-items:stretch;padding:0 .38em}
+#tabs button{border-radius:7px 7px 0 0;background:#513832;color:#f0d9b4;flex:1;justify-content:center;gap:.4em;line-height:1.2;padding:.75em .18em .6em;box-shadow:inset 0 2px 0 #ffffff47;text-shadow:0 1px #2b1f23;position:relative}
+#tabs button i{font-size:.72em;position:absolute;right:6%;top:.35em;color:#e98e36;font-style:normal}
+#tabs button.active,#tabs button.anchor{color:#4d3622;background:#ffdc8c;text-shadow:none}
+#tabs button.anchor{flex:2.05;background:var(--bone)}
+#tabs button.active[data-act="tab:2"]{background:#bfdfd1;color:#20504a}
+#papers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.78em;flex:auto;touch-action:pan-y}
+.page{position:relative;isolation:isolate;padding:1.18em 1.15em .98em;background:radial-gradient(#664d2511 .7px,transparent .9px) 0 0/5px 5px,var(--sheet,#fff7e2);border-radius:3px;color:#31362e;box-shadow:0 1px 0 1px #65412e,0 4px 0 -1px #eed6a9,0 6px 0 #6c442b,0 9px 0 -2px #c0854b,0 12px 5px #39201660;display:flex;flex-direction:column;min-width:0;--print:#9a4e32}
+.p1{--sheet:#fff0c9;--print:#80532b}
+.p2{--sheet:#e4f1e6;--print:#226758}
+.doctype{color:var(--print);font-size:.85em;font-weight:800;letter-spacing:.09em;border-bottom:2px solid currentColor;padding-bottom:.65em;margin-right:1.7em}
+.doctype code{font:700 1.03em Consolas,monospace}
+.paperclip{width:.75em;height:2.18em;border:2px solid #6b7775;border-radius:8px;position:absolute;right:1.01em;top:-.42em;rotate:6deg;box-shadow:1px 1px #fffefa,2px 2px #2225}
+.page h2{font-size:1.29em;letter-spacing:.04em;margin:.68em 0 .54em;color:#2a3832;font-weight:900}
+.lines{flex:1;display:grid;grid-template-rows:repeat(3,1fr)}
+.line{position:relative;text-align:left;border-bottom:1px dashed #95755277;gap:.4em;font-size:1em;font-weight:500;justify-content:space-between;padding:.6em 1.26em .58em .25em;min-height:3.5em}
+.line span{font-size:.86em;color:#625e50;font-weight:600}
+.line b{max-width:66%;font-size:1.04em;line-height:1.4;text-align:right;text-wrap:pretty}
+.line i{position:absolute;right:.14em;top:50%;translate:0 -50%;color:#897e6d;font-style:normal;rotate:22deg}
+.line.picked,.line.lit{background:#fbd55673;box-shadow:inset 4px 0 #cf721e;color:#722e0e}
+.line.picked i{color:#943b18;font-weight:900;rotate:0deg}
+.line.lit{outline:2px dashed #c87718;outline-offset:-2px}
+.line.amended{color:#00634e;box-shadow:inset 4px 0 #008a6d;background:#bae2c3}
+.signature{color:#646257;font-size:.83em;margin-top:1.28em;gap:6px}
+.signature small{color:var(--print);font-size:1em;font-weight:800;border:2px solid currentColor;padding:.16em .45em;transform:rotate(-7deg);letter-spacing:.09em;opacity:.85}
+#detect{border:3px solid #382e24;border-radius:7px;background:#193535;margin:1.24em 0 .94em;padding:.73em .8em .64em;box-shadow:inset 0 0 0 2px #58655b,0 3px #734129}
+#clips{display:grid;grid-template-columns:1fr 1.9em 1fr;align-items:stretch}
+#clips .versus{align-self:center;color:#e9be71;text-align:center;font-size:1.32em}
+#clips .empty,.held{min-height:3.4em;gap:.5em;border:1px dashed #6b8e80;border-radius:4px;justify-content:center;font-size:.94em;color:#adc6bb}
+.held{position:relative;background:#f5e8b7;border:0;color:#303b32;text-align:left;padding:.35em 1.5em .34em .7em;line-height:1.36}
+.held small{display:block;font-size:.83em;color:#736045}
+.held i{font-style:normal;position:absolute;right:.5em;top:.45em;color:#90593d}
+#hintbar{min-height:2.55em;gap:.6em;padding-top:.57em;font-size:.94em;line-height:1.45}
+#hintbar.clear{color:#c6f995}
+#hintbar.warn{color:#ffce7c}
+#clue{flex:none;color:#ffdf97;border:1px solid #8d9070;border-radius:4px;padding:.24em .65em;font-size:.9em}
+#actionrow{display:grid;grid-template-columns:1fr .88fr 1fr;gap:.76em}
+#actionrow button{background:var(--paint,#f9ce76);color:var(--text,#3c3122);border:3px solid #302322;justify-content:center;gap:.55em;font-size:1.1em;font-weight:900;border-radius:7px;box-shadow:0 .26em #372421,inset 0 3px #fff6,inset 0 -.27em #1218253d;min-height:3.06em;padding-bottom:.15em}
+.yes{--paint:#22695a;--text:#fffce3}
+.no{--paint:#b24334;--text:#fff9e4}
+#phone.ready{--paint:#c0ef7a;outline:2px solid #ffe690;outline-offset:1px}
+footer{display:flex;justify-content:space-between;padding-top:1.83em;color:#96b9b1;letter-spacing:.08em;font-size:.79em}
+
+dialog{width:min(94vw,36em);padding:0;max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;background:#fff7e0;border:4px solid var(--ink);color:#193934;border-radius:10px;box-shadow:0 7px #081e24,0 20px 80px #03141a9e}
+dialog::backdrop{background:#061a23b5}
+#popbar{background:#183e3c;color:var(--lime);position:sticky;top:0;z-index:2;padding:.44em .86em .44em 1.3em}
+#popbar button{width:1.4em;line-height:1.22;font-size:1.7em;color:#fff1d6}
+article{padding:1.2em 1.35em}
+article h2{font-size:1.5em;line-height:1.35;margin-bottom:.55em}
+article h3{font-size:1.05em;margin:1em 0 .32em;color:#1d6458}
+article p{font-size:1em;line-height:1.58;margin:.54em 0}
+.callout{padding:.78em 1em;margin:.8em 0;border-left:4px solid #24735a;background:#dfebcb;font-weight:650;line-height:1.62}
+.note{color:#51645d;font-size:.91em}
+.red{color:#b13c27}.green{color:#167351}
+.choices{justify-content:flex-end;gap:.6em;flex-wrap:wrap;margin-top:1.24em}
+.choices button{background:var(--lime);color:#183531;min-height:2.8em;box-shadow:0 3px #183e40,inset 0 -3px #0002}
+.choices .plain{background:#f7e7ba}
+.choices .danger{background:#b33421;color:#fff6de}
+.facts,.metrics{display:grid;grid-template-columns:1fr 1fr;gap:.8em;margin:.76em 0}
+.metrics{grid-template-columns:repeat(3,1fr);gap:.3em}
+.facts div,.metrics div{background:#f0e6c7;padding:.5em .65em;color:#53462c}
+.metrics div{font-size:.84em;padding:.6em .44em;text-align:center}
+.facts b,.metrics b{display:block;color:#142e2e;font-size:1.12em}
+details{border-block:1px dashed #88724c77;margin:.78em 0}
+summary{font-weight:800;padding:.65em 0;color:#226050}
+details a{color:#06546a;text-underline-offset:3px}
+.archive{width:100%;padding:.69em .3em;border-bottom:1px dashed #88724c77;font-size:.95em}
+.bio{gap:1em;margin:.8em 0}
+.bio canvas{width:3.5em;border:2px solid var(--ink)}
+#impact{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#071c2330}
+#imprint{font-size:clamp(36px,5vw,80px);color:#155745;background:#fcf3ce;padding:.1em .55em;font-weight:1000;rotate:-12deg;outline:.07em solid currentColor;border:.13em double currentColor;box-shadow:0 9px 0 #091e254f;animation:slam .26s both}
+#imprint.return{color:#ab3923;rotate:9deg}
+@keyframes slam{0%{scale:2.3;opacity:0}60%{scale:.92}100%{scale:1}}
+#toast{position:fixed;left:50%;translate:-50% 0;bottom:13%;z-index:6;background:#09282aed;color:#f1ffc6;padding:.7em 1em;border-radius:5px;white-space:nowrap;pointer-events:none}
+@media(hover:hover){button:hover:not(:disabled){filter:brightness(1.09)}.line:hover:not(.picked){background:#ffd75c54}.archive:hover{background:#eee5c6}}
+@media(min-width:940px) and (max-height:790px){#cabinet{padding-block:.7em;font-size:min(1em,2vh)}header{padding-bottom:.85em}footer{padding-top:1.35em}#speech{min-height:8em}#desk{padding:1.25em}.line{min-height:3.1em}}
+@media(min-width:940px) and (max-width:1150px){#cabinet{width:97vw;font-size:14px}main{grid-template-columns:34fr 66fr;gap:.85em}#desk{padding:1.05em}.page{padding:.92em}#speech{padding:1em}#mission{margin:0 .8em}#actionrow button{font-size:1em}}
+@media(max-width:939px){
+ body{display:block;font-size:15px}
+ #cabinet{width:min(100%,560px);padding:max(9px,env(safe-area-inset-top)) 10px max(13px,env(safe-area-inset-bottom))}
+ header{padding:0 2px 10px}
+ #logo{width:120px}
+ #brand{display:block}
+ #brand span{display:block;border:0;padding-left:2px;font-size:11px;margin-top:3px}
+ .timeline{display:block;font-size:12px;letter-spacing:.01em}
+ #ticks{gap:3px;margin-top:4px}
+ #ticks i{width:13px;height:4px}
+ nav{gap:5px;font-size:13px}
+ nav button{padding-inline:8px;min-height:32px}
+ nav .help,#audio{width:32px}
+ main{display:block}
+ #desk,#counter{border-width:3px;border-radius:8px;box-shadow:0 3px #0d2026}
+ #counter{background:#173d3a}
+ .view{border-width:2px}
+ #city{height:clamp(105px,16vh,182px);height:clamp(105px,16dvh,182px);object-fit:cover;object-position:50% 59%}
+ .badge,#badge{font-size:11px;padding:3px 7px;top:6px}
+ #badge{top:auto;right:7px;bottom:5px}
+ .badge{left:7px}
+ #speech{min-height:0;padding:7px 13px 9px}
+ #who{gap:8px}
+ #who strong{font-size:16px}
+ #who small,#who span{font-size:12px}
+ #words{font-size:14.5px;margin-top:2px;line-height:1.43}
+ #mission{margin:0 8px;padding:7px 10px 8px;border-radius:4px;box-shadow:0 2px #11282b}
+ #mission:before{display:none}
+ #missionTop{font-size:15px}
+ #condition{font-size:14px;margin-top:2px;line-height:1.4}
+ #bottomleft{margin:6px 15px;font-size:12px}
+ #desk{margin-top:8px;padding:9px 9px 12px;box-shadow:inset 0 0 0 2px #d49961,0 3px #0b2127}
+ #tabs{font-size:13px;gap:4px;padding:0 3px}
+ #tabs button{min-height:34px;gap:4px;padding:0 5px}
+ #tabs svg{width:15px}
+ #papers{display:block}
+ .page{padding:8px 12px 10px}
+ .doctype{font-size:11px;letter-spacing:.05em;padding-bottom:3px;border-width:1px}
+ .paperclip{font-size:12px}
+ .page h2{margin:5px 0 2px;font-size:17px;letter-spacing:.035em}
+ .line{font-size:15px;min-height:37px;padding:4px 25px 4px 6px}
+ .line span{font-size:13px}
+ .line b{font-size:15px}
+ .signature{font-size:12px;margin-top:6px}
+ .signature small{padding:0 6px;border-width:1.5px}
+ #detect{margin:12px 0 8px;padding:7px 8px;border-width:2px;box-shadow:inset 0 0 0 1px #708371,0 2px #693f2c}
+ #clips{grid-template-columns:minmax(0,1fr) 25px minmax(0,1fr)}
+ #clips .empty,.held{font-size:13px;min-height:42px}
+ .held{padding:4px 14px 4px 6px}
+ .held small{font-size:11px}
+ .held i{right:5px}
+ #hintbar{font-size:13px;line-height:1.37;padding-top:5px;min-height:36px}
+ #clue{font-size:12px;padding:6px}
+ #actionrow{gap:5px;grid-template-columns:1fr .95fr 1fr}
+ #actionrow button{min-height:46px;font-size:14px;border-width:2px;gap:5px}
+ #actionrow svg{width:18px}
+ footer{font-size:10px;letter-spacing:0;padding:13px 2px 0}
+ .choices{gap:7px}
+ .choices button{font-size:14px;padding:.4em .68em;flex:auto;min-height:43px}
+ article{padding:1.1em}
+ #popbar{padding:.44em .9em}
+ .metrics div{font-size:12px}
+ .facts{font-size:14px;gap:6px}
+}
+@media(max-width:370px),(max-height:760px) and (max-width:939px){
+ #cabinet{padding:6px 6px max(10px,env(safe-area-inset-bottom))}
+ #logo{width:98px}
+ header{padding-bottom:7px}
+ #brand span{font-size:10px}
+ nav button{min-height:29px}
+ #audio,nav .help{width:29px}
+ .timeline{font-size:11px}
+ #ticks i{width:11px}
+ #city{height:103px}
+ #speech{padding:5px 9px 7px}
+ #words,#condition{font-size:13px}
+ #mission{padding:5px 8px}
+ #bottomleft{margin:4px 11px}
+ #desk{padding:6px 6px 10px;margin-top:6px}
+ #tabs button{min-height:31px;font-size:12px}
+ #tabs svg{display:none}
+ .page{padding:6px 9px}
+ .page h2{font-size:15px;margin:1px 0}
+ .line{min-height:33px;padding:3px 20px 3px 4px}
+ .line b{font-size:14px}
+ .signature{font-size:11px;margin-top:4px}
+ #detect{padding:5px 6px;margin:10px 0 6px}
+ #clips .empty,.held{min-height:35px;font-size:12px}
+ .held{padding-block:2px}
+ #hintbar{font-size:12.5px;min-height:32px}
+ #actionrow button{min-height:41px;font-size:13px;gap:3px}
+ #actionrow svg{width:16px}
+ footer{letter-spacing:-.04em}
+}
+@media(max-width:939px) and (min-width:540px){
+ #city{height:auto}
+}
+@media(max-width:360px) and (max-height:610px){
+ #city{height:82px}
+ #counter .badge,#badge{font-size:10px}
+ #who strong{font-size:14px}
+ #words{margin:0}
+ #bottomleft{font-size:11px}
+ .doctype{display:none}
+ .page h2{font-size:14px}
+ #actionrow{position:relative}
+ #actionrow i{display:none}
+ footer{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@media(max-width:939px) and (max-height:880px){
+ footer{display:none}
+ #city{height:clamp(98px,15dvh,133px)}
+ .line{min-height:36px}
+ #missionTop strong{font-size:1.12em}
+ .held{min-height:38px}
+ .page{padding-block:6px 7px}
+ #bottomleft{margin-block:5px}
+ .page h2{margin-block:3px}
+ #detect{margin-block:11px 7px}
+}
+@media(max-width:939px) and (max-height:780px){
+ #city{height:105px;object-position:50% 54%}
+ .doctype{display:none}
+ .line{min-height:34px}
+ .page{padding-block:4px}
+ .page h2{margin-block:1px}
+ .signature{margin-top:3px}
+ #speech{padding-block:4px 6px}
+ #words{margin-top:0}
+ #mission{padding:5px 9px}
+ #condition{margin:0}
+ #detect{margin-block:10px 6px}
+ #bottomleft{margin-block:3px}
+ #walkin{top:22%;font-size:13px}
+}
+@media(max-width:939px) and (max-height:700px){
+ #city{height:93px;object-position:50% 51%}
+ .line{min-height:32px}
+ #hintbar{font-size:12px;min-height:28px;padding-top:3px}
+ #clue{padding-block:4px}
+ #clips .empty,.held{min-height:33px}
+ #detect{padding:4px 6px}
+ .signature{font-size:10px}
+ .page{padding:3px 9px}
+ #desk{padding-top:6px}
+ #actionrow button{min-height:39px}
+}
+@media(max-width:370px) and (max-height:610px){
+ #city{height:84px}
+ #counter .badge,#badge{font-size:9px}
+ #counter #words{font-size:13px}
+ #condition{font-size:12.5px}
+ .signature{display:none}
+ .line{min-height:31px}
+ #actionrow button{min-height:37px}
+ #clips .empty{min-height:24px}
+ .held{font-size:11px}
+ #detect{padding-block:4px}
+ #hintbar{line-height:1.3;font-size:12px}
+ #clue{padding:3px 5px}
+ #desk{padding:5px 6px 8px}
+ #walkin{top:22%;font-size:11px}
+}
+@media(min-width:540px) and (max-width:939px){#city{height:auto}}
+@media(min-width:940px){
+ #counter{background:#173b38}
+ #words{font-size:1.18em}
+ .line span{font-size:.9em}
+}
+
+@media(max-width:370px) and (max-height:610px){
+ #city{height:77px}
+ #speech{padding:4px 9px 5px}
+ #speech #who{position:absolute;top:53px;left:8px;background:#153b39eb;padding:2px 5px;border-radius:2px;gap:4px}
+ #speech #who strong{font-size:12px}
+ #speech #who small{font-size:10px}
+ #speech #who span{display:none}
+ #missionTop{font-size:13px}
+ #mission{padding:4px 8px}
+ #condition{margin-top:1px}
+ #detect{margin:8px 0 5px}
+ #hintbar{padding-top:2px;min-height:23px}
+ #clue{padding-block:2px}
+ #bottomleft{margin-block:2px}
+ #desk{margin-top:5px}
+ .line{min-height:30px}
+ .line b{font-size:13px}
+ #tabs button{min-height:29px}
+}
+@media(min-width:371px) and (max-width:539px) and (max-height:700px){
+ #city{height:92px}
+ #words,#condition{font-size:13px}
+ #tabs button{min-height:30px}
+ .held{min-height:34px}
+}
+@media(max-width:539px){#words{max-height:4.35em;overflow-y:auto;scrollbar-width:thin}}
+@media(max-width:370px) and (max-height:590px){#cabinet{zoom:.94}#words{max-height:none}#city{object-position:50% 55%}}
+</style>
+</head>
+<body>
+<div id="cabinet">
+<header>
+ <div id="brand"><canvas id="logo" aria-label="DELTA INC."></canvas><span>17 号窗口</span></div>
+ <div class="timeline"><b id="visit"></b><div id="ticks"></div></div>
+ <nav><button id="audio" data-act="sound" aria-label="开关音效" title="开关音效"></button><button data-act="records" id="logbtn">档案</button><button data-act="guide" class="help" aria-label="值班指南">?</button></nav>
+</header>
+<main>
+<section id="counter">
+ <div class="view"><canvas id="city" width="336" height="153" aria-label="创业园服务窗口和来访者"></canvas><div class="badge"><i></i><span id="when"></span></div><button id="badge" data-act="company"></button><div id="walkin" aria-hidden="true"></div></div>
+ <div id="speech"><div id="who"></div><div id="words"></div></div>
+ <div id="mission"><div id="missionTop"><b id="subject"></b><strong id="amount"></strong></div><p id="condition"></p></div>
+ <div id="bottomleft"><span>已拨净额 <b id="sent"></b></span><span>电话余量 <b id="phones"></b></span></div>
+</section>
+<section id="desk">
+ <div id="tabs" aria-label="材料切换"></div>
+ <div id="papers"></div>
+ <div id="detect"><div id="clips"></div>
+  <div id="hintbar"><span id="hint" aria-live="polite"></span><button id="clue" data-act="clue">提示</button></div>
+ </div>
+ <div id="actionrow">
+  <button data-act="pass" class="seal yes"><i></i>核准拨款</button>
+  <button data-act="call" id="phone"><i></i><span id="ask">致电核实</span></button>
+  <button data-act="return" class="seal no"><i></i>退回申请</button>
+ </div>
+</section>
+</main>
+<footer><span>DELTA SPACE　/　创业扶持计划</span><span>虚构案例 · 窗口规则仅用于游戏</span></footer>
+</div>
+<dialog id="pop" aria-labelledby="topic"><div id="popbar"><b id="tag"></b><button data-act="close" aria-label="关闭">×</button></div><article id="body"></article></dialog>
+<div id="impact" hidden><div id="imprint"></div></div>
+<div id="toast" hidden role="status"></div>
+<script>
+/* Pixel surfaces and the Hangzhou skyline. Everything is drawn locally at native pixel size. */
+const Art=(()=>{
+ const el=(w,h)=>Object.assign(document.createElement("canvas"),{width:w,height:h})
+ let g,seed=599
+ const use=c=>{g=c.getContext("2d");g.imageSmoothingEnabled=false;return g}
+ const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+ const n=(x)=>Math.floor(rnd()*x)
+ const r=(x,y,w,h,c)=>{if(w&&h){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}}
+ function line(x,y,b,d,c,w=1){
+   x=Math.round(x);y=Math.round(y);b=Math.round(b);d=Math.round(d)
+   let a=Math.abs(x-b),f=Math.abs(y-d),sx=x<b?1:-1,sy=y<d?1:-1,e=a-f
+   for(;;){r(x,y,w,w,c);if(x===b&&y===d)break;let z=e*2;if(z>-f){e-=f;x+=sx} if(z<a){e+=a;y+=sy}}
+ }
+ function poly(p,c){
+   let l=1e4,h=-1e4
+   for(let i=1;i<p.length;i+=2){l=Math.min(p[i],l);h=Math.max(p[i],h)}
+   for(let y=Math.round(l);y<Math.round(h);y++){
+     const xs=[],b=y+.5
+     for(let i=0,j=p.length-2;i<p.length;j=i,i+=2){
+       if((p[i+1]>b)!=(p[j+1]>b))xs.push(Math.round(p[i]+(b-p[i+1])*(p[j]-p[i])/(p[j+1]-p[i+1])))
+     }
+     xs.sort((a,b)=>a-b)
+     for(let a=1;a<xs.length;a+=2)r(xs[a-1],y,xs[a]-xs[a-1],1,c)
+   }
+ }
+ function oval(x,y,a,b,c){
+   for(let i=-b;i<=b;i++){const w=Math.round(Math.sqrt(1-i*i/(b*b+.28))*a);r(x-w,y+i,2*w+1,1,c)}
+ }
+ function grad(y,h,colors){
+   const f=g.createLinearGradient(0,y,0,y+h)
+   colors.forEach((c,i)=>f.addColorStop(i/(colors.length-1),c));return f
+ }
+ const ink="#1b2e3c",pine="#1a433f",cream="#fff3cf",white="#ffffed",sun="#ffd458"
+ const bits={A:"0e11111f111111",B:"1e11111e11111e",C:"0f10101010100f",D:"1e11111111111e",E:"1f10101e10101f",F:"1f10101e101010",G:"0f10101711110f",H:"1111111f111111",I:"1f04040404041f",J:"0702020212120c",K:"11121418141211",L:"1010101010101f",M:"111b1515111111",N:"11191515131111",O:"0e11111111110e",P:"1e11111e101010",Q:"0e11111115120d",R:"1e11111e141211",S:"0f10100e01011e",T:"1f040404040404",U:"1111111111110e",V:"111111110a0a04",W:"11111115151b11",X:"11110a040a1111",Y:"11110a04040404",Z:"1f01020408101f","!":"04040404040004","?":"0e110102040004",".":"00000000000606","0":"0e11131519110e","1":"040c040404040e","2":"0e11010204081f","3":"1e01010601011e","4":"02060a121f0202","5":"1f10101e01011e","6":"0e10101e11110e","7":"1f010204080808","8":"0e11110e11110e","9":"0e11110f01010e"}
+ function letters(word,x,y,c,scale=1,dy=0,bold=0){
+   let off=0
+   for(const ch of word){
+     if(bits[ch])for(let yy=0;yy<7;yy++){
+       let row=parseInt(bits[ch].slice(yy*2,yy*2+2),16)
+       for(let xx=0;xx<5;xx++)if(row&(16>>xx)){
+         const u=off+xx*scale
+         r(x+u,y+yy*scale+Math.floor(u*dy),scale+bold,scale,c)
+       }
+     }
+     off+=ch===" "?scale*3:scale*6+bold
+   }
+ }
+ // The letter shapes use a two-pixel extrusion and a dark silhouette.
+ function logo(c){
+   const t=el(178,22);use(t)
+   for(let [x,y] of [[2,10],[11,10],[11,1],[20,10]]){r(x,y,8,8,"#7db947");r(x,y,8,6,"#c5f867");r(x,y,7,1,"#f6ffb4")}
+   letters("DELTA INC.",35,2,"#faf4d7",2,0,2);letters("DELTA INC.",35,0,white,2,0,2)
+   c.width=177;c.height=26;use(c)
+   for(let i=5;i>=0;i--)for(let a=-2;a<=2;a++)g.drawImage(t,a+2,i)
+   g.globalCompositeOperation="source-in";r(0,0,180,28,pine);g.globalCompositeOperation="source-over"
+   g.drawImage(t,2,2)
+ }
+ const skyThemes=[
+  ["#6ccadf","#a9e8ec","#ffedcb","#9dcfcb","#77b7bb","#b2d8d4","#80b6bd","#82cacf","#428e99","#357f80","#60aba0"],
+  ["#ffae81","#ffd696","#ffefc8","#e8afa2","#c69092","#f9cfa6","#bc8b8a","#ffa77f","#ab7788","#845a78","#ca847c"],
+  ["#6289bb","#a0cde4","#fae0c9","#a2b7c8","#8e9cb6","#cfcfda","#8498b5","#90b6cd","#556b92","#436382","#7896a6"],
+  ["#6dbeeb","#9ad9f5","#f9f4c1","#a7d7d4","#80b9c6","#b1d4dc","#7eb4c1","#80c4dc","#3d86a9","#297a87","#5daea2"],
+  ["#252d5c","#585387","#f1a28c","#71618a","#5f537e","#a28cac","#524f77","#645984","#423e6c","#263456","#504b79"]
+ ]
+ function skyline(w,h,theme){
+   const c=el(w,h);use(c);seed=8000
+   const colors=skyThemes[theme], [a,b,d,m,k,lit,sh,water,f,tr,leaf]=colors,night=theme===4
+   const horizon=Math.round(h*.53),light=night?"#ffcf91":"#fffae2"
+   r(0,0,w,h,grad(0,horizon,[a,b,d,d]))
+   const X=Math.floor(w*.825),Y=Math.round(h*.232)
+   for(let i=36;i>=14;i-=4)oval(X,Y,i,i,"#fff6cd12")
+   oval(X,Y,13,13,light)
+   for(let i=0;i<32;i++){
+     let x=n(w+150)-95,y=13+n(.32*h),s=4+n(6)
+     g.globalAlpha=night?.14:.5+rnd()*.34
+     r(x,y,s*10,2,light);r(x-13,y+4,s*5,1,light)
+     for(let j=0;j<6;j++){
+       let dx=n(9)*s,rad=1+n(s)
+       oval(x+dx,y-Math.floor(rad/3),rad*2,rad,light)
+       r(x+dx-rad,y+1,rad*2,1,b)
+     }
+     if(i%2)r(x+21,y+7,14+n(50),1,light)
+     g.globalAlpha=1
+   }
+   if(night)for(let j=0;j<120;j++)r(n(w),n(horizon*.66),1,1,"#ffefbc")
+   for(let layer=0;layer<2;layer++){
+     let amp=0
+     for(let x=0;x<w;x+=2){
+       amp=amp*.93+rnd()*2-1
+       let y=horizon-(layer?32:46)-6*Math.cos(x*.04)-6*Math.cos(x*.09+32*layer)+amp+7*Math.sin(x*.015+layer)
+       r(x,y,2,horizon-y+1,layer?k:m)
+     }
+   }
+   function tower(x,y,width,height,shade,front,mode){
+     const t=y-height,side=Math.round(width*.34),roof=mode%2?1:3
+     r(x,t,width,height,front);r(x,t,side,height,shade)
+     r(x,t,width,1,light);r(x+side,t,1,height,lit)
+     r(x+3,t-roof,Math.ceil(width/2),roof,front)
+     if(mode%3===0){r(x+6,t-9,1,8,shade);r(x+9,t-6,1,6,shade)}
+     const wind=mode%2===0?2:3
+     for(let j=t+3;j<y-1;j+=mode%2===0?4:5){
+        for(let i=x+side+2;i<x+width-1;i+=wind+1)
+          r(i,j,wind-1,mode===1?3:2,rnd()>.8?light:shade)
+        r(x+1,j,side-2,1,front)
+     }
+     if(mode===2)for(let i=x+side+3;i<x+width;i+=4)r(i,t+2,1,height-2,"#ffffff39")
+   }
+   for(let i=0;i<2;i++)for(let x=-8;x<w;x+=7+n(8)){
+     let width=7+n(10),height=(i===0?11+n(33):6+n(23))
+     if(rnd()>.89)height+=25
+     tower(x,horizon-4,width,height,i===0?k:sh,i===0?lit:m,n(4))
+   }
+   // A slender observation tower and the bridge sit on opposite banks.
+   const u=Math.floor(.078*w)
+   for(let x of [u,u+8])line(x,horizon-5,u+4,horizon-70,sh,2)
+   r(u+4,horizon-93,1,33,sh);r(u+3,horizon-77,3,16,lit)
+   for(let j=0;j<3;j++){r(u-4-j*2,horizon-69+4*j,17+j*4,4,sh);r(u+1,horizon-69+4*j,12+j*2,2,lit)}
+   r(0,horizon-6,w,6,k)
+   for(let j=0;j<w;j+=3)oval(j,horizon-6-n(3),3,2,sh)
+   r(0,horizon,w,h-horizon,grad(horizon,h*.38,[lit,water,f]))
+   for(let j=0;j<w*1.25;j++){
+     const x=n(w),y=horizon+n(.4*h)
+     r(x,y,2+n(15),1,Math.abs(x-X)<15+n(18)?"#fff7bf98":(j%3?"#fffbd043":"#30609012"))
+   }
+   for(let x of [w*.88,w*.97]){
+      const y=horizon+19
+      for(let i=2;i<34;i+=6){line(x,y-36+i*.6,x+i,y,lit);line(x,y-36+i*.6,x-i,y,lit)}
+      r(x-2,y-40,4,53,f);r(x,y-40,1,53,lit)
+   }
+   r(w*.8,horizon+19,w*.2,3,f);r(w*.8,horizon+18,w*.2,1,light)
+   for(let x=0;x<w;x+=9+n(11)){
+      const y=h*.99+n(28)
+      tower(x,y,13+n(18),Math.round(25+38*Math.sin(x*.025)**2+n(36)),f,sh,n(4))
+   }
+   for(let x=-12;x<w;x+=4){
+      const y=Math.round(h*.92-15*Math.sin(x*.041)-n(10))
+      oval(x,y+15,16,18,tr)
+      for(let j=0;j<7;j++)oval(x+n(10)-7,y+n(13),n(6)+3,4,j%3?leaf:k)
+   }
+   r(0,h*.71,w,h*.3,grad(h*.71,h*.3,["#19456300","#112d4e88"]))
+   r(0,0,w,h,night?"#42255626":"#caece320")
+   return c
+ }
+ function outside(c,sky,t,theme){
+   use(c);g.drawImage(sky,0,0);const w=c.width,h=c.height
+   for(let i=0;i<4;i++){
+     const x=(w*1.25+i*59+Math.floor(t/12))%(w+80)-45,y=h*.53+9+i*7
+     r(x-4,y,22,1,"#ffffff9c");r(x,y-1,14,1,ink);r(x+2,y-3,10,2,cream);r(x+5,y-4,5,1,"#f09a59")
+   }
+   for(let i=0;i<6;i++){
+     let x=Math.round(((i<3?.22:.92)*w+i*11-t/9+w)%w),y=Math.round(h*.248+Math.sin(t/22+i)*3+i%3*4),z=t%9>3?1:-1
+     for(let j of [-1,1])line(x,y,x+j*3,y-z*2,"#31546b")
+   }
+   for(let i=0;i<49;i++){
+     const x=Math.floor((i*184.63)%w),y=h*(.555+(i*53%31)/115)
+     if((i+Math.floor(t/3))%6<2){r(x-1,y,3,1,"#ffffe6");r(x,y-1,1,3,"#ffffe6")}
+   }
+ }
+ return {el,use,r,line,poly,oval,grad,ink,pine,cream,white,sun,letters,logo,skyline,outside,get ctx(){return g},rnd,n,randomize(s){seed=s}}
+})()
+
+</script>
+<script>
+/* The three founders. The portrait and the office sprite share the same face. */
+const People=(()=>{
+ const {el,use,r,line:L,poly:P,oval:O,ink:I,cream:C,white:W,sun:Y,pine}=Art
+ const pals=[
+   ['#2a91bc','#20588b','#84dfff','#194569','#32293b','#494056'],
+   ['#f89536','#bc4938','#ffe273','#823445','#732d37','#a84637'],
+   ['#8276c6','#4a4e96','#cdbafb','#363156','#253042','#43546a']
+ ]
+ const skin='#ffd5a2',shade='#e99877',pink='#ed876d'
+ function face(i,x,y,dir,blink,talk){
+   const g=Art.ctx;g.save();g.translate(x,y);g.scale(dir,1)
+   const [a,b,c,d,h,j]=pals[i]
+   if(i===1) {
+     O(-12,-11,8,8,I);O(-12,-11,7,7,h);O(-11,-13,6,4,j);r(-14,-17,5,1,'#ee8c50')
+     L(-16,-9,-10,-13,Y,3)
+   }
+   O(0,-1,15,15,I);O(0,-1,14,14,h)
+   if(i===1){r(-15,-1,6,11,I);r(-14,-1,4,10,h);r(-13,-3,2,10,j)}
+   O(2,3,12,11,I);O(2,3,11,10,shade);O(3,4,10,8,skin)
+   r(-5,5,16,5,skin);r(5,6,2,1,shade)
+   O(-10,5,3,4,I);O(-10,5,2,3,skin);r(-11,5,2,2,shade)
+   for(let ax of [-2,9]){
+     r(ax-2,7,4,2,pink)
+     if(!blink){
+       r(ax-2,2,4,4,W);r(ax-1,1,3,5,I);r(ax-2,1,4,1,I);r(ax,5,1,1,'#995048');r(ax-1,2,1,1,W)
+     }else r(ax-2,4,4,1,I)
+     L(ax-2,-2,ax+1,-2+(i===0&&ax===9?1:0),h)
+   }
+   if(talk){r(2,9,5,2,'#823644');r(3,10,3,1,'#ff9075')}
+   else {r(2,9,4,1,'#863a40');r(6,8,1,1,'#863a40')}
+   if(i===2){
+     for(let x of [-3,9]){
+       r(x-4,0,9,1,I);r(x-4,7,9,1,I)
+       for(let j of [-5,4])r(x+j,1,1,6,I)
+       r(x-3,1,1,2,W);r(x-2,1,1,1,W)
+     }
+     r(1,2,4,1,I);L(-11,1,-8,2,I)
+   }
+   if(i===0){
+     P([-14,-5,11,-9,12,-4,9,-6,5,-2,5,-5,-1,-1,0,-4,-5,1,-7,-1,-8,6,-13,0],h)
+     O(-1,-8,15,10,I);O(-1,-8,14,9,b);O(0,-10,12,6,a)
+     r(-9,-16,9,1,c);r(-12,-14,5,2,c);r(-2,-19,4,2,I)
+     P([2,-16,8,-15,12,-12,13,-7,1,-6],c)
+     r(5,-13,3,3,W);r(4,-11,5,2,W);r(6,-11,1,2,a)
+     P([-14,-6,8,-9,17,-8,21,-6,20,-3,13,-3,8,-4,-11,0,-14,0],I)
+     P([-13,-6,6,-8,16,-7,20,-5,10,-5,-11,-1],a)
+     L(-10,-6,6,-8,c);r(11,-7,6,1,c);r(-11,-4,4,2,b)
+     r(-12,1,4,2,h)
+   } else if(i===1) {
+     P([-14,-3,-12,-10,-5,-14,7,-13,13,-7,14,1,11,-1,5,-5,0,-2,-5,0,-8,6,-11,1],h)
+     P([-14,-4,-10,-12,-4,-14,5,-13,10,-11,13,-6,9,-7,5,-10,-1,-7,-5,-3,-10,0,-9,-4],j)
+     r(-9,-11,4,2,'#e5734c');r(-5,-12,4,1,'#f0874d');r(6,-10,2,1,'#f0874d')
+     L(-10,-3,-7,-6,Y,2);L(-8,-2,-5,-5,C);r(-11,8,2,3,Y)
+   }else{
+     P([-15,0,-17,-5,-14,-6,-16,-9,-10,-9,-11,-15,-5,-14,-2,-18,2,-15,10,-16,10,-13,15,-13,14,-9,17,-5,12,0,10,-5,6,-3,7,-6,1,-3,1,-7,-4,-3,-6,-5,-8,3,-11,0],I)
+     P([-14,-5,-11,-7,-13,-8,-8,-9,-9,-13,-4,-12,-1,-16,2,-13,8,-14,7,-11,13,-12,12,-8,14,-6,11,-4,10,-8,7,-5,7,-9,0,-6,2,-9,-5,-5,-6,-7,-10,-1],h)
+     P([-12,-6,-7,-10,-8,-12,-4,-11,0,-14,2,-11,7,-13,4,-9,-1,-10,-5,-7,-6,-9],j)
+     r(-6,-11,3,1,'#73859b');r(-11,-7,2,1,'#73859b')
+   }
+   g.restore()
+ }
+ function portrait(c,i,talk=false,transparent=false){
+   c.width=transparent?52:64;c.height=transparent?52:64;const g=use(c),[a,b,hi,d]=pals[i]
+   if(!transparent){r(0,0,64,64,Art.grad(0,64,[b,a,hi]))
+   for(let y=0;y<64;y+=4)for(let x=0;x<64;x+=4)r(x+(y%8?2:0),y,2,2,'#fff9c629')
+   P([0,61,61,0,64,0,64,9,9,64,0,64],'#ffffff22')
+   }
+   g.translate(transparent?25:31,0);if(!transparent)g.scale(1.25,1.25)
+   P([-20,52,-18,41,-8,35,-8,31,7,31,9,36,17,40,20,53],I)
+   P([-18,52,-16,42,-7,36,7,36,16,41,18,53],b)
+   P([-17,52,-15,42,-8,38,5,39,12,40,15,53],a)
+   P([-7,36,7,35,6,40,1,49],C)
+   P([-5,34,5,34,4,39,1,41,-4,39],shade)
+   if(i===2){
+     P([-8,34,-4,40,1,43,-4,46,-11,38],W);P([6,34,10,39,6,46,2,43],W);r(0,43,4,7,d)
+   }else{
+     P([-10,32,-16,36,-11,42,0,47,-5,39],d);P([-11,33,-15,36,-9,40,-1,44,-5,38],hi)
+     P([8,33,13,37,6,41,2,46],b)
+     r(-5,44,1,6,C);r(8,43,1,7,C)
+   }
+   L(-15,42,-18,48,hi,2);L(-12,47,-10,52,b,2)
+   face(i,0,22,1,false,talk)
+ }
+ function sprite(i,x,y,dir,t,active=false){
+   const g=Art.ctx
+   const [a,b,c,d]=pals[i],blink=(t+i*13)%43<2,up=(t+9*i)%24>=13?1:0
+   g.save();g.translate(x,y);g.scale(dir,1)
+   O(0,0,14,4,'#3b1e3640');O(0,0,9,2,'#3618374a')
+   for(let side of [-1,1]){
+     const x=side*5
+     r(x-3,-12,7,12,I);r(x-2,-12,4,8,'#375272')
+     r(x-3,-4,9,5,I);r(x-2,-3,7,3,C);r(x-2,-3,4,2,b)
+   }
+   g.translate(0,-up)
+   O(0,-16,10,10,I);r(-9,-18,19,10,I);r(-8,-18,17,8,b);r(-7,-21,14,9,a)
+   P([-4,-22,6,-22,1,-14],C);r(1,-16,1,5,b)
+   const hand=active?2:(t%20>14?1:0)
+   r(7,-20-hand,6,9,I);r(8,-20-hand,4,7,a);O(12,-15-hand*2,3,3,I);O(12,-15-hand*2,2,2,skin)
+   r(-11,-20,7,10,I);r(-10,-20,5,9,b);r(-10,-19,5,5,a);r(-10,-19,2,4,c)
+   O(-7,-11,3,3,I);O(-7,-11,2,2,skin)
+   if(i===1){r(-6,-14,1,3,C);r(5,-14,1,3,C)}
+   if(i===2){P([-3,-21,2,-15,6,-21],d);r(2,-15,2,3,d)}
+   face(i,0,-32,1,blink,active&&t%21>15)
+   g.restore()
+ }
+ function staff(x,y,i,t){
+   const g=Art.ctx;g.save();g.translate(x,y)
+   const hair=['#673843','#29314c','#9c4b2d','#49325c'][i%4],shirt=['#448ea4','#aa664d','#f1c260','#aca7e1','#5fc4a5'][i%5]
+   O(0,0,10,3,'#35152e42');r(-6,-8,12,9,I);r(-5,-2,4,2,C);r(2,-2,4,2,C)
+   O(0,-11,8,8,I);O(0,-11,7,7,shirt);r(-6,-9,13,3,shirt)
+   if((i+t)%25>14)r(6,-12,3,4,skin)
+   O(0,-22,10,10,I);O(0,-22,9,9,hair);O(1,-19,7,6,skin);r(-5,-25,12,3,hair);r(-6,-22,3,3,hair)
+   r(-2,-20,2,3,I);r(4,-20,2,3,I);r(0,-15,2,1,'#a54e48')
+   if(i%2){O(-5,-30,4,4,hair);r(-2,-30,3,2,Y)}
+   else {r(-5,-28,7,1,'#ffffff60');r(-7,-27,4,1,'#ffffff50')}
+   g.restore()
+ }
+ return {portrait,sprite,staff}
+})()
+
+</script>
+<script>
+
+/* Values, policies and companies below are fictional. Legal context is separated in the debrief. */
+const Files=(()=>{
+ const refs=[
+  ['公司法','https://www.samr.gov.cn/xyjgs/flfg/art/2024/art_d4e84936a8a744f8928ac7aec7594345.html'],
+  ['计算机软件保护条例','https://ipc.court.gov.cn/zh-cn/news/view-6245.html'],
+  ['劳动合同法','https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html']
+ ]
+ const people=[['陈屿','技术合伙人'],['林禾','运营合伙人'],['周朗','商务合伙人']]
+ const doc=(tab,title,author,rows)=>({tab,title,author,rows})
+ const money=x=>'¥'+x.toLocaleString('zh-CN')
+ const intro='你负责创业园的扶持款审核。三个刚毕业的同学开了「留个座」，给小剧场做退票候补。园区分五次审他们的申请，每次只决定眼前这笔钱。'
+ function make(v=0){
+ const stake=v?'18.75%':'20%', inv=v?'25%':'20%'
+ return [
+ {
+  title:'开业启动金',month:1,n:3,face:2,cash:6000,quote:'我们仨刚毕业，给小剧场做退票候补。明天就开票，能先把这笔钱拨了吗？',
+  rule:'你负责审核创业公司的扶持款。实缴至少 3 万元，申请表上的实缴额还得和到账证明一致。',
+  docs:[
+   doc('申请表','开业扶持申请','周朗 · 经办人',[['申请企业','留个座科技'],['申报实缴',v?'¥30,000':'¥300,000'],['拟购设备','3 台验票机']]),
+   doc('公司章程','股东出资约定','三位股东 · 已签字',[['注册资本','¥300,000'],['股东人数','3 人'],['缴清期限','成立后第 4 年末']]),
+   doc('到账证明','出资到账证明','开户行 · 汇总核验',[['收款企业','留个座科技'],['资金性质','全体股东出资'],['累计实收','¥30,000']])
+  ],pair:['01','22'],status:v?'clean':'fix',patch:v?null:['01','¥30,000'],hint:'点申请表的“申报实缴”，再去到账证明找实际收到的钱。',compare:v?'两处都是 3 万。章程里的 30 万是承诺缴纳的总额。':'申报 30 万，实际到账 3 万。还差的 27 万写在章程里。',
+  phone:'周朗',reply:v?'我怕填错，特意拿银行汇总核了一遍。剩下的 27 万还没到约定期限。':'我把营业执照上的数抄过来了！我们一人只打了一万。等我一下，我重新签一页。',changed:'周朗重新签了申请表，把申报实缴改为 3 万元。',
+  law:'新设普通有限公司的注册资本是全体股东认缴额。通常按章程自成立起五年内缴足。本案约定四年，当前没缴足不等于已经逾期。',source:[0,'46、47、49'],ask:'假如园区只要求注册资本达到 30 万元，还需要用银行证明回答这道题吗？',
+  good:'验票机赶在开场前送到。第一位候补观众进场时，票上写着 17 号。',bad:'复核查出申报多写了一个零。园区追回款项，周朗只好连夜退掉两台机器。',miss:'他们改用纸票。林禾站在门口，用嗓子喊了一整晚的候补号。',
+  follow:['那三台验票机帮了大忙。','上次的款被追回，我们退了两台机器。','上回没拿到钱，我们用纸票撑了一晚。']
+ },
+ {
+  title:'产品上线金',month:3,n:3,face:0,cash:12000,quote:'现在剧场肯付钱了。自动补位是董瑶写的，著作权也归她，我们能上线吗？',
+  rule:'公司必须有权按申请用途使用软件。拿到相应用途的许可就行，不要求公司自己拥有著作权。',
+  docs:[
+   doc('上线申请','剧场上线申请','陈屿 · 技术负责人',[['产品版本','自动补位 1.0'],['上线主体','留个座科技'],['使用方式','向剧场收费运营']]),
+   doc('许可书','软件许可书','董瑶 · 权利人签署',[['被许可人','留个座科技'],['许可用途',v?'仅限校内免费演示':'允许向剧场收费运营'],['适用版本','自动补位 1.0']]),
+   doc('开发单','委托开发结算单','董瑶与周朗 · 已签字',[['开发者','董瑶'],['著作权人','董瑶'],['源代码','已交付']])
+  ],pair:['02','11'],status:v?'block':'clean',hint:'谁拥有代码，和谁能拿它收费，是两件事。对照使用方式与许可用途。',compare:v?'申请要收费，许可只准免费演示。交源码没有改变许可范围。':'申请做收费运营，许可书明确允许这家公司向剧场收费。',
+  phone:'董瑶',reply:v?'只签过校内演示。商用价格没谈拢，这一期截止前我不会签。':'对，著作权是我的，合同里也明确允许留个座拿这个版本向剧场收费。',
+  law:'委托开发的软件先依书面约定判断权属。许可合同要看授权给谁、版本和用途，未明确许可的权利不能当然行使。这里其他必要权限均已核验。',source:[1,'11、18'],ask:'假如许可给的是陈屿个人，成立后的公司还能照用吗？',
+  good:'开票后 17 号退了票。两秒钟，系统就叫到了下一位。',bad:'董瑶提出异议。园区追回上线金，收费功能被紧急停用。',miss:'他们先停用自动补位，靠人工排队接完这批订单。',
+  follow:['自动补位上线后，订单翻了几番。','上线金被追回后，大家轮流值夜班。','自动补位没上线，人手越来越紧。']
+ },
+ {
+  title:'首聘补贴',month:6,n:8,face:1,cash:8000,quote:'小夏第一天就来了，合同是后来补的。她的第一个月到底从哪天算？',
+  rule:'园区只补贴在实际用工后 30 天内签了书面劳动合同的岗位。按相隔天数算，超过期限不能补救。',
+  docs:[
+   doc('入职表','新员工登记表','林禾 · 人事经办',[['员工','夏青'],['手续办结','06 月 10 日'],['用工方式','全日制劳动关系']]),
+   doc('排班表','首日出勤记录','值班主管 · 已复核',[['员工','夏青'],['首次实际工作',v?'06 月 01 日':'05 月 06 日'],['工作内容','现场签到 · 计薪']]),
+   doc('劳动合同','书面劳动合同','夏青与公司 · 双签',[['岗位','现场运营'],['首次签约','06 月 20 日'],['劳动者','夏青']])
+  ],pair:['11','21'],status:v?'clean':'block',hint:'入职手续可以晚办。找她真正开始干活的那天，再找第一次签合同的那天。',compare:v?'6 月 1 日开始工作，6 月 20 日签约，间隔 19 天。':'5 月 6 日开始工作，6 月 20 日才签约，间隔 45 天。',
+  phone:'夏青',reply:v?'六月一号开始拿工资，那天是我第一次进场。二十号签完，我拿走了自己那份。':'五月六号我就按排班干活领工资了，六月才补的手续。别让人把合同日期改回五月。',
+  law:'全日制劳动关系从实际用工之日建立。未同时签订书面劳动合同，应自用工之日起一个月内订立。法律上的“一个月”和这项虚构补贴的“30 天”要分别算。',source:[2,'7、10、82'],ask:'如果只有一张试听培训的照片，够不够确定实际用工日？',
+  good:'首聘补贴到账。林禾把所有新人的签约日期逐一记进日历。',bad:'出勤记录推翻了申报依据。补贴被追回，人事开始逐份查合同。',miss:'公司自己负担这笔成本。夏青的工资照发，园区没有拨这笔补贴。',
+  follow:['林禾带来了上次整理的员工册。','补贴追回的事，投资人也问了。','上笔补贴没拿到，工资还是照发了。']
+ },
+ {
+  title:'融资配套金',month:12,n:15,face:2,cash:30000,quote:'投资人签了。陈屿说自己原来占四分之一，投完以后还能过线吗？',
+  rule:'技术创始人投后至少持有 20%（含）。只做一次增资，老股同比例稀释，没有转股。选两项可自动试算。',
+  docs:[
+   doc('投前名册','增资前股东名册','留个座科技 · 存档',[['技术创始人','陈屿'],['陈屿投前持股','25%'],['另两人合计','75%']]),
+   doc('银行回单','投资到账回单','开户行 · 已核验',[['投资方','山岚投资'],['本次到账','¥1,200,000'],['交易类型','增资']]),
+   doc('增资协议','增资交割确认书','全体股东 · 已签字',[['交割状态','手续已完成'],['投资方投后占比',inv],['老股处理','按原比例稀释']])
+  ],pair:['01','21'],status:v?'block':'clean',hint:'把陈屿投前的比例，和投资人投后拿走的比例一起放在核对栏。',compare:'陈屿投后占 25% × (1 − '+inv+') = '+stake+'。门槛是 20%，含等号。',
+  phone:'周朗',reply:'原来每四份里有一份是陈屿的。投资人进来，原股东总共还剩'+(v?' 75%':' 80%')+'，他占里面的四分之一。交割比例不能临时改。',
+  law:'同比例稀释来自本案增资安排。现实里要看决议、章程、优先认缴和实际交易结构。20% 是园区条件，不能直接推断公司控制权。',source:[0,'65、66、227'],ask:'如果投资人买的是林禾个人的老股，陈屿的比例还会变化吗？',
+  good:'配套金到账。团队在第二所学校设了驻场点。',bad:'园区复算后追回了配套金。第二个驻场点开到一半就停了。',miss:'投资款依旧有效。团队决定先在一个校区把服务做好。',
+  follow:['第二个驻场点已经坐满人了。','第二个驻场点停了，大家在总部挤一挤。','我们一直在原来的校区接单。']
+ },
+ {
+  title:'毕业出园金',month:20,n:30,face:1,cash:20000,quote:'陈屿把门卡交回来了。他说以后不来上班了。我把他从这张表上划掉了。',
+  rule:'出园申请必须按最新股东名册填报陈屿的持股比例。是否还在公司上班，不影响这笔钱的申请资格。',
+  docs:[
+   doc('出园申请','创始人持股申报','林禾 · 经办人',[['创始人','陈屿'],['目前在职','否'],['申报持股','0%']]),
+   doc('交接单','工作交接单','陈屿 · 亲笔签字',[['交还物品','门卡、电脑'],['交接事项','退出日常经营'],['账号权限','已关闭']]),
+   doc('最新名册','现行股东名册','公司 · 今日已核验',[['陈屿持股',stake],['山岚投资',inv],['上次变动','第 12 月 · 增资']])
+  ],pair:['02','20'],status:'fix',patch:['02',stake],hint:'门卡说明他是否上班。把申请表的申报持股和最新名册上的陈屿持股并排看。',compare:'申请里是 0%，公司名册上还是 '+stake+'。交接单只写了退出日常经营。',
+  phone:'陈屿',reply:'我去录音棚上班了，没卖股份，也没签退出股权的文件。让林禾按名册重填吧。对了，17 号那张票，我还留着。',changed:'林禾按名册把持股改为 '+stake+'，在职状态仍然是“否”。',
+  law:'离岗本身不会自动转让股权。公司股东名册是重要依据。现实中还要查转让协议、变更、章程及争议。本案经核实未发生转让，园区只核对名册申报。',source:[0,'56、86、87'],ask:'如果已有转让协议但公司还没更新名册，谁能向公司主张股东权利？',
+  good:'出园款付了新办公室的押金。搬家那天，陈屿回来给他们接好了第一只音箱。',bad:'出园材料被退查，拨款被追回。林禾第一次知道，离职的人还可以是股东。',miss:'大家用公司的积蓄交了押金。门卡收回了，股东名册没有变。'
+ }
+ ]}
+ function value(c,key,fixed){return fixed&&c.patch?.[0]===key?c.patch[1]:c.docs[+key[0]].rows[+key[1]][1]}
+ function judge(c,r){
+  const ok=c.status==='clean'||(c.status==='fix'&&r.fixed)
+  const grant=r.act==='pass'
+  const outcome=grant?(ok?'good':'bad'):'miss'
+  const grade=grant?(ok?'合规拨付':'误批追回'):(ok?'错退':'按规退回')
+  return {outcome,grade,correct:grant===ok,net:grant&&ok?c.cash:0,recalled:grant&&!ok?c.cash:0,missed:!grant&&c.status!=='block'?c.cash:0}
+ }
+ function totals(list,rows){
+  const t={net:0,recalled:0,missed:0,correct:0,proof:0,used:0}
+  rows.forEach((r,i)=>{const j=judge(list[i],r);for(const k of ['net','recalled','missed','correct'])t[k]+=Number(j[k]);t.proof+=+r.proof;t.used+=+r.called})
+  return t
+ }
+ return {make,value,judge,totals,refs,people,money,intro}
+})()
+
+</script>
+<script>
+
+const WindowArt=(()=>{
+ const {el,r,line:L,poly:P,oval:O,letters:T,use,ink:I,white:W,sun:Y,cream:C}=Art
+ const screen=document.getElementById('city'),still=matchMedia('(prefers-reduced-motion: reduce)')
+ let back,face,talk,last=0,step=0,chapter=0
+ const box=(x,y,w,h,c,d=I)=>{r(x,y,w,h,d);r(x+1,y+1,w-2,h-2,c)}
+ function plant(x,y){
+  for(let j=0;j<10;j++){
+   let dx=(j%2?-1:1)*(6+j*11%16),dy=10+j*17%29
+   L(x,y-3,x+dx,y-dy,'#235449',2)
+   O(x+dx,y-dy,5+j%5,5+j%4,'#144947')
+   O(x+dx,y-dy-1,4+j%5,4+j%4,j%3?'#4a9e62':'#78bd57')
+   L(x+dx,y-dy,x+dx+4,y-dy-4,'#aff574')
+  }
+  box(x-11,y-6,24,19,'#b05a42');box(x-13,y-8,28,6,'#ffab58');r(x-8,y-1,15,10,'#e37c49');r(x-8,y,3,8,'#ffac60')
+ }
+ function build(c,i){
+  chapter=i;step=0
+  const sky=Art.skyline(362,228,[0,3,2,1,4][i])
+  back=el(336,153);const g=use(back);g.drawImage(sky,-19,-9)
+  // The counter gets busier as the company grows.
+  for(let x of [22,98,226,314]){r(x,0,6,123,I);r(x+1,0,2,121,'#528888');r(x+5,0,1,121,'#d8e4bc')}
+  r(0,111,336,7,I);r(0,112,336,2,'#a7c9aa')
+  for(let j=0;j<3;j++){r(0,j*6,336,5,I);r(0,j*6,336,2,'#4a696d');r(0,j*6+3,336,2,'#2b535e')}
+  for(let x of [47,244])P([x+35,17,x+47,17,x-7,111,x-19,111],'#fffbed40')
+  r(0,0,24,122,'#1c3840');r(316,0,20,122,'#2a474b')
+  for(let x of [0,318])for(let y=4;y<120;y+=9)r(x,y,18,2,'#50625c')
+  // Pendant lamp and queue number plate
+  L(70,0,70,33,I,2);box(65,30,12,10,'#e88540')
+  P([63,34,78,34,91,48,91,52,50,52,50,48],I)
+  P([64,35,77,35,87,48,54,48],'#35877a');r(55,47,32,2,'#a1cb7c')
+  r(56,50,30,2,C);O(71,52,6,3,Y);O(71,52,3,2,W)
+  P([56,52,86,52,124,121,9,121],'#ffdc631f')
+  L(255,0,255,27,I,2);L(298,0,298,27,I,2)
+  box(245,24,64,36,'#905134');box(247,25,60,32,'#17373b');r(249,27,56,1,'#668778')
+  T('NO.',250,40,'#91b4a1');T('17',273,31,'#ffce55',3)
+  for(let x=253;x<272;x+=4)r(x,32,2,3,x===253?'#b4ec5f':'#516862')
+  box(3,60,29,48,'#8b5a40');box(6,63,23,42,C);r(8,65,19,8,'#ed7a4d');T('13',12,79,I)
+  for(let x=9;x<27;x+=5)for(let y=90;y<103;y+=4)r(x,y,3,2,'#9f9a85')
+  for(let j=0;j<6+i;j++){let x=292+j*5,h=18+j*17%27;box(x,122-h,8,h,['#cc654b','#f1c76d','#60a6a4'][j%3]);r(x+2,126-h,4,7,C);r(x+2,120-h,4,2,W)}
+  plant(266,111)
+  for(let j=0;j<=i;j++){let x=110+j*7;box(x,86-j%2*4,6,10,['#f4714f','#ffe367'][j%2]);r(x+2,88-j%2*4,2,2,W)}
+  face=el(64,64);talk=el(64,64);People.portrait(face,c.face,false,true);People.portrait(talk,c.face,true,true)
+  frame()
+ }
+ function frame(){
+  const g=use(screen),t=still.matches?48:step,slide=Math.max(0,1-t/6)
+  g.drawImage(back,0,0)
+  if(chapter===2)for(let i=0;i<28;i++){const x=30+(i*37-t%20+281)%281,y=20+(i*29+t*6)%88;L(x,y,x-2,y+5,'#daf4ff85')}
+  if(chapter===4)for(let k=0;k<11;k++)r(30+(t*2+67*k)%274,25+(k*11)%60,2,1,'#ffe779')
+  const px=112-Math.round(96*slide*slide),py=15+(t%26<13?1:0)+Math.round(slide*8)
+  g.drawImage((t<36||t%112<17)&&t%6<3?talk:face,px,py,112,112)
+  // Outstretched arm on the folder
+  const z=px+72
+  P([z,112,z+16,98,z+29,104,z+41,124,z,124],I)
+  P([z+3,112,z+16,101,z+27,106,z+36,123,z+9,123],['#2989ba','#fd953a','#8073c6'][[2,0,1,2,1][chapter]])
+  r(0,121,336,32,I);r(0,123,336,29,'#a65e42');r(0,123,336,17,'#efae6a');r(0,124,336,2,'#ffdb87')
+  for(let i=0;i<28;i++)r(i*73%330,128+(i*7)%12,9+i%6,1,'#b8744d66')
+  r(0,141,336,2,'#814036');r(0,144,336,2,'#df864e')
+  for(let x of [46,266]){r(x,121,3,19,'#815239');r(x+3,122,1,18,'#ffe392')}
+  let off=Math.max(0,12-t)
+  let x=138+off*2,y=123+off
+  box(x,y,71,13,'#cb8242');box(x+1,y-2,70,13,'#ffca59');r(x+4,y,58,8,W)
+  r(x+8,y+2,32,1,'#88a69f');r(x+8,y+4,19,1,'#88a69f');box(x+50,y+1,7,6,'#ef7851')
+  if(!slide){O(z+28,120,7,5,I);O(z+28,120,6,4,'#ffce97');for(let j=0;j<3;j++)r(z+25+j*3,121,1,3,'#db8066')}
+  // Brass service bell, courier trays, and a steaming enamel cup.
+  box(243,130,36,6,'#713e3a');O(260,127,14,9,I);O(260,127,12,8,'#e48136');O(257,126,8,6,'#ffc956');r(254,122,5,2,W);r(258,115,4,5,I);box(256,113,8,4,Y);r(244,130,33,2,I)
+  for(let j=0;j<4+chapter;j++){const a=3+j%3*3,b=131-5*j;box(a,b,49,7,['#399786','#f08e49','#db6a56'][j%3]);r(a+6,b+1,42,3,C)}
+  for(let i=0;i<3;i++)L(61+i*6,95+(i%2)*5,66+i*4,122,[I,'#f8864b',I][i],3)
+  box(57,110,22,22,'#226660');r(60,113,14,16,'#4aa496');r(62,114,2,14,'#8bc892')
+  O(113,121,8,7,I);O(113,121,6,5,C);O(113,121,4,3,'#efae6a')
+  box(90,111,22,21,C);r(93,113,16,3,'#8e5337');r(91,119,20,6,'#ec7744');r(92,127,18,3,'#dec393')
+  for(let j=0;j<14;j++)r(98+2*Math.sin((j+t)*.43),108-j,2,1,'#fffce4ae')
+  if(t%24<16)r(251,32,3,3,'#c2fe65')
+ }
+ function loop(now){if(back&&!document.hidden&&!still.matches&&now-last>82){step++;frame();last=now}requestAnimationFrame(loop)}
+ requestAnimationFrame(loop)
+ return {build}
+})()
+
+</script>
+<script>
+;(()=>{
+
+const $=id=>document.getElementById(id),{make,refs,people,money,value,judge,totals}=Files
+const key='delta-inc:desk:v1',less=matchMedia('(prefers-reduced-motion: reduce)'),wide=matchMedia('(min-width:940px)')
+let st,files,c,i,mode='',lock=false,audioCtx,timer,saved=true,help=false
+const fresh=()=>({tab:0,alt:1,pins:[],called:false,fixed:false,proof:false})
+const blank=v=>({v,rows:[],phase:'play',sound:false,...fresh()})
+const ico=(d,w=20)=>`<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="${d}"/></svg>`
+const icons={
+ seal:ico('M4 20h16M3 16v-3l6-2V9a4 4 0 1 1 6 0v2l6 2v3z'),
+ phone:ico('M6 3H3v3q1 13 15 15h3v-6l-5-1-2 2q-4-2-6-6l2-2-1-5z',18),
+ on:ico('M4 9h4l5-5v16l-5-5H4zM17 8q4 4 0 8m3-11q6 7 0 14'),
+ off:ico('M3 9h4l5-5v16l-5-5H3zM16 10l5 5m0-5-5 5'),
+ pin:ico('M8 3h8l-1 2v5l3 3v2H6v-2l3-3V5zM12 15v7',16),
+ file:ico('M5 2h10l4 4v16H5zM14 3v5h5M8 12h8m-8 4h6',16)}
+const btn=(act,text,cls='primary')=>`<button data-act="${act}" class="${cls}">${text}</button>`
+const menu=(...xs)=>`<div class="choices">${xs.join('')}</div>`
+const note=s=>`<p class="note">${s}</p>`,msg=s=>`<div class="callout">${s}</div>`
+const sum=()=>totals(files,st.rows),left=()=>3-sum().used-(st.phase==='play'&&st.called?1:0)
+function save(){try{localStorage.setItem(key,JSON.stringify(st))}catch{saved=false}}
+function toast(s){clearTimeout(timer);$('toast').hidden=false;$('toast').textContent=s;timer=setTimeout(()=>$('toast').hidden=true,2050)}
+function tone(kind){
+ if(!st.sound)return
+ try{
+  const a=audioCtx??=new(window.AudioContext||window.webkitAudioContext)();a.resume()
+  const notes=kind==='ring'?[497,658,497]:kind==='ready'?[494,659,830]:kind==='stamp'?[119,64]:[390]
+  notes.forEach((f,j)=>{const o=a.createOscillator(),amp=a.createGain(),start=a.currentTime+j*(kind==='stamp'?.033:.073)
+   o.type=kind==='stamp'?'triangle':'square';o.frequency.value=f;o.connect(amp);amp.connect(a.destination)
+   amp.gain.setValueAtTime(kind==='stamp'?.29:.024,start);amp.gain.exponentialRampToValueAtTime(.0001,start+.134);o.start(start);o.stop(start+.15)})
+ }catch{}
+}
+function open(tag,title,html,type=''){
+ clearTimeout(timer);$('toast').hidden=true
+ mode=type;$('pop').querySelector('[data-act=close]').hidden=['receipt','end'].includes(type);$('tag').textContent=tag;$('body').innerHTML=`<h2 id="topic">${title}</h2>`+html
+ if(!$('pop').open)$('pop').showModal()
+ $('pop').scrollTop=0;$('pop').querySelector('button:not([hidden])').focus({preventScroll:true})
+}
+function close(){mode='';if($('pop').open)$('pop').close()}
+function resume(){
+ close()
+ if(st.phase==='receipt')receipt(st.rows.length-1)
+ else if(st.phase==='end')ending()
+}
+const pinned=k=>st.pins.includes(k),matched=()=>st.pins.length===2&&c.pair.every(pinned)
+const field=k=>c.docs[+k[0]].rows[+k[1]][0],line=k=>field(k)+'　'+value(c,k,st.fixed)
+function hud(){
+ $('visit').textContent=`来访 0${i+1} / 05`
+ $('ticks').innerHTML=files.map((x,j)=>`<i class="${j<st.rows.length?'done':j===i?'now':''}"></i>`).join('')
+ $('sent').textContent=money(sum().net);$('phones').textContent=left()+' / 3'
+ $('audio').innerHTML=st.sound?icons.on:icons.off
+ $('audio').setAttribute('aria-label',st.sound?'关闭音效':'开启音效')
+ $('audio').setAttribute('aria-pressed',!!st.sound)
+}
+function scene(arrive=false){
+ files=make(st.v);i=st.phase==='play'?st.rows.length:st.rows.length-1;c=files[i]
+ const t=people[c.face],prev=files[i-1]
+ const callback=prev?prev.follow[{good:0,bad:1,miss:2}[judge(prev,st.rows[i-1]).outcome]]:''
+ $('when').textContent=`第 ${c.month} 月 · ${c.n} 人团队`
+ $('badge').textContent='留个座科技　›'
+ $('who').innerHTML=`<strong>${t[0]}</strong><small>${t[1]}</small><span>申请人</span>`
+ $('words').textContent=callback+c.quote;$('words').scrollTop=0
+ $('subject').textContent=c.title;$('amount').textContent=money(c.cash)
+ $('condition').textContent=c.rule
+ WindowArt.build(c,i)
+ if(arrive&&!less.matches){
+  const w=$('walkin')
+  w.innerHTML=`<b>0${i+1}</b><span>第 ${c.month} 月　/　${c.n} 人<br><strong>${c.title}</strong></span>`
+  w.classList.remove('run');void w.offsetWidth;w.classList.add('run')
+ }
+ help=false;draw();window.scrollTo(0,0)
+}
+function page(n){
+ const d=c.docs[n],fix=st.fixed&&n===+c.patch?.[0]?.[0]
+ return `<section class="page p${n}" aria-label="${d.tab}">
+ <div class="doctype"><span>${n?'佐证文件':'申报材料'}　${'ABC'[n]}</span><code>17-0${i+1}${'ABC'[n]}</code></div>
+ <h2>${d.title}</h2><i class="paperclip"></i>
+ <div class="lines">${d.rows.map(([name],j)=>{
+  const k=''+n+j
+  return `<button class="line ${pinned(k)?'picked':''} ${fix&&c.patch[0]===k?'amended':''} ${help&&c.pair.includes(k)?'lit':''}" data-act="field:${k}" aria-pressed="${pinned(k)}"><span>${name}</span><b>${value(c,k,st.fixed)}</b><i>${pinned(k)?'✓':icons.pin}</i></button>`
+ }).join('')}</div>
+ <div class="signature"><span>${d.author}</span><small>${fix?'更正件':n===0?'待审核':'已收件'}</small></div></section>`
+}
+function draw(){
+ hud()
+ const n=wide.matches?st.alt:st.tab
+ $('tabs').innerHTML=c.docs.map((d,j)=>`<button data-act="tab:${j}" class="${n===j?'active':''} ${wide.matches&&j===0?'anchor':''}" aria-pressed="${n===j||wide.matches&&j===0}">${icons.file}<span>${d.tab}</span>${st.pins.some(k=>+k[0]===j)?'<i>●</i>':''}</button>`).join('')
+ $('papers').innerHTML=(wide.matches?page(0):'')+page(n)
+ $('clips').innerHTML=[0,1].map(j=>{
+  const k=st.pins[j]
+  return k?`<button class="held" data-act="field:${k}" title="点击移除"><small>${'ABC'[+k[0]]} · ${field(k)}</small><b>${value(c,k,st.fixed)}</b><i>×</i></button>`:`<div class="empty">${icons.pin} ${j?'第二条证据':'第一条证据'}</div>`
+ }).join('<span class="versus">⇄</span>')
+ const has=matched()
+ $('hint').textContent=help?c.hint:st.fixed&&has?'更正件已收。'+line(c.patch[0])+'。可重新核对后盖章。':has?(i===0&&!st.called&&!st.v?'申报 30 万，到账 3 万。可致电周朗。':c.compare):st.pins.length===2?offPair():st.pins.length?nextHint():i===0?'先点“申报实缴”，再找对应的到账记录。':'从不同材料各点一行，核对本期发款条件。'
+ $('hintbar').className=has?'clear':st.pins.length===2?'warn':''
+ $('clue').textContent=help?'收起':has?'重选':'提示'
+ $('ask').textContent=st.called?'查证记录':left()?'致电核实':'次数用完'
+ $('phone').classList.toggle('ready',has&&!st.called&&left()>0)
+ $('phone').disabled=!st.called&&left()===0
+ $('phone').title='剩余 '+left()+' 次'
+ save()
+}
+function nextHint(){
+ const k=st.pins[0]
+ if(!i&&k==='01')return '打开“到账证明”，看银行实际收到了多少。'
+ if(!i&&k==='22')return '回到申请表，点一下“申报实缴”。'
+ return '已钉住“'+field(k)+'”。换份材料，再点一行。'
+}
+function offPair(){
+ const a=st.pins.map(k=>value(c,k,st.fixed))
+ if(i===0&&pinned('10'))return '章程记的是承诺出资额。你要核实的是已经到账的钱。'
+ if(i===1&&pinned('21'))return '作者和使用者可以不同。再找找谁能用它做什么。'
+ if(i===2&&pinned('01'))return '办完手续的日期未必是第一天工作。还有哪份日常记录？'
+ if(i===3&&pinned('11'))return '到账金额不能单独推算持股。用两个百分比试试。'
+ if(i===4&&st.pins.some(k=>k[0]==='1'))return '交接单能证明工作交接。谁还持股，要查哪份材料？'
+ return (a[0]===a[1]?'这两项相同，但':'')+'这组证据还不能核实发款条件。点其他行替换。'
+}
+function pick(k){
+ if(pinned(k)){st.pins=st.pins.filter(x=>x!==k)}
+ else{
+  let same=st.pins.findIndex(x=>x[0]===k[0])
+  if(same>=0)st.pins[same]=k
+  else{if(st.pins.length===2)st.pins.shift();st.pins.push(k)}
+ }
+ if(matched()){st.proof=true;help=false;tone('ready')}
+ draw()
+}
+function call(dial=false){
+ if(!st.called&&!matched()){
+  open('查证电话','你要核实哪两条记录？',msg('先从两份不同材料各点一行，把问题说具体。还没有扣次数。')+note(c.hint)+menu(btn('assist','标出线索')));return
+ }
+ if(!st.called){
+  if(!left())return
+  if(!dial){open('致电核实　/　剩余 '+left()+' 次','向'+c.phone+'查证？',msg(st.pins.map(line).join('<br>'))+note('核对材料免费。五次来访共用三次查证机会，拨通后会用掉一次。')+menu(btn('close','先不打','plain'),btn('dial','拨出电话')),'dial');return}
+  st.called=true;st.proof=true;draw();tone('ring')
+ }
+ open('通话记录　/　余 '+left()+' 次',c.phone+'接了电话',msg('“'+c.reply+'”')+
+ (c.patch?(st.fixed?note(c.changed):note('新的签字页已经送到。收件会替换申请表里的原值，原值留在档案中。')):note('这通电话补充了事实，纸面材料没有变化。'))+
+ menu(c.patch&&!st.fixed?btn('amend','收下更正件'):btn('close','回到审核台')), 'phone')
+}
+function amend(){
+ if(!st.called||!c.patch||st.fixed)return
+ st.fixed=true;st.tab=0;st.alt=2;st.pins=c.pair.slice();help=false
+ close();draw();tone('ready');toast('已换成新签字页')
+}
+
+
+function verify(act){
+ const approve=act==='pass'
+ const proof=st.pins.length===2?msg(st.pins.map(line).join('<br>')):msg('本次尚未选齐两条证据。你可以直接决定，也可以回去核对。')
+ open('用印确认　/　'+c.title,approve?'拨付 '+money(c.cash)+'？':'退回这份申请？',proof+
+  note(approve?'盖章后立即拨款。复核未过，园区会追回这笔钱。':'本期窗口会关闭。团队即使事后补齐材料，也拿不到本期资金。')+
+  (st.called&&c.patch&&!st.fixed?msg('还有一张未收的更正件。回到查证记录可以收件。'):'')+
+  menu(btn('close','再看一眼','plain'),btn('sign:'+act,approve?'盖章拨款':'盖章退回',approve?'primary':'danger')),'verify')
+}
+function commit(act){
+ if(lock||mode!=='verify'||st.phase!=='play'||!['pass','return'].includes(act))return
+ lock=true;close()
+ st.rows.push({act,called:st.called,fixed:st.fixed,proof:st.proof,pins:st.pins.slice()});st.phase='receipt';save();tone('stamp');hud()
+ $('impact').hidden=false;$('imprint').className=act;$('imprint').textContent=act==='pass'?'核 准':'退 回'
+ setTimeout(()=>{$('impact').hidden=true;lock=false;receipt(i)},less.matches?45:600)
+}
+function reason(x,r,j){
+ if(j.outcome==='bad')return '材料没过复核，'+money(x.cash)+' 全部追回。'
+ if(j.outcome==='good')return '团队实际拿到 '+money(x.cash)+'。'
+ if(j.correct&&x.status==='fix')return '按原件退回符合规则。若先致电补正，团队还有机会拿到这笔款。'
+ if(j.correct)return '本期条件没满足，退回符合规则。'
+ return '材料本来符合要求。公司错失 '+money(x.cash)+'。'
+}
+function analysisFor(x,r){
+ const [id,nums]=x.source,[name,url]=refs[id]
+ return `<div class="facts">${x.pair.map(k=>`<div><small>${x.docs[+k[0]].tab} · ${x.docs[+k[0]].rows[+k[1]][0]}</small><b>${r.fixed&&x.patch?.[0]===k?'<s>'+value(x,k,false)+'</s> → ':''}${value(x,k,r.fixed)}</b></div>`).join('')}</div><p>${x.compare}</p>`+
+ (r.fixed?msg(x.changed):'')+`<details><summary>法律复盘 · 留给嘉宾的问题</summary><p>${x.law}</p><a href="${url}" target="_blank" rel="noopener noreferrer">《${name}》第 ${nums} 条 ↗</a>${msg(x.ask)}${note('园区门槛与追回情节均属虚构。法律讨论未经律师审核。')}</details>`
+}
+function receipt(n,past=false){
+ const x=files[n],r=st.rows[n],j=judge(x,r)
+ open(`第 ${x.month} 月　/　${x.title}　·　${r.act==='pass'?'核准':'退回'}`,`<span class="${j.correct?'green':'red'}">${j.grade}</span>　${j.net?'+'+money(j.net):'¥0'}`,
+ `<p>${reason(x,r,j)}</p>`+msg(x[j.outcome])+analysisFor(x,r)+
+ (r.called?`<details><summary>查看 ${x.phone} 的回电</summary><p>${x.reply}</p></details>`:'')+
+ menu(past?btn('records','返回档案'):btn('records','查档案','plain'),past?btn('resume','继续值班'):btn('next',n===4?'看出园结局':'下一次来访　›')),past?'past':'receipt')
+}
+function advance(){
+ if(st.phase!=='receipt')return
+ close()
+ if(st.rows.length===5){st.phase='end';save();ending();return}
+ Object.assign(st,fresh(),{phase:'play'});save();scene(true)
+}
+function results(){
+ const s=sum()
+ return `<div class="metrics"><div>实际拨付<b>${money(s.net)}</b></div><div>误批追回<b>${money(s.recalled)}</b></div><div>可争取却退回<b>${money(s.missed)}</b></div></div>`+
+ note(`符合规则 ${s.correct} / ${st.rows.length}　·　找到关键证据 ${s.proof} / ${st.rows.length}`)+
+ st.rows.map((r,n)=>{
+  const x=files[n],j=judge(x,r)
+  return `<button data-act="past:${n}" class="archive"><span>0${n+1}　${x.title}</span><b class="${j.correct?'green':'red'}">${r.fixed?'补正 · ':''}${j.grade}　›</b></button>`
+ }).join('')
+}
+function records(){
+ open('17 号窗口　/　'+(st.v?'乙':'甲')+'卷','留个座 · 审核档案',
+ st.rows.length?results():msg(Files.intro)+note('第一次盖章后，决定、证据与复盘会收在这里。'), 'records')
+ $('body').insertAdjacentHTML('beforeend',menu(btn('reset:'+st.v,'重新值班','plain'),st.rows.length?btn('export','导出记录','plain'):'',btn('resume','返回本局')))
+}
+function ending(){
+ const s=sum(),cap=files.reduce((c,x)=>x.status==='block'?c:c+x.cash,0)
+ const perfect=s.net===cap&&s.correct===5&&s.proof===5
+ const headline=perfect?'17 号座，留给了你':s.recalled?'最后一张追回单':s.net<cap?'错过的那笔钱':'每笔钱都到了该去的地方'
+ const last=perfect?'毕业季的最后一场放映，三位创始人又坐到了一起。靠过道那张椅子上贴着字条，“留给 17 号窗口的朋友”。':s.recalled?'团队搬出了创业园。临走前，周朗把被追回的单据装进了新人的培训袋。':s.net<cap?'林禾来还门卡，顺手递来一份漏填的旧表。“当时再给我打个电话就好了。”':'周朗寄来第一场电影的票根。下次值班，试试把每次判断的证据都钉齐。'
+ open('结局　/　留个座 · 第 20 月',headline,msg(last)+results()+
+ note('按本卷材料，及时补正后最多可合规拨付 '+money(cap)+'。点击任意一笔可复盘。')+
+ menu(btn('export','导出记录','plain'),btn('reset:'+st.v,'重审本卷','plain'),btn('reset:'+(1-st.v),'换一套材料')),'end')
+}
+function exportRun(){
+ const rows=['# DELTA INC. · 17 号窗口　'+(st.v?'乙':'甲')+'卷','虚构园区审核模拟，未经律师审定。','实际拨付 '+money(sum().net)+'　追回 '+money(sum().recalled)]
+ st.rows.forEach((r,n)=>{
+  const x=files[n],j=judge(x,r),a=refs[x.source[0]]
+  rows.push('## 第 '+x.month+' 月 · '+x.title+'　'+money(x.cash),x.rule,'提交时选取的记录',r.pins.map(k=>x.docs[+k[0]].tab+' · '+x.docs[+k[0]].rows[+k[1]][0]+'　'+value(x,k,r.fixed)).join(' / ')||'未选择',x.compare,r.called?x.phone+'回电　'+x.reply:'未致电',r.fixed?x.changed:'原件审核',(r.act==='pass'?'核准':'退回')+' · '+j.grade+'　'+reason(x,r,j),x[j.outcome],x.law,x.ask,`[《${a[0]}》第 ${x.source[1]} 条](${a[1]})`)
+ })
+ const url=URL.createObjectURL(new Blob(['\uFEFF'+rows.join('\n\n')],{type:'text/markdown;charset=utf-8'}))
+ const a=document.createElement('a');a.href=url;a.download='17号窗口-审核记录.md';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+function guide(){
+ open('17 号窗口　/　值班指南','把钱发给符合条件的团队',msg(Files.intro)+
+ `<h3>1　核对材料</h3><p>先看本期发款条件。点击标签或左右滑动换页，在两份材料里各点一行。已选的行会留在下面。同一份材料再点一行可替换。</p>
+ <h3>2　决定要不要查证</h3><p>核对免费。五次来访共三次电话，选对关键证据才能致电。能补正时，请收下新的签字页再决定。没有问题也可以直接盖章。</p>
+ <h3>3　盖章，听回音</h3><p>误批会追回款项。退错了，团队会错过这笔钱。你上次的决定会写进下次的来访。每次盖章后都可以展开法律复盘。</p>`+
+ note('本作虚构了扶持条件、金额及后果。团队人数随剧情推进。法律讨论未经律师审定。'+(saved?'进度保存在当前浏览器中。':'浏览器禁止了存储，仅保留当前页面进度。'))+menu(btn('resume','回到窗口')))
+}
+function company(){
+ open('企业档案　/　模拟项目 017','留个座科技',msg(Files.intro)+
+ ['技术 · 写自动候补程序','运营 · 负责剧场和团队','商务 · 跑客户、管账'].map((job,j)=>`<div class="bio"><canvas id="bio${j}"></canvas><p><b>${people[j][0]}</b><br>${job}</p></div>`).join('')+
+ note('从一次露天电影开始。他们发现，剧场外明明有人排队，17 号座却整晚没人坐。')+menu(btn('resume','继续审核')))
+ for(let j=0;j<3;j++)People.portrait($('bio'+j),j)
+}
+function tab(n){
+ if(n<0||n>2)return
+ st.tab=n;if(n)st.alt=n
+ draw()
+ if(wide.matches&&n===0){$('papers').firstElementChild.animate?.([{opacity:.52},{opacity:1}],{duration:200})}
+}
+function doAct(cmd){
+ if(lock||!cmd)return
+ const [a,k]=cmd.split(':')
+ if(a==='resume'||a==='close'){resume();return}
+ if(a==='sound'){st.sound=!st.sound;hud();save();tone('ready');toast(st.sound?'音效已开启':'音效已关闭');return}
+ tone()
+ if(a==='guide')return guide()
+ if(a==='company')return company()
+ if(a==='records')return records()
+ if(a==='past')return receipt(+k,true)
+ if(a==='next')return advance()
+ if(a==='export')return exportRun()
+ if(a==='reset')return open('重新值班',+k===st.v?'重审当前案卷？':'换一套申请材料？',msg('这会替换本局进度。'+(+k!==st.v?'同一群人，有些关键数据和证明会改变。':'你可以试试不同的发款决定。'))+menu(btn('resume','保留本局','plain'),btn('new:'+k,'开始新一局')),'reset')
+ if(a==='new'&&mode==='reset'){const sound=st.sound;st=blank(+k);st.sound=sound;close();scene(true);return}
+ if(st.phase!=='play')return
+ switch(a){
+ case 'tab':tab(+k);break
+ case 'field':pick(k);break
+ case 'clue':if(matched()){st.pins=[];help=false}else help=!help;draw();break
+ case 'assist':help=true;close();draw();break
+ case 'pass':case 'return':verify(a);break
+ case 'sign':commit(k);break
+ case 'call':call();break
+ case 'dial':if(mode==='dial')call(true);break
+ case 'amend':amend();break
+ }
+}
+function load(){
+ try{
+  const x=JSON.parse(localStorage.getItem(key))
+  if(!x||![0,1].includes(x.v)||!['play','end','receipt'].includes(x.phase)||!Array.isArray(x.rows)||x.rows.length>5||x.phase==='end'&&x.rows.length!==5||x.phase==='play'&&x.rows.length===5||x.phase==='receipt'&&!x.rows.length||![1,2].includes(x.alt)||![0,1,2].includes(x.tab))return blank(0)
+  if([x,...x.rows].some(r=>!Array.isArray(r.pins)||r.pins.some(k=>typeof k!=='string'||!/^[012]{2}$/.test(k))))return blank(0)
+  return x
+ }catch{saved=false;return blank(0)}
+}
+let x0,y0,lastSwipe=-1000
+$('papers').addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true})
+$('papers').addEventListener('touchend',e=>{
+ if(st.phase!=='play'||lock)return
+ let dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0
+ if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.4){tab(wide.matches?st.alt===1?2:1:st.tab+(dx<0?1:-1));lastSwipe=performance.now()}
+},{passive:true})
+document.addEventListener('click',e=>{
+ if(performance.now()-lastSwipe<230&&e.target.closest('#papers'))return
+ const b=e.target.closest('button[data-act]');if(b&&!b.disabled)doAct(b.dataset.act)
+})
+document.addEventListener('keydown',e=>{
+ if(lock||$('pop').open||e.ctrlKey||e.altKey||e.metaKey)return
+ if(['1','2','3'].includes(e.key))tab(+e.key-1)
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight')tab(wide.matches?st.alt===1?2:1:st.tab+(e.key==='ArrowRight'?1:-1))
+ if(e.key==='?')guide()
+})
+$('pop').addEventListener('cancel',e=>{e.preventDefault();if(!['end','receipt'].includes(mode))resume()})
+wide.addEventListener('change',draw)
+Art.logo($('logo'));document.querySelectorAll('.seal i').forEach(e=>e.innerHTML=icons.seal);$('phone').firstElementChild.innerHTML=icons.phone
+st=load();scene();if(st.phase!=='play')resume()
+
+})()
+</script>
+</body></html>
