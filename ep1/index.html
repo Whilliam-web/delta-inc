@@ -1210,6 +1210,111 @@ body button.focus23{outline:3px solid #ffe051!important;outline-offset:2px;z-ind
  .license24 .toggle23{padding:5px}
 }
 </style>
+<style>/* The path is visible while working. No overlay blocks the rest of the desk. */
+.walkline,.walkpath,.walkpath span,.toolhead,.bookops,.toolentry{display:flex;align-items:center}
+.walkline{border-radius:6px;gap:6px;padding:3px 4px 3px 8px;background:#102d2e;box-shadow:0 2px #091e20;min-height:41px;color:#fff7dc}
+.walkpath{flex:1;justify-content:space-around;gap:3px;font-size:14px}
+.walkpath span{gap:3px;color:#d5e1d5;white-space:nowrap;line-height:1.32}
+.walkpath b{display:inline-grid;place-items:center;height:17px;width:17px;background:#325054;color:#e0eadc;font:700 12px/1 monospace;border-radius:3px}
+.walkpath .cleared b{color:#c6ffab;background:#20604c}
+.walkpath .live{font-weight:bold;color:#ffdb79}
+.walkpath .live b{color:#43291e;background:#ffdb79}
+.map17{padding:6px 10px;min-height:36px;border:1px solid #9bb599;border-radius:5px;background:#234e48;color:#e4ffc6;font-weight:700;font-size:14px;line-height:1.25;white-space:nowrap}
+.learningDesk .walkline{margin:0 auto;width:100%;max-width:620px}
+.learningDesk .watch23 strong{color:#c3f895}
+.learningDesk .watch23 strong em{color:#ffe7a6}
+#play .teachLight:not(.teachHere){outline:2px solid #ffdc79;outline-offset:2px}
+#play .worktop .teachHere,#play .ask23.teachHere{outline:3px solid #ffe05b;outline-offset:1px;border-radius:5px;box-shadow:0 0 0 6px #423522,0 0 20px #ffda5099;z-index:6}
+#play .worktop .utensil.teachHere{outline-offset:-2px;box-shadow:inset 0 0 0 5px #6f4e27;background:#ffe27029}
+#play .teachHere .tag17{background:#ffdd77;color:#452a15;border-color:#513414}
+#play .deskFile.teachHere{rotate:0deg}
+#play .deskFile.teachHere:before,#play .deskReport.teachHere:before,#play .woodDrawer.teachHere:before{
+ content:"";position:absolute;pointer-events:none;top:-19px;left:calc(50% - 11px);width:22px;height:17px;
+ background:#ffda53;clip-path:polygon(0 0,100% 0,100% 30%,80% 30%,80% 55%,65% 55%,65% 80%,35% 80%,35% 55%,20% 55%,20% 30%,0 30%);
+ filter:drop-shadow(0 2px #512f11)
+}
+@media(prefers-reduced-motion:no-preference){
+ #play .teachHere:before{animation:inviteTap 1.1s steps(3) 3}
+ @keyframes inviteTap{50%{transform:translateY(-4px)}}
+}
+#play .tryLine{padding-inline:8px 30px;background:#ffdf8040;border-left:3px solid #c28c39}
+#play .tryLine:after{content:'›';position:absolute;right:10px;top:50%;font:bold 24px/1 monospace;color:#8e5316;transform:translateY(-50%)}
+#play .trySplit{outline:2px solid #ffde6a;outline-offset:1px}
+#play .isLearning .kfoot{color:#723b15}
+#play .isLearning .toggle23{font-weight:bold}
+#play .isLearning .miniHint{font-size:15px}
+#play .isLearning .row23 button{min-height:51px}
+#play .isLearning .bundle{min-height:44px}
+#play .isLearning .bar .gold{flex:1.2}
+#play .fax17.isLearning .bar .gold{flex:1.3}
+#info .tourbook{width:min(455px,calc(90vw - 48px))}
+#inside .tourbook p{font-size:15px;margin:9px 0;line-height:1.5;color:#e0ebde}
+#inside .tourbook h3{color:#ffdc86;font-size:16px;margin:18px 0 8px}
+.toolhead,.bookops{gap:9px;justify-content:space-between}
+#inside .tourbook .toolhead{position:sticky;top:0;background:#163636;border-bottom:1px solid #54756a;padding:6px 0;z-index:2}
+.toolhead b{font-size:18px;color:#dbffab}
+#inside .tourbook .map17{min-width:68px;min-height:39px;margin:0;width:auto}
+.bookops small{font-size:13px;color:#d4eed8}
+#inside .toolentry{gap:10px;text-align:left;min-height:64px;padding:10px;border:1px solid #45665a;border-radius:6px;background:#203f3e;color:#fff7df;width:100%;margin:6px 0}
+.toolentry span{flex:1}
+.toolentry b,.toolentry small{display:block}
+.toolentry b{font-size:16px;color:#fff1bc;line-height:1.5}
+.toolentry small{font-weight:400;color:#e6ede6;line-height:1.46;font-size:14px}
+.toolentry .prop,.toolentry .portrait{width:42px;height:42px;flex:none}
+.toolentry em{font-size:13px;color:#c1f3a9}
+.readOnlyMap em{display:none}
+@media(max-height:740px),(max-width:390px){
+ .walkpath{font-size:13px;gap:2px}
+ .walkpath b{font-size:11px;height:15px;width:15px}
+ .walkpath span{gap:2px}
+ .walkline{gap:5px;padding:2px 3px;min-height:38px}
+ .map17{font-size:13px;padding:5px 7px;min-height:34px}
+ .isLearning.kstage{gap:11px}
+ .learningDesk{gap:6px}
+}
+@media(max-height:679px),(max-width:359px){
+ .walkpath{font-size:12px}
+ .walkpath b{height:13px;width:13px;font-size:11px}
+ .map17{font-size:12px;padding:5px;min-height:32px}
+ #play .isLearning .miniHint{font-size:14px;line-height:1.4}
+ #play .isLearning.kstage{gap:9px}
+ #play .isLearning .kpaper{padding:9px 11px}
+ #play .isLearning .kpaper p{margin:7px 0;font-size:15px;line-height:1.46}
+ #play .isLearning .kfoot{font-size:14px;margin-top:6px;padding-top:5px;line-height:1.38}
+ #play .isLearning .bundle{margin-top:7px;min-height:37px}
+ #play .isLearning .row23{margin-top:10px}
+ .tourbook .toolentry{gap:6px;padding:6px}
+ .toolentry .prop,.toolentry .portrait{width:33px;height:33px}
+ .toolentry small{font-size:13px}
+ .toolhead b{font-size:16px}
+ .learningDesk .worktop .deskFile strong{font-size:14px}
+}
+@media(max-width:345px){
+ .walkpath span{gap:1px}
+ .walkpath b{width:11px}
+ .walkline{gap:2px;padding-inline:0}
+ #inside .tourbook{width:min(100%,calc(91vw - 40px))}
+}
+@media(max-height:605px){
+ #play .isLearning .pot>div{height:73px;gap:2px;padding:4px}
+ #play .isLearning .pot i{max-width:14px}
+ #play .isLearning.kstage{gap:8px}
+ #play .isLearning .toggle23{padding:6px 0;font-size:14px}
+ #play .isLearning .snippet{padding-block:6px}
+ #play .isLearning .phoneTop,#play .isLearning .phoneEnd{padding:5px}
+ .learningDesk .worktop .deskFile .lines17{display:none}
+}
+@media(max-height:675px){
+ #play .phone23.isLearning .hook17{padding:6px 0}
+ #play .phone23.isLearning .hook17 .prop{width:62px;height:53px}
+ #play .phone23.isLearning .callVoice{font-size:16px;line-height:1.46;margin-top:3px}
+ #play .phone23.isLearning .phoneEnd{margin:5px 0 0}
+}
+@media(max-height:605px){
+ #play .phone23.isLearning .hook17 .prop{width:48px;height:41px}
+ #play .phone23.isLearning .callVoice{font-size:15px}
+}
+</style>
 </head>
 <body>
 <header><div class="hud">
@@ -2104,13 +2209,13 @@ const Story=(()=>{
  function welcome(){
   const x=s.welcome
   const lines=[
-   '来，工牌给你。你在 <b>17 号窗口</b>，专门帮刚创业的同学看清楚签字的后果。',
+   '工牌给你。你在大学创业园 <b>17 号窗口</b>，帮同学们弄清签字的后果。第一单，我带你办。',
    '三个毕业生做了套<b>剧场验票系统</b>，叫「留个座」。第一家剧场愿意试，他们连公司都还没成立。',
    '<b>陈屿</b>写代码，<b>林禾</b>跑运营，<b>周朗</b>谈订单。他们请你拟方案，自己签字。每份原件都替他们收好。'
   ]
   return '<div class="prelude"><div class="staffRoom"><canvas id="mentorRoom" role="img" aria-label="顾姐在窗口递来工牌" width="336" height="147"></canvas><canvas id="mentorFace" data-face="gu" width="52" height="52" hidden></canvas><span class="prelabel">第一期　·　说好三分之一</span>'+button('start','跳过交班 ›','smallink')+'</div><div class="conversation"><div class="guLine"><strong>顾姐 <small>带班前辈</small></strong><p>'+lines[x]+'</p></div><div class="replyZone"><div class="cue">大学创业园　·　六月</div>'+
   (x===2?main('start','拉开窗口，叫第一位'):button('brief','<i>›</i>'+['顾姐，今天谁来？','他们三个各管什么？'][x],'say'))+
-  (x===2?button('notice','听不懂或卡住了，随时问顾姐','under jump'):button('start',x?'我直接听他们说　›':'开始值班　·　四次来访　›','under jump'))+'</div></div></div>'
+  (x===2?button('notice','听不懂或卡住了，随时问顾姐','under jump'):button('start',x?'我直接听他们说　›':'直接办第一单　›','under jump'))+'</div></div></div>'
  }
  function intro(){
   const p=s.records
@@ -2120,7 +2225,7 @@ const Story=(()=>{
    '剧场今晚就要签两场，执照后天才下来。要不先签我的名字，等有公章再换回来？',
    '我接了那份工作，明天报到。门卡还给你。可咱们说好的三分之一……还算数吗？'
   ]
-  const sub=['陈屿负责写代码。三个人准备合开一家剧场验票公司。',p[0]?'三人刚签了「'+p[0].name+'」。林禾带来第一台样机。':'',p[1]?'上次定的是「'+p[1].name+'」。周朗带回了客户的合同。':'','6 月 10 日公司正式成立。桌前的抽屉，收着他们签过的三份原件。']
+  const sub=[Induction.on()?'帮三位同学拟分股协议。点资料袋开工，跟着黄框走，分法由你定。':'三人合开验票公司，请你帮他们拟分股协议。',p[0]?'三人刚签了「'+p[0].name+'」。林禾带来第一台样机。':'',p[1]?'上次定的是「'+p[1].name+'」。周朗带回了客户的合同。':'','6 月 10 日公司正式成立。桌前的抽屉，收着他们签过的三份原件。']
   return speech(lines[L()],V.labels[L()],'window',person()+'　/　'+heading[L()])+world(mainFolder()+ '<p>'+sub[L()]+'</p>','kopen')
  }
  function mainFolder(){return button('accept','<span class="tab">第 0'+(L()+1)+' 关　/　'+V.labels[L()]+'</span><i class="cord"></i><small>'+V.names[L()]+'</small><strong>'+(L()===3?'接下门卡和资料袋':'接过资料袋　↗')+'</strong><span class="no">17</span>','folder')}
@@ -2129,7 +2234,9 @@ const Story=(()=>{
   const item=(act,id,label,css,attr='',signal='')=>button(act,icon(id)+'<span class="tag17">'+label+'</span>'+(signal?'<i class="signal17">'+signal+'</i>':''),'utensil u-'+css,attr+' aria-label="'+label+'"')
   const f=i=>button('paper:'+i,'<i></i><small>'+doc(i)[1]+'</small><strong>'+doc(i)[0]+'</strong><div class="lines23">'+doc(i)[2]+'</div><span class="lines17"></span>'+(s.read.includes(i)?'<em>✓</em>':''),'deskFile '+(i?'df-privacy':'df-pact'),drag('doc'+i))
   const detail=l===3?s.pile.length+' / 3 已取':s.pick!==null?packet().name:hintNames[l]
-  return '<div class="workday board'+l+'"><div class="deskHeader">'+button('notice',face('gu')+'<span><strong>顾姐　·　'+co.phase+'<em>要线索 ›</em></strong>'+co.q+'</span>','spoken watch23')+
+  const guided=Induction.on()||Induction.locating()
+  const job=guided?Induction.head():'<span><strong>顾姐　·　'+co.phase+'<em>要线索 ›</em></strong>' +co.q+'</span>'
+  return '<div class="workday board'+l+(guided?' learningDesk':'')+'"><div class="deskHeader">'+button(Induction.headerAction(),face('gu')+job,'spoken watch23')+
    button('talk',face(V.faces[l])+'<small>问'+person()+'</small>','ask23')+'</div>'+
    '<div class="worktop"><div class="woodRail"></div><div class="kbCord"></div><div class="pad17"></div>'+
    item('phone','phone','电话','phone')+(l===3?item('archive','file','原件','fax','',s.pile.length<3?'3':'齐'):item('fax','fax','传真机','fax','',sig))+
@@ -2140,13 +2247,14 @@ const Story=(()=>{
    item('compare',l===2?'clock':'box',l===2?'时间轴':'对照灯','gun',drag('compare'))+item('funds','funds','账本','clip')+
    '<div class="edge17"></div>'+button('archive','<i></i><b>'+(l===3?'拉出三份原件':l?'旧档案　·　'+l+' 件':'拉开抽屉')+'</b>','woodDrawer',drag('drawer'))+
    item('bell','bell','交件铃','bell','data-zone="bell"')+'</div>'+
-   button('notice',s.pen?'红笔拿好了　·　点开材料圈一句':s.fax===1?'新传真　·　从机器里往下拉':l===3?'档案按签署日期存放　·　向下拉抽屉':'点物件使用　·　拖两张纸叠起来对照','kcaption')+'</div>'
+   (guided?Induction.stepbar():button('notice',s.pen?'红笔拿好了　·　点开材料圈一句':s.fax===1?'新传真　·　从机器里往下拉':l===3?'档案按签署日期存放　·　向下拉抽屉':'点物件使用　·　拖两张纸叠起来对照','kcaption'))+'</div>'
  }
  function read(){
   const [name,tag,detail,lines]=doc(s.doc)
   const items=lines.map(([key,value],n)=>button('mark:'+n,'<small>'+key+'</small><span>'+value+'</span>','snippet '+(s.mark===n?'circled':''))).join('')
-  return page(topBar('点一句，用红笔圈出')+paper(tag,'<h1>'+name+'</h1>'+items,'圈一句递给'+person()+'，能听到另一面。')+
-   bar(soft('compare',L()===2?'看时间轴':'两张对照'),s.mark===null?main(L()===3?'archive':'phone',L()===3?'取回原件':'拿起电话'):main('show','递给'+person())),'file23')
+  const prompt=s.mark===null?(s.doc===0?'谁的答复带了条件？点你想追问的那句。':'点一句就能圈出来，再递给陈屿追问。'):'已圈好。点「递给陈屿」追问，也能改圈别句。'
+  return page(topBar(Induction.on()?'红笔　·　点一句圈出':'点一句，用红笔圈出')+paper(tag,'<h1>'+name+'</h1>'+items,Induction.on()?prompt:'圈一句递给'+person()+'，能听到另一面。')+
+   bar(soft('compare',L()===2?'看时间轴':'两张对照'),s.mark===null?(Induction.on()?soft('desk','先回桌面'):main(L()===3?'archive':'phone',L()===3?'取回原件':'拿起电话')):main('show','递给'+person())),'file23')
  }
  function talk(){
   const lines=[
@@ -2155,7 +2263,7 @@ const Story=(()=>{
    [['谁在合同上签字？','执照没下来，今天我得用自己的名字。客户会同意以后只找公司吗？'],['可以只接一场吗？','我没问。电话就在你手边，听听对方愿不愿意留一场。']],
    [['你的股份怎么谈？','先照当初的协议算。林禾和周朗要是有意接手，我愿意按原价转一部分。'],['你走了谁来交付？','林禾学会了操作。她手里的 U 盘能不能用，得看公司当初定的是哪种许可。']]
   ][L()]
-  return speech(s.talk||'你想问哪一件？也可以把有疑问的那句话圈给我看。','窗口问话')+world(lines.map(([q],i)=>soft('ask:'+i,q)).join('')+main('desk','回到桌面'))
+  return speech(s.talk||'你想问哪一件？也可以把有疑问的那句话圈给我看。','窗口问话')+world(lines.map(([q],i)=>soft('ask:'+i,q)).join('')+main('desk',Induction.on()?'回桌面，找'+({'paper:0':'群聊',phone:'电话',fax:'传真机',tool:'分股盘',bell:'交件铃'}[Induction.pending()[0]]):'回到桌面'))
  }
  const answers=[
   ['我很想留下，可还有一份工作在等我。打个电话，我把通知传过来。','我想要十份。先给四份，全职满半年再补到十份，这个方案我也愿意谈。'],
@@ -2183,18 +2291,18 @@ const Story=(()=>{
   if(a==='notes')content=paper('便签　/　第 '+(l+1)+' 关','<h1>我问到的事</h1>'+(s.notes.length?s.notes.map(t=>'<p>'+t+'</p>').join(''):'<p>圈出材料上的原话，递给当事人。核实过的事会记在这里。</p>'))
   if(a==='cup')content='<div class="saucer17">'+icon('cup')+'<div class="napkin17">'+['同一句“好”，三个人<br>想的是同一件事吗？','硬盘能拷贝，<br>许可也能拷贝吗？','先翻落款，<br>再看日历。','先把三张纸翻出来。<br>别只问谁还在上班。'][l]+'<br><b>—— 顾姐</b></div></div>'
   if(a==='funds'){
-   const r=s.records[0],b=s.records[1]
-   content=paper('场地、设备与现金　/　'+(l===3?'已到账':'预算'),'<h1>谁的钱可以动？</h1>'+pairRow('公司注册资本','30,000 元')+pairRow('验票机、服务器支出','−20,000 元')+pairRow('取得许可前可用','10,000 元')+(b?pairRow('软件许可','−'+m(b.price))+pairRow('公司还剩',m(10000-b.price)):'')+'<p>林禾、周朗各有 15,000 元。'+(r?'各出资 '+m(r.rest*1000)+' 后，两人还剩 '+m(30000-r.rest*2000)+'。':'出资越多，各自剩的钱越少。')+'</p>','个人的钱和公司的钱分开算。')
+   const r=s.records[0]||(l===0&&s.pick!==null?packet():null),b=s.records[1]
+   content=paper('场地、设备与现金　/　'+(l===3?'已到账':'预算'),'<h1>谁的钱可以动？</h1>'+pairRow('公司注册资本','30,000 元')+pairRow('验票机、服务器支出','−20,000 元')+pairRow('取得许可前可用','10,000 元')+(b?pairRow('软件许可','−'+m(b.price))+pairRow('公司还剩',m(10000-b.price)):'')+'<p>林禾、周朗各有 15,000 元。'+(r?(l===0?'按试分结果，':'')+'各出资 '+m(r.rest*1000)+' 后，两人还剩 '+m(30000-r.rest*2000)+'。':'出资越多，各自剩的钱越少。')+'</p>','个人的钱和公司的钱分开算。')
   }
-  return page(topBar('17 号窗口')+content+bar(soft('notice','问顾姐'),main('desk','回到桌面')),'memo17')
+  return page(topBar('17 号窗口')+content+bar(Induction.on()&&a==='funds'?soft('tool','再试分股'):soft('notice','问顾姐'),main('desk','回到桌面')),'memo17')
  }
  function act(a,k){
   switch(a){
    case 'brief':s.welcome++;draw();break
    case 'start':go('intro','bell');break
    case 'pen':s.pen=!s.pen;draw(true);break
-   case 'paper':s.doc=+k;s.mark=null;s.pen=false;if(!s.read.includes(+k))s.read.push(+k);go('read');break
-   case 'mark':s.mark=+k;Studio.noise('swipe');draw(true);break
+   case 'paper':s.doc=+k;s.mark=L()===0?(s.circles?.[k]??null):null;s.pen=false;if(!s.read.includes(+k))s.read.push(+k);go('read');break
+   case 'mark':s.mark=+k;if(L()===0){s.circles=s.circles||{};s.circles[s.doc]=+k}Studio.noise('swipe');draw(true);break
    case 'show':s.talk=doc(s.doc)[3][s.mark][2];remember(s.talk);go('talk');break
    case 'talk':s.talk='';go('talk');break
    case 'ask':s.talk=answers[L()][+k];remember(s.talk);draw();break
@@ -2221,11 +2329,11 @@ function compareDesk(){
  const mat=n===2?'<div class="timeline"><i>08<small>截单</small></i><em>09</em><i>10<small>领照</small></i><em>···</em><i>18<small>验收</small></i></div>':''
  return page(topBar(n===2?'排期尺　/　六月':'对照灯　/　两处证据')+'<div class="light23 compare23">'+mat+text.slice(0,2).map(x=>'<article class="copy23"><b>'+x[0]+'</b><strong class="'+(s.clue?'diff23':'')+'">'+x[1]+'</strong></article>').join('')+'</div>'+
  tip(s.clue?text[2]:n===2?'把客户要签字的日子和领照日放在一起。':'灯下放着两条记录。找找当事人没讲清的事。')+
- (s.clue?bar(soft('talk','问'+person()),main(n===3?'archive':s.fax===2?'tool':'phone',n===3?'拉开抽屉':s.fax===2?'去'+Story.toolNames[n]:'拿起电话')):main('align',n===2?'把两个日子对齐':'亮灯，核对原话')),'match23')
+ (s.clue?bar(soft('talk','问'+person()),main(n===3?'archive':s.fax===2?'tool':s.fax===1?'fax':'phone',n===3?'拉开抽屉':s.fax===2?'去'+Story.toolNames[n]:s.fax===1?'去取传真':'拿起电话')):main('align',n===2?'把两个日子对齐':'亮灯，核对原话')),'match23')
 }
 const Desk=(()=>{
  const calls=[
-  ['陈屿　/　技术','嗯，我确实收到了一份录用通知。还没答复。如果我先不全职，你们会怎么算我写程序的那些日子？','取得同意，请他传录用信'],
+  ['陈屿　/　技术','嗯，我确实收到了一份录用通知。还没答复。如果我先不全职，你们会怎么算我写程序的那些日子？','征得同意，请他传真录用信'],
   ['许澄　/　离线模块开发者','学校的核查说明我也拿到了。给你们两种价格，先约定，等公司成立再签字付款。','请传核查说明和报价'],
   ['杜经理　/　北岸剧场','两场得今天签。要等执照，我只能留 18 号那一场。你们得把能不能断网写清楚。','请传两种排期']
  ]
@@ -2236,16 +2344,18 @@ const Desk=(()=>{
  ]
  function phone(){
   const [tag,words,label]=calls[L()]
-  return page(topBar('17 号窗口　·　座机','desk','挂断')+'<div class="kphone book17"><div class="phoneTop">通话中　·　'+tag+'</div><div class="hook17">'+icon('phone')+'<div class="kwave"><i></i><i></i><i></i><i></i><i></i></div></div><div class="callVoice">'+words+'</div><div class="phoneEnd">可让对方把纸面材料传来</div></div>'+
+  return page(topBar('17 号窗口　·　座机','desk','挂断')+'<div class="kphone book17"><div class="phoneTop">通话中　·　'+tag+'</div><div class="hook17">'+icon('phone')+'<div class="kwave"><i></i><i></i><i></i><i></i><i></i></div></div><div class="callVoice">'+words+'</div><div class="phoneEnd">'+(Induction.on()&&!s.fax?'点下方索取材料，再回桌面取传真。':'可让对方把纸面材料传来')+'</div></div>'+
    (s.fax?main('fax',s.fax===1?'取传真':'再看看传真'):main('send',label))+soft('desk','先挂断'),'phone23')
  }
  function fax(){
   const [t,a,b,c,d]=faxes[L()]
   if(!s.fax)return page(topBar('传真机')+'<div class="emptyFax">'+icon('fax')+'<h1>还没收到传真</h1><p>'+calls[L()][0]+'可以提供新材料。</p></div>'+main('phone','拿起电话'))
-  return page(topBar(s.fax===1?'新传真到了':'已收好副本')+
+  const route=L()===0?Induction.pending()[0]:null
+  const after=Induction.on()?bar(soft(route,route==='paper:0'?'先看群聊':route==='tool'?'直达分股盘':'直接按铃'),main('desk',route==='paper:0'?'回桌面找群聊':route==='tool'?'回桌面找分股盘':'回桌面按铃')):bar(soft('desk','回桌面'),main(!known()&&L()!==1?'compare':'tool',!known()&&L()!==1?'对照两份材料':'去'+Story.toolNames[L()]))
+  return page(topBar(s.fax===1?'传真机　·　新件':Induction.on()?'已收件　·　摘要存入便签':'已收好副本')+
   '<div class="slot17"><div class="termTop">FAX　17　/　'+calls[L()][0].split('　')[0]+'</div><div class="slit17"></div></div>'+
   '<div class="faxRoll '+(s.fax===1?'':'out17')+'" '+drag('faxpage')+'>'+paper('窗口档案　/　传真件','<h1>'+t+'</h1><p>'+a+'</p><p>'+b+'</p><p class="marked17">'+c+'</p>',d)+'</div>'+
-  (s.fax===1?main('take','向下拉出传真，或点这里'):bar(soft('desk','回桌面'),main(!known()&&L()!==1?'compare':'tool',!known()&&L()!==1?'对照两份材料':'去'+Story.toolNames[L()]))),'fax17')
+  (s.fax===1?main('take','点此收件　·　也可向下拉纸'):after),'fax17')
  }
  function missing(){
   const n=L(),who=calls[n][0].split('　')[0]
@@ -2254,14 +2364,18 @@ const Desk=(()=>{
   return page(topBar('交件前　·　还差一步')+paper('暂未签署','<h1>'+t+'</h1><p>'+q+'</p>')+main(a,'去查这一件')+soft('notice','听听顾姐怎么说'))
  }
  function shares(){
-  const r=V.equity[s.pick??1],count=r.n
+  // The six movable shares are part of the thirty, never a second stack.
+  const waiting=s.pick===null,r=waiting?{rest:10,n:4}:V.equity[s.pick],count=r.n
+  const next=Induction.pending()[0],fix={'paper:0':'先看群聊',phone:'先给陈屿打电话',fax:'先取传真'}
+  const movable=waiting?'<span>'+Array.from({length:6},()=>'<i></i>').join('')+'</span><b>待分 6 份</b>':'<b>已分完 30 份　⇄　换种分法</b>'
+  const action=!ready()?main(next,fix[next]):waiting?soft('tour:coins','这六份哪来的？'):main('bell','按铃看协议')
   const pot=(name,n,cls)=>'<div class="pot '+cls+'"><b>'+name+'　'+n+'</b><div>'+Array.from({length:n},()=>'<i></i>').join('')+'</div></div>'
   return page(topBar('分股盘　/　每份出资 1,000 元')+
    '<div class="sharecase"><div class="potline">'+pot('林禾',r.rest,'lin')+pot('周朗',r.rest,'zhou')+pot('陈屿',count,'chen')+'</div>'+
-   button('flip','<span>'+Array.from({length:6},()=>'<i></i>').join('')+'</span><b>其中六份</b>','bundle',drag('chips'))+
-   '<div class="row23">'+choose('pick:0','现在给<small>三人各 10 份</small>',s.pick===0,'data-zone="chen"')+choose('pick:1','附条件再转<small>陈屿先拿 4 份</small>',s.pick===1,'data-zone="later"')+'</div></div>'+
-   tip(s.pick===null?'林禾和周朗各拿出三份。把六枚筹码拖到下面，或点一种分法。':s.pick===0?'陈屿现在出一万。就算去别处上班，协议也没约定必须转股。':'林、周先各出 13,000 元。陈屿从成立日连续全职满半年，才可按原价受让六份。')+
-   bar(soft('funds','算算余钱'),main('bell','看协议全文')),'sharePage')
+   button('flip',movable,'bundle',drag('chips')+' aria-label="'+(waiting?'待分 6 份，拖给下面一种分法，也可点按试分':'已分 30 份，点按切换分法')+'"')+
+   '<div class="row23">'+choose('pick:0','现在均分<small>三人各 10 份</small>',s.pick===0,'data-zone="chen"')+choose('pick:1','全职半年再转<small>陈屿先拿 4 份</small>',s.pick===1,'data-zone="later"')+'</div></div>'+
+   tip(s.pick===null?'共 30 份，先摆了 24 份。点一种分法，或把筹码拖过去，签字前都能改。':s.pick===0?'陈屿现在出一万。即使去别处工作，协议也没要求他交回股份。':'林、周各出 13,000 元。陈屿从成立日连续全职满半年，才可按原价接手六份。')+
+   bar(soft('funds','算算余钱'),action),'sharePage')
  }
  function connect(i,j){
   if(L()!==1)return
@@ -2295,21 +2409,21 @@ const Desk=(()=>{
   const rows=r.lines
   return page(topBar('落笔之前','tool','再改一下')+
    '<div '+drag('envelope')+'>'+paper(r.code+'　/　'+V.labels[n],'<h1>'+r.name+'</h1>'+rows.map(t=>'<p>'+t+'</p>').join(''),'拟于 '+r.date+' 签署，窗口留档。')+'</div>'+
-   tip(n===2&&!r.id?'周朗先签，成立后客户仍可能找他。上推交件，或点下方确认。':'上推交件，或点下方确认。案卷会按约定日期签署并存档。')+bar(soft('law','问法律依据'),main('commit','递给各方确认')),'approve')
+   tip(Induction.on()?'核对份额和条件。点「递给各方确认」才算交件，第四关会用到这份原件。':n===2&&!r.id?'周朗先签，成立后客户仍可能找他。上推交件，或点下方确认。':'上推交件，或点下方确认。案卷会按约定日期签署并存档。')+bar(soft('law','问法律依据'),main('commit','递给各方确认')),'approve')
  }
  function filed(){
   const i=L(),r=s.records[i]
   const lines=[s.pick===0?'我们三个各拿十份。林禾把那句“都留下”又读了一遍，最后点了头。':'我先拿四份。另六份得从公司成立起全职做满半年，我知道了。',
    ['只用联网票台。许澄把离线模块从商业安装包里拿掉了。','首场订好了。真要加场，许澄说得另算。','许澄把剧场整季的许可留给我们。现在还没人确定会有第二场。'][s.pick],
    ['我先签了两场。今天公司成立了，剧场还留着写我名字的原件。','剧场真的留了一场。我用刚领到的公章签了第一单。','剧场换了别人。我们接下了大学生中心的体验日。'][s.pick]][i]
-  const note=[r.owner||'',i===1?'签妥后公司可用 '+m(10000-r.price)+'。':'',i===2?'三人依约实缴。'+s.records[1].name+'已办，剩 '+m(10000-s.records[1].price)+'。客户验收后才会打款。':''][i]
+  const note=[r.owner+(Induction.on()?' 原件已放进抽屉。':''),i===1?'签妥后公司可用 '+m(10000-r.price)+'。':'',i===2?'三人依约实缴。'+s.records[1].name+'已办，剩 '+m(10000-s.records[1].price)+'。客户验收后才会打款。':''][i]
   return speech(lines,i===2?'公司成立':'留个座　/　筹备室','office')+
-   world('<article class="outcome"><h1>'+r.name+'</h1><p>'+note+'</p></article>'+bar(soft('peek:'+i,'看留档'),main('next',i===2?'两天后　›':'下一次来访　›')),'kresult')
+   world('<article class="outcome"><h1>'+r.name+'</h1><p>'+note+'</p></article>'+bar(soft('peek:'+i,'看留档'),main('next',Induction.on()?'办完了，下一关 ›':i===2?'两天后　›':'下一次来访　›')),'kresult')
  }
  function act(a,k){
   switch(a){
    case 'align':s.clue=true;remember(['群里有人把全职当成前提，草案还没签。','陈屿写联网票台，许澄写离线模块。','8 日截单，10 日才有执照。'][L()]);Studio.noise('scan');draw();break
-   case 'send':s.fax=1;go('fax','fax');break
+   case 'send':s.fax=1;go(Induction.on()?'desk':'fax','fax');break
    case 'take':if(s.fax!==1)return;s.fax=2;remember(faxes[L()][2]+' '+faxes[L()][3]);Studio.noise('slide');draw();break
    case 'fax':go('fax');break
    case 'pick':if(s.at!=='tool')return;s.pick=+k;Studio.noise('tap');draw(true);break
@@ -2495,7 +2609,8 @@ const Exit=(()=>{
   if(p==='compare'&&!s.clue)return ask('把两处关键字放到一起，差别在哪？','按下对照按钮。', ['周朗说的是比例，林禾还提了能不能留下。','两段程序分开开发，要找各自的权利人。','8 日客户截单，10 日公司才有执照。'][l],'align','align')
   if(s.fax===1)return ask('对方传来了什么？','传真机里有张纸，向下拉。','点下面的取件按钮也能把传真放进档案。',p==='fax'?'take':'fax','take')
   if(!l&&!known())return ask('一人三分之一，三个人都这么说吗？','先看看昨晚的群聊，留意林禾说的条件。','周朗问的是比例，林禾同意的前提是三个人都留下。','paper:0','chat')
-  if(!l&&p==='read'&&s.doc===0&&s.fax===0&&!s.notes.length)return ask('林禾在意的是什么？','圈出她那句“要是都留下”，递给陈屿问问。','一句带条件的回复，还没有解决全职投入和过去贡献怎么分。',s.mark===1?'show':'mark:1','mark')
+  if(!l&&p==='read'&&s.mark!==null)return ask('这一句，陈屿怎么想？','把已圈的原话递给陈屿。','听听当事人怎么解释。想换一句，重新点选就行。','show','sendquote')
+  if(!l&&p==='read'&&s.doc===0&&s.fax===0&&!s.notes.length)return ask('林禾在意的是什么？','圈出她那句“要是都留下”，递给陈屿问问。','一句带条件的回复，还没有解决全职投入和过去贡献怎么分。',s.mark!==null?'show':'mark:1','mark')
   if(l===1&&!s.read.includes(0)&&!s.clue&&!linked())return ask('同一台验票机，代码是谁写的？','翻提交记录，看时间旁的名字。','联网票台是陈屿写的。离线模块是许澄写的。','paper:0','code')
   if(l===1&&!s.clue&&!s.read.includes(1)&&!linked())return ask('写过代码，就一定能决定它的用途吗？','把提交记录和开发约定放上对照灯。','代码记录只能提供线索，实际还要核对权利归属和许可。','compare','contract')
   if(l===2&&!s.clue)return ask('客户的截止日和领照日，哪个先到？','把客户合同和登记回执叠起来，或点右侧时间轴。','相差两天。能否等到执照下来，先问客户。','compare','date')
@@ -2546,6 +2661,7 @@ const Exit=(()=>{
    lines+bar(deskHelp,depth===0?main('guide:more','再给我一点线索'):depth===1?main('guide:more','直接讲明白'):main('close','我来试试'))+
    '<details><summary>有个词没听懂</summary><p>'+words[stage]+'</p></details>'+
    (seen.length?'<details class="notes23"><summary>理一理看过的线索　·　'+seen.length+' 条</summary><ul>'+seen.map(t=>'<li>'+t+'</li>').join('')+'</ul></details>':'')+
+   (stage===0?button('tour:map','认工具　·　'+(Induction.on()?'带教已开':'开启带教'),'text23'):'')+
    button('law','本案法律依据','text23')+
    button('guide:tips',s.tips?'关闭停留提醒':'打开停留提醒','text23')+
    (depth<2?soft('close','我先自己试试'):'')+'</section>')
@@ -2556,6 +2672,7 @@ const Exit=(()=>{
   if(k==='tips'){s.tips=!s.tips;s.returns=0;if(!s.tips&&document.querySelector('.pulseLine23')){const r=document.querySelector('.pulseLine23');r.classList.remove('pulseLine23');r.textContent='点物件使用　·　拖两张纸叠起来对照'}save();show();return}
   if(k!=='spot')return
   const target=shown.target
+  if(Induction.locating())Induction.action('resume')
   dialog.close()
   const find=()=>target==='choices'?play.querySelector('.sharecase .row23,.wires .rates,.signs,.equity24 .rates'):play.querySelector('button[data-act="'+target+'"]')
   if(!find()&&!['intro','welcome','lesson','end','outcome','returning'].includes(at())){
@@ -2586,7 +2703,7 @@ const Exit=(()=>{
    const key=L()+'-'+step().id
    if(s.stage!==key){s.stage=key;s.returns=0}
    else if(last!=='desk')s.returns++
-   if(s.tips&&s.returns>=2&&!s.pen&&s.fax!==1){
+   if(s.tips&&play.querySelector('.kcaption')&&s.returns>=2&&!s.pen&&s.fax!==1){
     const row=play.querySelector('.kcaption')
     row.textContent='卡住了？点这里问顾姐　›';row.classList.add('pulseLine23')
    }
@@ -2596,6 +2713,117 @@ const Exit=(()=>{
  document.getElementById('info').addEventListener('close',arm)
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)arm()})
  return {step,open,control,bind}
+})()</script>
+<script>// The first case teaches the real desk. Save files from the first release need no migration.
+const Induction=(()=>{
+ const on=()=>L()===0&&s.tour!==false
+ const labels=['读材料','补证据','试分股','交件']
+ const essentials=()=>[
+  ['paper:0','carbon','创业群聊','点开聊天，点一句圈住，再递给陈屿追问。'],
+  ['phone','phone','电话','点左上角座机，征得同意后请对方发传真。'],
+  ['fax','fax','传真机','亮出“新件”就点开。向下拉纸，或点下方的收件按钮。'],
+  ['tool','coin','分股盘','点下面的分法试算，也可把六枚筹码拖给一种方案。'],
+  ['bell','bell','交件铃','点铃核对协议。最后递给三人确认才会存档。']
+ ]
+ const others=()=>[
+  ['paper:1','carbon','设立草案','点开看三人出资的草案，留意没填的部分。'],
+  ['paper:2','file','毕业去向','点开登记表，看看谁打算全职、各能出多少钱。'],
+  ['compare','box','对照灯','点亮灯，或把两张纸拖在一起，核对说法。'],
+  ['pen','pen','红笔','点红笔再点材料。读材料时也可以直接点一句圈出。'],
+  ['talk','face','问陈屿','点顾姐旁边的头像，当面问他怎么想。'],
+  ['notes','notes','便签','点开回看问过的事和收下的传真摘要。'],
+  ['funds','funds','账本','点开看公司预算。试分股后还能算个人余钱。'],
+  ['calendar','diary','台历','点开看成立、签约和验收的日期。'],
+  ['cup','cup','咖啡','点一下，看顾姐留在纸巾上的提醒。'],
+  ['archive','file','抽屉','点一下或往下拉。签好的原件都在这里，第四关还要用。']
+ ]
+ const items=()=>[...essentials(),...others()]
+ function phase(){
+  if(s.at==='filed')return 4
+  if(s.fax===1)return 1
+  if(!known()||(s.at==='read'&&s.doc===0&&!s.fax)||(s.at==='compare'&&!s.clue))return 0
+  if(s.fax!==2)return 1
+  return s.pick===null?2:3
+ }
+ const pending=()=>s.fax===1?['fax','传真到了！点「传真机」，把纸取出来。']:!known()?['paper:0','先点黄框里的「创业群聊」，听听三个人怎么说。']:!s.fax?['phone','点「电话」联系陈屿，请他传份能核对的材料。']:s.pick===null?['tool','点「分股盘」，试试那六份怎么分。']:['bell','点右下「交件铃」核对协议。还可以改。']
+ let locating=null
+ function head(){
+  const [,line]=pending(),x=locating
+  const message=s.pen&&!x?'红笔拿好了。点一份材料，再点一句画圈。':line
+  return '<span><strong>顾姐 · '+(x?x[2]:labels[phase()])+'<em>'+(x?'返回任务':'要提示')+' ›</em></strong>'+(x?x[3]:message)+'</span>'
+ }
+ const stepbar=()=>{
+  const n=phase()
+  const done=[known()&&n!==0,s.fax===2,s.pick!==null,s.at==='filed']
+  return '<div class="walkline" aria-label="第一关进度"><div class="walkpath">'+labels.map((t,i)=>'<span class="'+(i===n?'live':done[i]?'cleared':'')+'" '+(i===n?'aria-current="step"':'')+'><b>'+(done[i]&&i!==n?'✓':i+1)+'</b>'+t+'</span>').join('')+'</div>'+button('tour:map','认工具 ›','map17')+'</div>'
+ }
+ const headerAction=()=>locating?'tour:resume':'notice'
+ function map(){
+  const list=(rows,start)=>rows.map((v,i)=>button('tour:find-'+(i+start),(v[1]==='face'?face(0):icon(v[1]))+'<span><b>'+v[2]+'</b><small>'+v[3]+'</small></span><em>定位</em>','toolentry')).join('')
+  const use=s.at!=='welcome'&&s.at!=='intro'&&s.at!=='filed'
+  dialogBox('<section class="tourbook"><div class="toolhead"><b>顾姐的桌面指南</b>'+button('close','返回 ×','map17')+'</div>'+
+   '<p>先看群聊，再补材料、试分股，最后按铃交件。<b>只点按也能办完。</b></p>'+
+   '<div class="bookops">'+button('tour:toggle',on()?'关闭带教':'开启带教','map17')+'<small>'+(use?'点任一行，在桌上找它。':'接过资料袋后可定位物件。')+'</small></div>'+
+   '<h3>办第一单，用这五样就够了</h3><div class="'+(use?'':'readOnlyMap')+'">'+list(essentials(),0)+
+   '<h3>有疑问再用这些</h3>'+list(others(),5)+'</div>'+
+   '<p>右上「问顾姐」有线索和法律依据。左上「卷宗」能回看之前的选择。</p>'+main('close','我知道了，继续办件')+'</section>')
+  if(!use)dialog.querySelectorAll('.toolentry').forEach(b=>b.disabled=true)
+ }
+ function action(k){
+  if(L()!==0)return
+  if(k==='map'){map();return}
+  if(k==='toggle'){s.tour=!on();locating=null;dialog.close();draw();return}
+  if(k==='resume'){locating=null;draw();return}
+  if(k==='coins'){
+   dialogBox('<h2>这六份从哪里来？</h2><p>他们计划把公司分成 30 份，每份要出 1,000 元。林禾和周朗各先算 10 份，陈屿先算 4 份，剩下 6 份要商量。</p><p>现在均分，陈屿一次出 10,000 元。分两步给，林禾、周朗先各多出 3,000 元，陈屿满足全职条件后才可接手。</p>'+main('close','回去试分，暂不签字'));return
+  }
+  if(k.startsWith('find-')){
+   const row=items()[Number(k.slice(5))]
+   if(!row||['welcome','intro','filed'].includes(s.at))return
+   locating=row;go('desk')
+  }
+ }
+ function before(){
+  if(s.at!=='desk'||L()!==0)locating=null
+ }
+ function mark(el,item=false){
+  if(!el)return
+  el.classList.add('teachLight')
+  if(item)el.classList.add('teachHere')
+  el.setAttribute('data-teach','next')
+ }
+ function decorate(){
+  const a=s.at
+  const get=id=>play.querySelector('.bar button.gold[data-act="'+id+'"]')||play.querySelector('button[data-act="'+id+'"]')
+  if(locating){mark(get(locating[0]),true);return}
+  if(!on()||a==='welcome')return
+  if(a==='desk'){mark(get(s.pen?'paper:0':pending()[0]),true);return}
+  if(['read','compare','phone','fax','missing','tool','approve'].includes(a)){
+   const stage=play.querySelector('.kstage')
+   if(stage){stage.classList.add('isLearning');stage.insertAdjacentHTML('afterbegin',stepbar())}
+  }
+  const glow=id=>mark(get(id))
+  switch(a){
+   case 'intro':glow('accept');break
+   case 'read':
+    if(s.mark===null)play.querySelectorAll('.snippet').forEach(el=>{el.classList.add('tryLine');el.dataset.teach='choice'})
+    else glow('show')
+    break
+   case 'compare':glow(!s.clue?'align':s.fax===1?'fax':s.fax===2?'tool':'phone');break
+   case 'talk':case 'notes':case 'calendar':case 'archive':case 'funds':case 'cup':glow('desk');break
+   case 'phone':glow(s.fax?'fax':'send');break
+   case 'fax':glow(!s.fax?'phone':s.fax===1?'take':'desk');break
+   case 'tool':
+    if(!ready())glow(pending()[0])
+    else if(s.pick===null)play.querySelectorAll('.sharecase .toggle23').forEach(el=>{el.classList.add('trySplit');el.dataset.teach='choice'})
+    else glow('bell')
+    break
+   case 'approve':glow('commit');break
+   case 'missing':mark(play.querySelector('.gold'));break
+   case 'filed':glow('next');break
+  }
+ }
+ return {on,head,stepbar,headerAction,before,decorate,action,pending,locating:()=>!!locating}
 })()</script>
 <script>// A campaign contains three immutable signed packets and a negotiable exit plan.
 const byId=k=>document.getElementById(k),play=byId('play'),dialog=byId('info')
@@ -2654,7 +2882,9 @@ function draw(keep=false){
  document.querySelector('.shift span').textContent=V.labels[L()]
  if(!stage)Studio.stage('','')
  const render=Story.views[a]||(L()===3?Exit.views[a]:null)||Desk.views[a]
+ Induction.before()
  play.innerHTML=render()
+ Induction.decorate()
  audioLabel();Studio.paint();BriefingArt()
  if(!keep){
   window.scrollTo(0,0);play.focus({preventScroll:true})
@@ -2693,6 +2923,7 @@ function handle(action){
   case 'restart':rewind(+k);return
   case 'notice':Coach.open();return
   case 'guide':Coach.control(k);return
+  case 'tour':Induction.action(k);return
   case 'law':law();return
   case 'commit':commit();return
   case 'next':if(s.at==='filed'){s=fresh(L()+1,s.records,s.history,s.tips);go('intro','bell')}return
